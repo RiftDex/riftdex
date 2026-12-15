@@ -1,0 +1,1250 @@
+[
+ {
+  "id": "ogs-001-024",
+  "code": "OGS-001/024",
+  "set": "OGS",
+  "numero": 1,
+  "nom": "Annie",
+  "sous_titre": "Fiery",
+  "type": [
+   "Unité"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Épique",
+  "rarete_id": "epic",
+  "domaines": [
+   "Fury"
+  ],
+  "domaines_id": [
+   "fury"
+  ],
+  "energie": 5,
+  "puissance": 4,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>Your spells and abilities deal 1 Bonus Damage. (Each instance of damage they deal is increased by 1.)</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Polar Engine Studio"
+  ],
+  "tags": [
+   "Annie",
+   "Noxus"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/532d75dc36a16eb5954253a77366fcceac7aec62-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847523,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847523",
+   "tendance": 1.2,
+   "moyenne_30j": 1.3,
+   "prix_bas": 0.5,
+   "moyenne_7j": 1.24,
+   "moyenne_1j": 1.36,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-002-024",
+  "code": "OGS-002/024",
+  "set": "OGS",
+  "numero": 2,
+  "nom": "Firestorm",
+  "sous_titre": null,
+  "type": [
+   "Sort"
+  ],
+  "super_type": [],
+  "rarete": "Peu commun",
+  "rarete_id": "uncommon",
+  "domaines": [
+   "Fury"
+  ],
+  "domaines_id": [
+   "fury"
+  ],
+  "energie": 6,
+  "puissance": null,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>Deal 3 to all enemy units at a battlefield.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Kudos Productions"
+  ],
+  "tags": [],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a7a34129e64f0296bf2da166c2b06ed156d568db-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847524,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847524",
+   "tendance": 0.17,
+   "moyenne_30j": 0.28,
+   "prix_bas": 0.06,
+   "moyenne_7j": 0.26,
+   "moyenne_1j": 0.1,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-003-024",
+  "code": "OGS-003/024",
+  "set": "OGS",
+  "numero": 3,
+  "nom": "Incinerate",
+  "sous_titre": null,
+  "type": [
+   "Sort"
+  ],
+  "super_type": [],
+  "rarete": "Commun",
+  "rarete_id": "common",
+  "domaines": [
+   "Fury"
+  ],
+  "domaines_id": [
+   "fury"
+  ],
+  "energie": 2,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>[Action] (Play on your turn or in showdowns.)<br />Deal 2 to a unit at a battlefield.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Kudos Productions"
+  ],
+  "tags": [],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/46e4eaada1412f9b6c24751bdb3932c6a51e905f-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847525,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847525",
+   "tendance": 0.28,
+   "moyenne_30j": 0.31,
+   "prix_bas": 0.06,
+   "moyenne_7j": 0.42,
+   "moyenne_1j": 0.1,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-004-024",
+  "code": "OGS-004/024",
+  "set": "OGS",
+  "numero": 4,
+  "nom": "Master Yi",
+  "sous_titre": "Meditative",
+  "type": [
+   "Unité"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Rare",
+  "rarete_id": "rare",
+  "domaines": [
+   "Calm"
+  ],
+  "domaines_id": [
+   "calm"
+  ],
+  "energie": 5,
+  "puissance": 4,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>While you have 8+ runes, I have +4 :rb_might:.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Kudos Productions"
+  ],
+  "tags": [
+   "Maître Yi",
+   "Ionia"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5508566c8f05f09492148faa803332a731095eb7-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847526,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847526",
+   "tendance": 0.54,
+   "moyenne_30j": 0.48,
+   "prix_bas": 0.14,
+   "moyenne_7j": 0.52,
+   "moyenne_1j": 0.3,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-005-024",
+  "code": "OGS-005/024",
+  "set": "OGS",
+  "numero": 5,
+  "nom": "Zephyr Sage",
+  "sous_titre": null,
+  "type": [
+   "Unité"
+  ],
+  "super_type": [],
+  "rarete": "Peu commun",
+  "rarete_id": "uncommon",
+  "domaines": [
+   "Calm"
+  ],
+  "domaines_id": [
+   "calm"
+  ],
+  "energie": 6,
+  "puissance": 6,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>[Shield] (+1 :rb_might: while I'm a defender.)</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Six More Vodka"
+  ],
+  "tags": [
+   "Ionia",
+   "Bird"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7664b03bb107954195153d9f2f86c5d63682fa4b-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847527,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847527",
+   "tendance": 0.18,
+   "moyenne_30j": 0.19,
+   "prix_bas": 0.02,
+   "moyenne_7j": 0.14,
+   "moyenne_1j": 0.1,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-006-024",
+  "code": "OGS-006/024",
+  "set": "OGS",
+  "numero": 6,
+  "nom": "Lux",
+  "sous_titre": "Illuminated",
+  "type": [
+   "Unité"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Rare",
+  "rarete_id": "rare",
+  "domaines": [
+   "Mind"
+  ],
+  "domaines_id": [
+   "mind"
+  ],
+  "energie": 6,
+  "puissance": 5,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>When you play a spell that costs :rb_energy_5: or more, give me +3 :rb_might: this turn.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Six More Vodka"
+  ],
+  "tags": [
+   "Lux",
+   "Demacia"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a0d10edf30abb6fde21f5d386e9a7db3c1b0a098-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847528,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847528",
+   "tendance": 0.76,
+   "moyenne_30j": 0.58,
+   "prix_bas": 0.23,
+   "moyenne_7j": 0.71,
+   "moyenne_1j": 0.57,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-007-024",
+  "code": "OGS-007/024",
+  "set": "OGS",
+  "numero": 7,
+  "nom": "Garen",
+  "sous_titre": "Rugged",
+  "type": [
+   "Unité"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Rare",
+  "rarete_id": "rare",
+  "domaines": [
+   "Body"
+  ],
+  "domaines_id": [
+   "body"
+  ],
+  "energie": 6,
+  "puissance": 5,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>[Assault 2], [Shield 2] (+2 :rb_might: while I'm an attacker or defender.)</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Six More Vodka"
+  ],
+  "tags": [
+   "Elite",
+   "Garen",
+   "Demacia"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/67c22dc29a7a28dabe0f169a7848c25bef1fbda4-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847529,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847529",
+   "tendance": 0.57,
+   "moyenne_30j": 0.56,
+   "prix_bas": 0.1,
+   "moyenne_7j": 0.63,
+   "moyenne_1j": 0.3,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-008-024",
+  "code": "OGS-008/024",
+  "set": "OGS",
+  "numero": 8,
+  "nom": "Gentlemen's Duel",
+  "sous_titre": null,
+  "type": [
+   "Sort"
+  ],
+  "super_type": [],
+  "rarete": "Commun",
+  "rarete_id": "common",
+  "domaines": [
+   "Body"
+  ],
+  "domaines_id": [
+   "body"
+  ],
+  "energie": 6,
+  "puissance": null,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>[Action] (Play on your turn or in showdowns.)<br />Give a friendly unit +3 :rb_might: this turn. Then choose an enemy unit. They deal damage equal to their Mights to each other.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Kudos Productions"
+  ],
+  "tags": [],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4568ab827fdcd42d6bb86b1c2de6182e286c9ee9-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847530,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847530",
+   "tendance": 0.15,
+   "moyenne_30j": 0.17,
+   "prix_bas": 0.02,
+   "moyenne_7j": 0.17,
+   "moyenne_1j": 0.1,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-009-024",
+  "code": "OGS-009/024",
+  "set": "OGS",
+  "numero": 9,
+  "nom": "Master Yi",
+  "sous_titre": "Honed",
+  "type": [
+   "Unité"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Épique",
+  "rarete_id": "epic",
+  "domaines": [
+   "Body"
+  ],
+  "domaines_id": [
+   "body"
+  ],
+  "energie": 7,
+  "puissance": 6,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>[Ganking] (I can move from battlefield to battlefield.)<br />I enter ready.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Kudos Productions"
+  ],
+  "tags": [
+   "Maître Yi",
+   "Ionia"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0e16976cd6d7ee5a874be9351b428671990fbd25-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847531,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847531",
+   "tendance": 0.88,
+   "moyenne_30j": 0.88,
+   "prix_bas": 0.25,
+   "moyenne_7j": 0.84,
+   "moyenne_1j": 0.62,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-010-024",
+  "code": "OGS-010/024",
+  "set": "OGS",
+  "numero": 10,
+  "nom": "Annie",
+  "sous_titre": "Stubborn",
+  "type": [
+   "Unité"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Rare",
+  "rarete_id": "rare",
+  "domaines": [
+   "Chaos"
+  ],
+  "domaines_id": [
+   "chaos"
+  ],
+  "energie": 4,
+  "puissance": 3,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>When you play me, return a spell from your trash to your hand.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "League Splash Team"
+  ],
+  "tags": [
+   "Annie",
+   "Noxus"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/44eb968cf0c54e75970588b69eef5c5f5ccc9b24-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847532,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847532",
+   "tendance": 1.51,
+   "moyenne_30j": 2.2,
+   "prix_bas": 1,
+   "moyenne_7j": 1.55,
+   "moyenne_1j": 1.9,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-011-024",
+  "code": "OGS-011/024",
+  "set": "OGS",
+  "numero": 11,
+  "nom": "Flash",
+  "sous_titre": null,
+  "type": [
+   "Sort"
+  ],
+  "super_type": [],
+  "rarete": "Commun",
+  "rarete_id": "common",
+  "domaines": [
+   "Chaos"
+  ],
+  "domaines_id": [
+   "chaos"
+  ],
+  "energie": 2,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>[Reaction] (Play any time, even before spells and abilities resolve.)<br />Move up to 2 friendly units to base.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Sugar Free"
+  ],
+  "tags": [],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4d9cc1c13b75933e509e642213f13359350cd3f9-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847533,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847533",
+   "tendance": 1.66,
+   "moyenne_30j": 1.43,
+   "prix_bas": 0.43,
+   "moyenne_7j": 1.57,
+   "moyenne_1j": 1.39,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-012-024",
+  "code": "OGS-012/024",
+  "set": "OGS",
+  "numero": 12,
+  "nom": "Blast of Power",
+  "sous_titre": null,
+  "type": [
+   "Sort"
+  ],
+  "super_type": [],
+  "rarete": "Commun",
+  "rarete_id": "common",
+  "domaines": [
+   "Order"
+  ],
+  "domaines_id": [
+   "order"
+  ],
+  "energie": 6,
+  "puissance": null,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>[Action] (Play on your turn or in showdowns.)<br />Kill a unit at a battlefield.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Kudos Productions"
+  ],
+  "tags": [],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/026f851a703601fce4142c0791e913377c170b47-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847534,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847534",
+   "tendance": 0.45,
+   "moyenne_30j": 0.65,
+   "prix_bas": 0.15,
+   "moyenne_7j": 0.4,
+   "moyenne_1j": 0.3,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-013-024",
+  "code": "OGS-013/024",
+  "set": "OGS",
+  "numero": 13,
+  "nom": "Garen",
+  "sous_titre": "Commander",
+  "type": [
+   "Unité"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Épique",
+  "rarete_id": "epic",
+  "domaines": [
+   "Order"
+  ],
+  "domaines_id": [
+   "order"
+  ],
+  "energie": 6,
+  "puissance": 5,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>Other friendly units have +1 :rb_might: here.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Six More Vodka"
+  ],
+  "tags": [
+   "Elite",
+   "Garen",
+   "Demacia"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cbf2c12d69a86566e4cda07050b2d4495e40187e-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847535,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847535",
+   "tendance": 0.5,
+   "moyenne_30j": 0.58,
+   "prix_bas": 0.18,
+   "moyenne_7j": 0.44,
+   "moyenne_1j": 0.45,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-014-024",
+  "code": "OGS-014/024",
+  "set": "OGS",
+  "numero": 14,
+  "nom": "Lux",
+  "sous_titre": "Crownguard",
+  "type": [
+   "Unité"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Épique",
+  "rarete_id": "epic",
+  "domaines": [
+   "Order"
+  ],
+  "domaines_id": [
+   "order"
+  ],
+  "energie": 4,
+  "puissance": 2,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>:rb_exhaust:: [Reaction] — [Add] :rb_energy_2:. Use only to play spells. (Abilities that add resources can't be reacted to.)</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Envar Studio"
+  ],
+  "tags": [
+   "Lux",
+   "Demacia"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/17d0793ad495727e67bb1c94ae0e11cd4705870f-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847536,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847536",
+   "tendance": 1.77,
+   "moyenne_30j": 2.05,
+   "prix_bas": 1,
+   "moyenne_7j": 1.86,
+   "moyenne_1j": 1.97,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-015-024",
+  "code": "OGS-015/024",
+  "set": "OGS",
+  "numero": 15,
+  "nom": "Recruit the Vanguard",
+  "sous_titre": null,
+  "type": [
+   "Sort"
+  ],
+  "super_type": [],
+  "rarete": "Peu commun",
+  "rarete_id": "uncommon",
+  "domaines": [
+   "Order"
+  ],
+  "domaines_id": [
+   "order"
+  ],
+  "energie": 6,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>[Action] (Play on your turn or in showdowns.)<br />Play four 1 :rb_might: Recruit unit tokens. (They can be played to your base or to battlefields you control.)</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Kudos Productions"
+  ],
+  "tags": [],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/81d1c47459606f7b627778cce9b5f0e44d80f7fa-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847537,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847537",
+   "tendance": 0.56,
+   "moyenne_30j": 1.01,
+   "prix_bas": 0.35,
+   "moyenne_7j": 0.96,
+   "moyenne_1j": 0.5,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-016-024",
+  "code": "OGS-016/024",
+  "set": "OGS",
+  "numero": 16,
+  "nom": "Vanguard Attendant",
+  "sous_titre": null,
+  "type": [
+   "Unité"
+  ],
+  "super_type": [],
+  "rarete": "Commun",
+  "rarete_id": "common",
+  "domaines": [
+   "Order"
+  ],
+  "domaines_id": [
+   "order"
+  ],
+  "energie": 6,
+  "puissance": 5,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>I enter ready.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Six More Vodka"
+  ],
+  "tags": [
+   "Elite",
+   "Demacia"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4ce467c1d51a65ab4fbae918dca38ae90b510844-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847538,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847538",
+   "tendance": 0.07,
+   "moyenne_30j": 0.13,
+   "prix_bas": 0.02,
+   "moyenne_7j": 0.08,
+   "moyenne_1j": 0.1,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": 0.3
+  }
+ },
+ {
+  "id": "ogs-017-024",
+  "code": "OGS-017/024",
+  "set": "OGS",
+  "numero": 17,
+  "nom": "Dark Child",
+  "sous_titre": "Starter",
+  "type": [
+   "Légende"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Rare",
+  "rarete_id": "rare",
+  "domaines": [
+   "Fury",
+   "Chaos"
+  ],
+  "domaines_id": [
+   "fury",
+   "chaos"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>At the end of your turn, ready 2 runes.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Six More Vodka"
+  ],
+  "tags": [
+   "Annie"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/89963e1d1cffd69c620fb5d6b037f50d5c334463-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847539,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847539",
+   "tendance": 4.76,
+   "moyenne_30j": 5.05,
+   "prix_bas": 2.95,
+   "moyenne_7j": 4.35,
+   "moyenne_1j": 5.22,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-018-024",
+  "code": "OGS-018/024",
+  "set": "OGS",
+  "numero": 18,
+  "nom": "Tibbers",
+  "sous_titre": "Annie",
+  "type": [
+   "Unité"
+  ],
+  "super_type": [
+   "Signature"
+  ],
+  "rarete": "Épique",
+  "rarete_id": "epic",
+  "domaines": [
+   "Fury",
+   "Chaos"
+  ],
+  "domaines_id": [
+   "fury",
+   "chaos"
+  ],
+  "energie": 8,
+  "puissance": 7,
+  "power": 2,
+  "bonus_puissance": null,
+  "texte": "<p>When you play me, deal 3 to all units at battlefields.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Polar Engine Studio"
+  ],
+  "tags": [
+   "Annie"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/74f8bc78573b33d9979b0e9c121b858d770a490c-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847540,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847540",
+   "tendance": 0.63,
+   "moyenne_30j": 0.67,
+   "prix_bas": 0.19,
+   "moyenne_7j": 0.5,
+   "moyenne_1j": 0.47,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-019-024",
+  "code": "OGS-019/024",
+  "set": "OGS",
+  "numero": 19,
+  "nom": "Wuju Bladesman",
+  "sous_titre": "Starter",
+  "type": [
+   "Légende"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Rare",
+  "rarete_id": "rare",
+  "domaines": [
+   "Calm",
+   "Body"
+  ],
+  "domaines_id": [
+   "calm",
+   "body"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>While a friendly unit defends alone, it gets +2 :rb_might:.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Grafit Studio/Quy Ho"
+  ],
+  "tags": [
+   "Maître Yi"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8231ced23eaf22ca3bf62ec8cb86b83a3e222da6-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847541,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847541",
+   "tendance": 15.3,
+   "moyenne_30j": 15.25,
+   "prix_bas": 10,
+   "moyenne_7j": 14.5,
+   "moyenne_1j": 12.25,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-020-024",
+  "code": "OGS-020/024",
+  "set": "OGS",
+  "numero": 20,
+  "nom": "Highlander",
+  "sous_titre": "Yi",
+  "type": [
+   "Sort"
+  ],
+  "super_type": [
+   "Signature"
+  ],
+  "rarete": "Épique",
+  "rarete_id": "epic",
+  "domaines": [
+   "Calm",
+   "Body"
+  ],
+  "domaines_id": [
+   "calm",
+   "body"
+  ],
+  "energie": 4,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>[Reaction] (Play any time, even before spells and abilities resolve.)<br />Choose a friendly unit. The next time it dies this turn, recall it exhausted instead. (Send it to base. This isn't a move.)</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Kudos Productions"
+  ],
+  "tags": [
+   "Maître Yi"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/18c0818cbbfdf26a1237b4f7703b1f035f47b014-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847542,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847542",
+   "tendance": 0.49,
+   "moyenne_30j": 0.55,
+   "prix_bas": 0.25,
+   "moyenne_7j": 0.5,
+   "moyenne_1j": 0.59,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-021-024",
+  "code": "OGS-021/024",
+  "set": "OGS",
+  "numero": 21,
+  "nom": "Lady of Luminosity",
+  "sous_titre": "Starter",
+  "type": [
+   "Légende"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Rare",
+  "rarete_id": "rare",
+  "domaines": [
+   "Mind",
+   "Order"
+  ],
+  "domaines_id": [
+   "mind",
+   "order"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>When you play a spell that costs :rb_energy_5: or more, draw 1.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Grafit Studio/Maki Planas Mata"
+  ],
+  "tags": [
+   "Lux"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/44885d811b70621b188d9813b2b10b5cff1b81e6-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847543,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847543",
+   "tendance": 3.83,
+   "moyenne_30j": 4.96,
+   "prix_bas": 2.28,
+   "moyenne_7j": 4.2,
+   "moyenne_1j": 4,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-022-024",
+  "code": "OGS-022/024",
+  "set": "OGS",
+  "numero": 22,
+  "nom": "Final Spark",
+  "sous_titre": "Lux",
+  "type": [
+   "Sort"
+  ],
+  "super_type": [
+   "Signature"
+  ],
+  "rarete": "Épique",
+  "rarete_id": "epic",
+  "domaines": [
+   "Mind",
+   "Order"
+  ],
+  "domaines_id": [
+   "mind",
+   "order"
+  ],
+  "energie": 8,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>[Action] (Play on your turn or in showdowns.)<br />Deal 8 to a unit.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Kudos Productions"
+  ],
+  "tags": [
+   "Lux"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4558a2dc1bb1f1b8a73ec0d82244654e84b12687-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847544,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847544",
+   "tendance": 0.55,
+   "moyenne_30j": 0.79,
+   "prix_bas": 0.3,
+   "moyenne_7j": 0.61,
+   "moyenne_1j": 0.41,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-023-024",
+  "code": "OGS-023/024",
+  "set": "OGS",
+  "numero": 23,
+  "nom": "Might of Demacia",
+  "sous_titre": "Starter",
+  "type": [
+   "Légende"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Rare",
+  "rarete_id": "rare",
+  "domaines": [
+   "Body",
+   "Order"
+  ],
+  "domaines_id": [
+   "body",
+   "order"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>When you conquer, if you have 4+ units at that battlefield, draw 2.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Six More Vodka"
+  ],
+  "tags": [
+   "Garen"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e7185deb46f17770802d06aeddfe3b929afff880-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847545,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847545",
+   "tendance": 1.07,
+   "moyenne_30j": 1.17,
+   "prix_bas": 0.5,
+   "moyenne_7j": 1.12,
+   "moyenne_1j": 1,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ },
+ {
+  "id": "ogs-024-024",
+  "code": "OGS-024/024",
+  "set": "OGS",
+  "numero": 24,
+  "nom": "Decisive Strike",
+  "sous_titre": "Garen",
+  "type": [
+   "Sort"
+  ],
+  "super_type": [
+   "Signature"
+  ],
+  "rarete": "Épique",
+  "rarete_id": "epic",
+  "domaines": [
+   "Body",
+   "Order"
+  ],
+  "domaines_id": [
+   "body",
+   "order"
+  ],
+  "energie": 5,
+  "puissance": null,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>[Action] (Play on your turn or in showdowns.)<br />Give friendly units +2 :rb_might: this turn.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Kudos Productions"
+  ],
+  "tags": [
+   "Garen"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/986782271be078c184a8d1c196e375106459c6c5-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847546,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847546",
+   "tendance": 0.54,
+   "moyenne_30j": 0.46,
+   "prix_bas": 0.1,
+   "moyenne_7j": 0.5,
+   "moyenne_1j": 0.75,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
+ }
+]

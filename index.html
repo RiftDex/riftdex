@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Riftdex : toutes les cartes Riftbound</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cmsassets.rgpub.io">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#15122b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Riftdex">
+<link rel="apple-touch-icon" href="assets/icones/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="assets/icones/icone-192.png">
+</head>
+<body>
+<header class="barre">
+  <a class="logo" href="#/" aria-label="Riftdex, accueil">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 16 16 30 3 16Z" fill="none" stroke="#d9b46a" stroke-width="2"/><path d="M16 8 23 16 16 24 9 16Z" fill="#8a7bff"/></svg>
+    Riftdex
+  </a>
+  <nav class="menu" aria-label="Navigation principale">
+    <a href="#/">Extensions</a>
+    <a href="#/promos">Promos</a>
+    <a href="#/recherche">Recherche</a>
+    <a href="#/deck">Decks</a>
+    <a href="#/table">Jouer</a>
+    <a href="#/gacha">Gacha</a>
+    <a href="#/collection">Ma collection <span class="nb-col" id="nbCol"></span></a>
+    <a href="#/souhaits">Souhaits <span class="nb-col alerte" id="nbAlertes"></span></a>
+  </nav>
+  <form class="recherche-rapide" id="rechercheRapide" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2"/></svg>
+    <input type="search" id="champRapide" placeholder="Chercher une carte" aria-label="Chercher une carte">
+  </form>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer class="pied">
+  <p>Site de fans non officiel. Riftbound et League of Legends sont des marques de Riot Games.
+  Données issues de la <a href="https://playriftbound.com/fr-fr/card-gallery/" rel="noopener">galerie officielle</a>
+  et de <a href="https://riftcodex.com" rel="noopener">Riftcodex</a>. <span id="majLe"></span></p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data/data.js"></script>
+<script src="data/historique.js" onerror="window.RIFTBOUND_HISTO=null"></script>
+<script src="assets/booster3d.js"></script>
+<script src="assets/app.js"></script>
+<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
+</body>
+</html>

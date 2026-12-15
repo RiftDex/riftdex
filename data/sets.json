@@ -1,0 +1,292 @@
+{
+ "genere_le": "2026-12-15T18:21:19+00:00",
+ "prix_du": "2026-12-15T02:42:31+0100",
+ "sources": [
+  "https://playriftbound.com/fr-fr/card-gallery/",
+  "https://api.riftcodex.com",
+  "https://www.cardmarket.com"
+ ],
+ "sets": [
+  {
+   "id": "OGN",
+   "nom": "Origines",
+   "nom_en": "Origins",
+   "nb_officiel": 298,
+   "categorie": "extension",
+   "nb_fiches": 370,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b978bef29b49e1193eb3d3b87db652f25adae575-1920x1080.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 99,
+   "booster": {
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/635366_in_1000x1000.jpg",
+    "cadre": [
+     24.3,
+     6.5,
+     75.8,
+     93.5
+    ]
+   }
+  },
+  {
+   "id": "OGS",
+   "nom": "Origines : Proving Grounds",
+   "nom_en": "Proving Grounds",
+   "nb_officiel": 24,
+   "categorie": "promo",
+   "nb_fiches": 24,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/dee0abcb5fe6c41a37d6a88ab358dbb8f93a498a-1920x1080.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 0
+  },
+  {
+   "id": "RAD",
+   "nom": "Radiance",
+   "nom_en": "Radiance",
+   "nb_officiel": 167,
+   "categorie": "extension",
+   "nb_fiches": 243,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/06f598de7c6f88948da3d5144d40c966f2609931-3166x1781.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 99,
+   "booster": {
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/711362_in_1000x1000.jpg",
+    "cadre": [
+     19.4,
+     0.2,
+     80.5,
+     100
+    ]
+   }
+  },
+  {
+   "id": "SFD",
+   "nom": "Armes spirituelles",
+   "nom_en": "Spiritforged",
+   "nb_officiel": 221,
+   "categorie": "extension",
+   "nb_fiches": 314,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/ae5e518ce8015ed5d796008422d61f16f0c9bbdc-1920x1080.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 99,
+   "booster": {
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/661954_in_1000x1000.jpg",
+    "cadre": [
+     0,
+     0,
+     100,
+     100
+    ]
+   }
+  },
+  {
+   "id": "UNL",
+   "nom": "Déchaînement",
+   "nom_en": "Unleashed",
+   "nb_officiel": 219,
+   "categorie": "extension",
+   "nb_fiches": 312,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d220b74840b42967277782e45579b320ae141175-2312x1300.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 99,
+   "booster": {
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/678149_in_1000x1000.jpg",
+    "cadre": [
+     0,
+     0,
+     100,
+     100
+    ]
+   }
+  },
+  {
+   "id": "VEN",
+   "nom": "Vendetta",
+   "nom_en": "Vendetta",
+   "nb_officiel": 166,
+   "categorie": "extension",
+   "nb_fiches": 247,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/2e739864ab92f78f14a32968283ea66669a6c6a9-4800x2700.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 99,
+   "booster": {
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/693377_in_1000x1000.jpg",
+    "cadre": [
+     19.2,
+     0,
+     80.7,
+     100
+    ]
+   }
+  },
+  {
+   "id": "P-OGN",
+   "nom": "Promos Origines : Nexus Night, Arcane, Worlds 2025",
+   "nom_en": null,
+   "nb_officiel": null,
+   "categorie": "promo",
+   "id_cardmarket": 6322,
+   "nb_fiches": 81,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/a462e7800b43c343b1ff3eb83ccd9e138e8fa7f3-1920x1080.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 1
+  },
+  {
+   "id": "P-PRK",
+   "nom": "Promos Project K",
+   "nom_en": null,
+   "nb_officiel": null,
+   "categorie": "promo",
+   "id_cardmarket": 6480,
+   "nb_fiches": 84,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b3d91f060d608ca4b7fe65d4fba1ce7ed9a1bca3-3360x1890.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 2
+  },
+  {
+   "id": "P-SFD",
+   "nom": "Promos Armes spirituelles : Nexus Night, Lunar Revel",
+   "nom_en": null,
+   "nb_officiel": null,
+   "categorie": "promo",
+   "id_cardmarket": 6483,
+   "nb_fiches": 43,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/9edf0a9439d3c6b4ab1c93154ba8e013b69ea237-1920x1080.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 3
+  },
+  {
+   "id": "P-UNL",
+   "nom": "Promos Déchaînement : Nexus Night",
+   "nom_en": null,
+   "nb_officiel": null,
+   "categorie": "promo",
+   "id_cardmarket": 6567,
+   "nb_fiches": 47,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/70cfdf8115f4729e651626f77e61340a90a6dd9e-1920x1080.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 4
+  },
+  {
+   "id": "P-VEN",
+   "nom": "Promos Vendetta : Nexus Night, Gift of the Rift",
+   "nom_en": null,
+   "nb_officiel": null,
+   "categorie": "promo",
+   "id_cardmarket": 6588,
+   "nb_fiches": 46,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/a6fa29e1d36a00f80ccdedffea3274769351cb96-4800x2700.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 5
+  },
+  {
+   "id": "SGB",
+   "nom": "Coffret Secret Garden",
+   "nom_en": null,
+   "nb_officiel": null,
+   "categorie": "promo",
+   "id_cardmarket": 6681,
+   "nb_fiches": 8,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e2b33b5cfa1183dcebd659aed674f430edc112e1-1630x917.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 6
+  },
+  {
+   "id": "T1W",
+   "nom": "Riftbound x T1 Worlds 2025",
+   "nom_en": null,
+   "nb_officiel": null,
+   "categorie": "promo",
+   "id_cardmarket": 6705,
+   "nb_fiches": 15,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/1fadd760f522f5052ee25ef991f49fc96b5f3217-1920x1080.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 7
+  },
+  {
+   "id": "P-RAD",
+   "nom": "Promos Radiance : Nexus Night",
+   "nom_en": null,
+   "nb_officiel": null,
+   "categorie": "promo",
+   "id_cardmarket": 6921,
+   "nb_fiches": 54,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/08da730c513dd6d217dc71e5ae37193f46ebcadf-4623x2600.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 8
+  },
+  {
+   "id": "KDA",
+   "nom": "Coffret K/DA Couture Collection",
+   "nom_en": null,
+   "nb_officiel": null,
+   "categorie": "promo",
+   "id_cardmarket": 6938,
+   "nb_fiches": 5,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/e5110a21f3633ca90a4a132ac3332230df5d18d0-2500x1407.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 9
+  },
+  {
+   "id": "LEG",
+   "nom": "Légendes promotionnelles",
+   "nom_en": null,
+   "nb_officiel": null,
+   "categorie": "promo",
+   "id_cardmarket": 6947,
+   "nb_fiches": 116,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/de0e7ac38800ea37de63fa1632df67aff62691f0-1920x1080.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 10
+  },
+  {
+   "id": "W26",
+   "nom": "Worlds Bundle 2026",
+   "nom_en": null,
+   "nb_officiel": null,
+   "categorie": "promo",
+   "id_cardmarket": 6959,
+   "nb_fiches": 4,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/a3d88bb147730473da2e88801cd427ac0ddd4fc2-1920x1080.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 11
+  },
+  {
+   "id": "TOK",
+   "nom": "Jetons promotionnels",
+   "nom_en": null,
+   "nb_officiel": null,
+   "categorie": "promo",
+   "id_cardmarket": 6995,
+   "nb_fiches": 1,
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/c7948c1967d0faf5bda957bc0e2c3a89b3cc8753-1920x1080.jpg?accountingTag=RB",
+   "image_est_carte": false,
+   "ordre": 12
+  }
+ ],
+ "icones": {
+  "domaines": {
+   "chaos": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/597ddb82be59e87b467c52bb10204f02c2005d06-64x64.png?accountingTag=RB",
+   "mind": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/17ab95a6bd052085b6803d846a287f625f347288-64x64.png?accountingTag=RB",
+   "body": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7a5533034de5870808347bc4b296f0029bdd8eea-64x64.png?accountingTag=RB",
+   "calm": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b9ef2f5b74841ad11f3629aa381a76ac0187d007-64x64.png?accountingTag=RB",
+   "fury": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5aeb4bfd203b5d265902f65aa5afae7da1682eaa-64x64.png?accountingTag=RB",
+   "order": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8bb1b193a8e1adc26ca28e1a21da8d1e2f5d2f72-64x64.png?accountingTag=RB"
+  },
+  "raretes": {
+   "uncommon": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/808205a0f070e479107a7655e622fe15a356275b-480x410.png?accountingTag=RB",
+   "epic": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5e9799d87d0f8baa55f6d9bddb9750669a0f485b-455x419.png?accountingTag=RB",
+   "common": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a088ae851d94b5c34aa4900e8ccb4cc103144dce-354x354.png?accountingTag=RB",
+   "showcase": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a0e92b9edf3291fa62c9b35ffd6363de0d7947c0-376x426.png?accountingTag=RB",
+   "rare": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d90078e1ec2ef7cbcbba2be86da1b192c389581a-429x425.png?accountingTag=RB"
+  },
+  "types": {
+   "spell": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/73c26354435212281d3f1cefe7cdbd7c803fe18f-64x64.png?accountingTag=RB",
+   "battlefield": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1f37eb1bed2605bdaab8270a9dc4396cad746522-64x64.png?accountingTag=RB",
+   "unit": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cb0caf49361546ece0c25d65b7fbf57c0eee57f0-64x64.png?accountingTag=RB",
+   "legend": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/59e98d14f83125c88880af1d61213e3aef941370-64x64.png?accountingTag=RB",
+   "champion": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c56f1df327f53562a56b493d3d38c3cee5780c5a-64x64.png?accountingTag=RB",
+   "gear": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ee2664a6dfe767b7e8b4b08ed04611e019d2c166-64x64.png?accountingTag=RB",
+   "rune": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fa3d8362379b722a5025995077a7fbd1b4a6ba0e-24x24.png?accountingTag=RB"
+  }
+ }
+}
