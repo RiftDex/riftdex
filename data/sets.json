@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-15T18:21:19+00:00",
+ "genere_le": "2026-12-15T21:06:02+00:00",
  "prix_du": "2026-12-15T02:42:31+0100",
  "sources": [
   "https://playriftbound.com/fr-fr/card-gallery/",
@@ -16,7 +16,6 @@
    "nb_fiches": 370,
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b978bef29b49e1193eb3d3b87db652f25adae575-1920x1080.jpg?accountingTag=RB",
    "image_est_carte": false,
-   "ordre": 99,
    "booster": {
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/635366_in_1000x1000.jpg",
     "cadre": [
@@ -25,7 +24,8 @@
      75.8,
      93.5
     ]
-   }
+   },
+   "ordre": 99
   },
   {
    "id": "OGS",
@@ -47,7 +47,6 @@
    "nb_fiches": 243,
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/06f598de7c6f88948da3d5144d40c966f2609931-3166x1781.jpg?accountingTag=RB",
    "image_est_carte": false,
-   "ordre": 99,
    "booster": {
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/711362_in_1000x1000.jpg",
     "cadre": [
@@ -56,7 +55,8 @@
      80.5,
      100
     ]
-   }
+   },
+   "ordre": 99
   },
   {
    "id": "SFD",
@@ -67,7 +67,6 @@
    "nb_fiches": 314,
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/ae5e518ce8015ed5d796008422d61f16f0c9bbdc-1920x1080.jpg?accountingTag=RB",
    "image_est_carte": false,
-   "ordre": 99,
    "booster": {
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/661954_in_1000x1000.jpg",
     "cadre": [
@@ -76,7 +75,8 @@
      100,
      100
     ]
-   }
+   },
+   "ordre": 99
   },
   {
    "id": "UNL",
@@ -87,7 +87,6 @@
    "nb_fiches": 312,
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d220b74840b42967277782e45579b320ae141175-2312x1300.jpg?accountingTag=RB",
    "image_est_carte": false,
-   "ordre": 99,
    "booster": {
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/678149_in_1000x1000.jpg",
     "cadre": [
@@ -96,7 +95,8 @@
      100,
      100
     ]
-   }
+   },
+   "ordre": 99
   },
   {
    "id": "VEN",
@@ -107,7 +107,6 @@
    "nb_fiches": 247,
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/2e739864ab92f78f14a32968283ea66669a6c6a9-4800x2700.jpg?accountingTag=RB",
    "image_est_carte": false,
-   "ordre": 99,
    "booster": {
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/693377_in_1000x1000.jpg",
     "cadre": [
@@ -116,7 +115,8 @@
      80.7,
      100
     ]
-   }
+   },
+   "ordre": 99
   },
   {
    "id": "P-OGN",

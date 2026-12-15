@@ -28,16 +28,18 @@
   "bonus_puissance": null,
   "texte": "<p>When an enemy unit attacks a battlefield you control, give it -1 :rb_might: this turn, to a minimum of 1 :rb_might:.</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "Envar Studio"
+  ],
   "tags": [
    "Ahri"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/732651_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
   "tcgplayer_id": 662891,
-  "image_exacte": true,
+  "image_exacte": false,
   "prix": {
    "id_produit": 920105,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=920105",
@@ -52,7 +54,7 @@
    "moyenne_1j_foil": 34.5,
    "prix_bas_foil": 29.69
   },
-  "image_source": "tcgplayer"
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fbce641f5e4d8cdf2956e8ead5884b6cd3ccd90d-744x1040.png?accountingTag=RB"
  },
  {
   "id": "cm-920108",
@@ -81,11 +83,13 @@
   "bonus_puissance": null,
   "texte": "<p>Once each turn, when you play a card from face down, draw 1. Then, if it's not your turn, discard 1.</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "Envar Studio"
+  ],
   "tags": [
    "Evelynn"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/732653_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
@@ -103,8 +107,8 @@
    "moyenne_1j_foil": 42.99,
    "prix_bas_foil": 36.49
   },
-  "image_exacte": true,
-  "image_source": "tcgplayer"
+  "image_exacte": false,
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ca217b57d0e8d2e04e7a35105deaa6be17e854f0-744x1039.png?accountingTag=RB"
  },
  {
   "id": "cm-920109",
@@ -135,16 +139,18 @@
   "bonus_puissance": null,
   "texte": "<p>:rb_exhaust:: [Reaction] — [Add] :rb_rune_rainbow:. Use only to play spells. (Abilities that add resources can't be reacted to.)</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "Kudos Productions"
+  ],
   "tags": [
    "Kai'Sa"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/732652_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
   "tcgplayer_id": 662896,
-  "image_exacte": true,
+  "image_exacte": false,
   "prix": {
    "id_produit": 920109,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=920109",
@@ -159,7 +165,7 @@
    "moyenne_1j_foil": 44.97,
    "prix_bas_foil": 41.99
   },
-  "image_source": "tcgplayer"
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a576472c7bb00f475882ac814e1d8f9be233b402-744x1040.png?accountingTag=RB"
  },
  {
   "id": "cm-920110",
@@ -188,11 +194,13 @@
   "bonus_puissance": null,
   "texte": "<p>[Empower] :rb_energy_3::rb_rune_rainbow: (:rb_energy_3::rb_rune_rainbow:: Empower this. Use only if not Empowered.)<br />[Action][&gt;] :rb_exhaust:: If it's your turn, move a friendly unit in a showdown to base and if I'm [Empowered], ready it.</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "Envar Studio"
+  ],
   "tags": [
    "Akali"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/732654_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
@@ -210,8 +218,8 @@
    "moyenne_1j_foil": 28.99,
    "prix_bas_foil": 27.99
   },
-  "image_exacte": true,
-  "image_source": "tcgplayer"
+  "image_exacte": false,
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0d53b477ed43fb9bbed84858443a606b2b51a2b5-744x1039.png?accountingTag=RB"
  },
  {
   "id": "cm-920112",
@@ -238,9 +246,11 @@
   "bonus_puissance": null,
   "texte": "<p>Champion units here have +1 :rb_might:.</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "Grafit Studio"
+  ],
   "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/732655_in_1000x1000.jpg",
+  "image": null,
   "orientation": "landscape",
   "variante": "promo",
   "source": "cardmarket",
@@ -258,8 +268,8 @@
    "moyenne_1j_foil": 12.12,
    "prix_bas_foil": 11
   },
-  "image_exacte": true,
-  "image_source": "tcgplayer"
+  "image_exacte": false,
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f4b396780dd7a5aa1be43f763265f308ee0fe665-1039x744.png?accountingTag=RB"
  },
  {
   "id": "cm-922469",
@@ -25269,16 +25279,18 @@
   "bonus_puissance": null,
   "texte": "<p>:rb_energy_4:, :rb_exhaust:: Play a ready 3 :rb_might: Sprite unit token with [Temporary]. This ability costs :rb_energy_1: less for each friendly unit with [Temporary].</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "Oussama Agazzoum"
+  ],
   "tags": [
    "Lillia"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/710874_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
   "tcgplayer_id": 684502,
-  "image_exacte": true,
+  "image_exacte": false,
   "prix": {
    "id_produit": 900389,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=900389",
@@ -25293,7 +25305,7 @@
    "moyenne_1j_foil": 46.66,
    "prix_bas_foil": 18
   },
-  "image_source": "tcgplayer"
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8d270600e9ec7472cbb51eb56ad0799b7be38c7b-744x1039.png?accountingTag=RB"
  },
  {
   "id": "cm-900390",
@@ -25322,16 +25334,18 @@
   "bonus_puissance": null,
   "texte": "<p>When you conquer or hold, you may exhaust me to replace that battlefield with a Brush battlefield token.</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "Michelle Mauk"
+  ],
   "tags": [
    "Ivern"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/710875_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
   "tcgplayer_id": 684504,
-  "image_exacte": true,
+  "image_exacte": false,
   "prix": {
    "id_produit": 900390,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=900390",
@@ -25346,7 +25360,7 @@
    "moyenne_1j_foil": 17.9,
    "prix_bas_foil": 7
   },
-  "image_source": "tcgplayer"
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/76283fb4384cf39408489f35d00827e0d5b1f9bb-744x1039.png?accountingTag=RB"
  },
  {
   "id": "cm-900391",
@@ -25373,17 +25387,19 @@
   "bonus_puissance": null,
   "texte": "<p>:rb_exhaust:: Play two :rb_energy_1: :rb_might: Bird unit tokens with [Deflect]. Use this ability only while I'm at a battlefield. (Opponents must pay :rb_rune_rainbow: to choose a [Deflect] unit with a spell or ability.)</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "Caravan Studio"
+  ],
   "tags": [
    "Poro",
    "Freljord"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/710873_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
   "tcgplayer_id": 694621,
-  "image_exacte": true,
+  "image_exacte": false,
   "prix": {
    "id_produit": 900391,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=900391",
@@ -25398,7 +25414,7 @@
    "moyenne_1j_foil": 28.55,
    "prix_bas_foil": 7
   },
-  "image_source": "tcgplayer"
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/36900508e2ce61196450a4bf7e27722ae36521d9-744x1039.png?accountingTag=RB"
  },
  {
   "nom": "Bird // Gold",
@@ -25637,12 +25653,14 @@
   "bonus_puissance": null,
   "texte": "<p>[Empower] :rb_energy_3::rb_rune_body: (:rb_energy_3::rb_rune_body:: Empower me. Use only if not Empowered.)<br />[Empowered][&gt;] I have +3 :rb_might: and can't be dealt damage unless I'm in combat.</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "Pandart Studio"
+  ],
   "tags": [
    "Noxus",
    "Ambessa"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/716010_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
@@ -25660,8 +25678,8 @@
    "moyenne_1j_foil": 200,
    "prix_bas_foil": 59.9
   },
-  "image_exacte": true,
-  "image_source": "tcgplayer"
+  "image_exacte": false,
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3907dc56d3a639e62f5222eaa0fd589c7a582da6-744x1039.png?accountingTag=RB"
  },
  {
   "id": "cm-904071",
@@ -25690,12 +25708,14 @@
   "bonus_puissance": null,
   "texte": "<p>[Empower] :rb_energy_3::rb_rune_body: (:rb_energy_3::rb_rune_body:: Empower me. Use only if not Empowered.)<br />[Empowered][&gt;] I have +3 :rb_might: and can't be dealt damage unless I'm in combat.</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "Pandart Studio"
+  ],
   "tags": [
    "Noxus",
    "Ambessa"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/716012_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
@@ -25713,8 +25733,8 @@
    "moyenne_1j_foil": 1550,
    "prix_bas_foil": 898.99
   },
-  "image_exacte": true,
-  "image_source": "tcgplayer"
+  "image_exacte": false,
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3907dc56d3a639e62f5222eaa0fd589c7a582da6-744x1039.png?accountingTag=RB"
  },
  {
   "id": "cm-904072",
@@ -25743,12 +25763,14 @@
   "bonus_puissance": null,
   "texte": "<p>[Tank] (I must be assigned combat damage first.)<br />I enter ready if you have two or more other units in your base.</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "JunHuan"
+  ],
   "tags": [
    "Demacia",
    "Xin Zhao"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/716015_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
@@ -25766,8 +25788,8 @@
    "moyenne_1j_foil": 58.95,
    "prix_bas_foil": 57.99
   },
-  "image_exacte": true,
-  "image_source": "tcgplayer"
+  "image_exacte": false,
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ec694ac53a49fd4419434cb144daaaf0f38da574-744x1039.png?accountingTag=RB"
  },
  {
   "id": "cm-904073",
@@ -25796,12 +25818,14 @@
   "bonus_puissance": null,
   "texte": "<p>[Tank] (I must be assigned combat damage first.)<br />I enter ready if you have two or more other units in your base.</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "JunHuan"
+  ],
   "tags": [
    "Demacia",
    "Xin Zhao"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/716016_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
@@ -25819,8 +25843,8 @@
    "moyenne_1j_foil": 2125,
    "prix_bas_foil": 470
   },
-  "image_exacte": true,
-  "image_source": "tcgplayer"
+  "image_exacte": false,
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ec694ac53a49fd4419434cb144daaaf0f38da574-744x1039.png?accountingTag=RB"
  },
  {
   "id": "cm-904074",
@@ -25849,12 +25873,14 @@
   "bonus_puissance": null,
   "texte": "<p>[Deflect] (Opponents must pay :rb_rune_rainbow: to choose me with a spell or ability.)<br />[Tank] (I must be assigned combat damage first.)<br />I don't deal combat damage.</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "Six More Vodka"
+  ],
   "tags": [
    "Demacia",
    "Galio"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/716020_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
@@ -25872,8 +25898,8 @@
    "moyenne_1j_foil": 625,
    "prix_bas_foil": 119.9
   },
-  "image_exacte": true,
-  "image_source": "tcgplayer"
+  "image_exacte": false,
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fc3f1248dc4a02ce90ce172c3b3d5ec35e5f14c3-744x1039.png?accountingTag=RB"
  },
  {
   "id": "cm-904075",
@@ -25902,12 +25928,14 @@
   "bonus_puissance": null,
   "texte": "<p>[Deflect] (Opponents must pay :rb_rune_rainbow: to choose me with a spell or ability.)<br />[Tank] (I must be assigned combat damage first.)<br />I don't deal combat damage.</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "Six More Vodka"
+  ],
   "tags": [
    "Demacia",
    "Galio"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/716021_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
@@ -25925,8 +25953,8 @@
    "moyenne_1j_foil": 9000,
    "prix_bas_foil": 2499
   },
-  "image_exacte": true,
-  "image_source": "tcgplayer"
+  "image_exacte": false,
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fc3f1248dc4a02ce90ce172c3b3d5ec35e5f14c3-744x1039.png?accountingTag=RB"
  },
  {
   "id": "cm-904076",
@@ -25955,18 +25983,20 @@
   "bonus_puissance": null,
   "texte": "<p>You may play me to an open battlefield.<br />Friendly units may be played to open battlefields.</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "Six More Vodka"
+  ],
   "tags": [
    "Pirate",
    "Miss Fortune",
    "Bilgewater"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/716024_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
   "tcgplayer_id": 668440,
-  "image_exacte": true,
+  "image_exacte": false,
   "prix": {
    "id_produit": 904076,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=904076",
@@ -25981,7 +26011,7 @@
    "moyenne_1j_foil": 300,
    "prix_bas_foil": 119.9
   },
-  "image_source": "tcgplayer"
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e6ff9ad3d6e2b96ff76cda4c7bc75415c1cdcced-744x1039.png?accountingTag=RB"
  },
  {
   "id": "cm-904077",
@@ -26010,18 +26040,20 @@
   "bonus_puissance": null,
   "texte": "<p>You may play me to an open battlefield.<br />Friendly units may be played to open battlefields.</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "Six More Vodka"
+  ],
   "tags": [
    "Pirate",
    "Miss Fortune",
    "Bilgewater"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/716026_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
   "tcgplayer_id": 668440,
-  "image_exacte": true,
+  "image_exacte": false,
   "prix": {
    "id_produit": 904077,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=904077",
@@ -26036,7 +26068,7 @@
    "moyenne_1j_foil": 3000,
    "prix_bas_foil": 1000
   },
-  "image_source": "tcgplayer"
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e6ff9ad3d6e2b96ff76cda4c7bc75415c1cdcced-744x1039.png?accountingTag=RB"
  },
  {
   "id": "cm-904078",
@@ -26070,7 +26102,7 @@
    "Piltover",
    "Seraphine"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/716034_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
@@ -26088,8 +26120,8 @@
    "moyenne_1j_foil": 140,
    "prix_bas_foil": 134.98
   },
-  "image_exacte": true,
-  "image_source": "tcgplayer"
+  "image_exacte": false,
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/756f0d5d9e83ba0ebcfaf1b69055fdc29458b084-744x1039.png?accountingTag=RB"
  },
  {
   "id": "cm-904080",
@@ -26123,7 +26155,7 @@
    "Piltover",
    "Seraphine"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/716035_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
@@ -26141,8 +26173,8 @@
    "moyenne_1j_foil": 3850,
    "prix_bas_foil": 675
   },
-  "image_exacte": true,
-  "image_source": "tcgplayer"
+  "image_exacte": false,
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/756f0d5d9e83ba0ebcfaf1b69055fdc29458b084-744x1039.png?accountingTag=RB"
  },
  {
   "id": "cm-923943",
@@ -26224,18 +26256,20 @@
   "bonus_puissance": null,
   "texte": "<p>You may play me to an open battlefield.<br />Friendly units may be played to open battlefields.</p>",
   "effet": null,
-  "illustrateurs": [],
+  "illustrateurs": [
+   "Six More Vodka"
+  ],
   "tags": [
    "Pirate",
    "Miss Fortune",
    "Bilgewater"
   ],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/716028_in_1000x1000.jpg",
+  "image": null,
   "orientation": "portrait",
   "variante": "promo",
   "source": "cardmarket",
   "tcgplayer_id": 668440,
-  "image_exacte": true,
+  "image_exacte": false,
   "prix": {
    "id_produit": 923944,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=923944",
@@ -26250,7 +26284,7 @@
    "moyenne_1j_foil": 29,
    "prix_bas_foil": 40
   },
-  "image_source": "tcgplayer"
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e6ff9ad3d6e2b96ff76cda4c7bc75415c1cdcced-744x1039.png?accountingTag=RB"
  },
  {
   "id": "cm-923945",
