@@ -1,4 +1,5 @@
 # Met à jour cartes et prix chaque jour, puis publie le site sur GitHub Pages.
+# Deux étapes séparées : si la publication échoue, les prix du jour sont quand même enregistrés.
 name: Prix quotidiens
 on:
   schedule:
@@ -6,32 +7,43 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-permissions:
-  contents: write
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
   maj:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Mettre à jour cartes et prix
-        if: github.event_name != 'push'
         run: python scripts/mettre-a-jour.py
       - name: Enregistrer les nouvelles données
-        if: github.event_name != 'push'
         run: |
           git config user.name "riftdex-bot"
           git config user.email "riftdex-bot@users.noreply.github.com"
           git add data
           git diff --cached --quiet || git commit -m "Prix du $(date +%F)"
           git push
+  publier:
+    needs: maj
+    if: always() && (needs.maj.result == 'success' || needs.maj.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
