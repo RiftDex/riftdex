@@ -11,7 +11,6 @@
 - **Ma collection** : enregistrée dans le navigateur. Sauvegarde automatique : 40 versions gardées dans le navigateur, et un fichier réécrit à chaque changement si vous en choisissez un (bas de la page Ma collection). « Exporter » sert à changer d'ordinateur.
 - **Statistiques** : complétion et valeur par extension, cartes les plus chères, rareté et domaines (lien depuis Ma collection).
 - **Liste de souhaits** : bouton sur la fiche d'une carte, avec un prix d'alerte ; les cartes passées sous leur seuil sont signalées dans le menu « Souhaits ».
-- **Jouer** : table d'entraînement libre avec vos decks (vous appliquez les règles vous-même).
 - **Graphique de valeur** : chaque lancement du script ajoute les prix du jour à `data/historique.json`. Lancez-le régulièrement (par exemple chaque semaine) pour enrichir la courbe.
 - **Gacha** : boosters virtuels (visuels officiels des boosters, ouverture animée en 3D), cartes rangées dans une collection Gacha séparée de votre vraie collection.
 - **Decks** : constructeur qui vérifie les règles officielles (1 légende, 1 champion désigné, exactement 40 cartes des deux domaines de la légende, side de 0 ou 8 cartes, 3 exemplaires max par nom side compris, 3 Signature max du champion, 12 runes, 3 champs de bataille différents). Decks enregistrés dans le navigateur, avec export et import.
