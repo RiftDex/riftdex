@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-17T11:26:50+00:00",
+ "genere_le": "2026-12-17T11:42:49+00:00",
  "prix_du": "2026-12-17T02:45:01+0100",
  "sources": [
   "https://playriftbound.com/fr-fr/card-gallery/",
@@ -64,7 +64,7 @@
    "nom_en": "Spiritforged",
    "nb_officiel": 221,
    "categorie": "extension",
-   "nb_fiches": 314,
+   "nb_fiches": 315,
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/ae5e518ce8015ed5d796008422d61f16f0c9bbdc-1920x1080.jpg?accountingTag=RB",
    "image_est_carte": false,
    "booster": {
