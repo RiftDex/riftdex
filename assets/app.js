@@ -937,7 +937,7 @@
   const carteTiree = (x, i, cls) => `<button type="button" class="carte-tiree ${cls || ""} t-${palierCarte(x)} rang-${x.rang}${x.foil ? " foil" : ""}${x.c.orientation === "landscape" ? " paysage" : ""}" data-i="${i}" style="--i:${Math.min(i, 40)}" aria-label="Carte face cachée ${i + 1}">
         <span class="face dos"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 16 16 30 3 16Z" fill="none" stroke="#d9b46a" stroke-width="1.5"/><path d="M16 8 23 16 16 24 9 16Z" fill="#8a7bff"/></svg></span>
         <span class="face recto"><img${tourne(x.c)} src="${esc(taille(x.c.image, 400))}" alt="${esc(x.c.nom)}">${x.nouvelle ? '<em class="nouveau">Nouveau</em>' : ""}${x.foil ? '<em class="tag-foil">Foil</em>' : ""}</span>
-        <span class="legende-tirage">${esc(x.c.nom)}<b>${eur(prixTirage(x))}</b></span></button>`;
+        <span class="legende-tirage"><span>${esc(x.c.nom)}</span><b>${eur(prixTirage(x))}</b></span></button>`;
 
   // Ouverture complète : booster 3D (ou version CSS), puis révélation des cartes dans la même scène.
   async function ouvrirAnime(s, nb, tirages, ordre) {
