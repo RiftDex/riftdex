@@ -715,3 +715,42 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
   .banniere { height: 220px; }
 }
 @media (max-width: 860px) { .fiche > * { min-width: 0; } .fiche .visuel { max-width: min(380px, 100%); } }
+
+/* ---------- Filtres repliables (téléphone) ---------- */
+.filtres-plus { display: contents; }
+.bouton-filtres { display: none; }
+@media (max-width: 860px) {
+  .filtres.repliables { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px 8px; padding: 10px 0; }
+  .filtres.repliables input[type=search] { width: 100%; max-width: none; min-width: 0; }
+  .bouton-filtres {
+    display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 12px;
+    background: var(--encre); color: var(--parchemin); border: 1px solid var(--trait); border-radius: 6px;
+    font: inherit; font-size: .92rem; cursor: pointer;
+  }
+  .bouton-filtres svg { width: 16px; height: 16px; color: var(--or); }
+  .bouton-filtres[aria-expanded=true] { border-color: var(--or); background: var(--encre-2); }
+  .nb-filtres { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--or); color: var(--abysse); font-size: .72rem; font-weight: 700; line-height: 18px; text-align: center; }
+  .nb-filtres[hidden] { display: none; }
+  .filtres.repliables .bouton-filtres { grid-row: 1; grid-column: 2; }
+  .filtres.repliables .vue { margin-left: 0; grid-row: 1; grid-column: 3; }
+  .filtres.repliables .vue button { padding: 8px 10px; }
+  .filtres-plus { display: none; }
+  .filtres.ouverts .filtres-plus {
+    display: grid; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 12px 10px;
+    padding: 12px; background: rgba(31, 27, 58, .6); border: 1px solid var(--trait); border-radius: 8px;
+  }
+  .filtres-plus .domaines-filtre { grid-column: 1 / -1; justify-content: space-between; }
+  .filtres-plus .domaines-filtre button { width: 42px; height: 42px; padding: 7px; }
+  .filtres-plus .domaines-filtre img { width: 26px; height: 26px; }
+  .filtres-plus label { flex-direction: column; align-items: stretch; gap: 4px; font-size: .78rem; min-width: 0; }
+  .filtres-plus label select { width: 100%; min-width: 0; }
+  .filtres-plus label.case { flex-direction: row; align-items: center; grid-column: 1 / -1; font-size: .88rem; }
+  .filtres-plus .rapide { grid-column: 1 / -1; flex-wrap: wrap; order: 1; }
+  .filtres-plus .rapide > button { flex: 1 1 100%; }
+  .filtres-plus .rapide-options { flex: 1 1 100%; }
+  .filtres-plus .rapide-options select { flex: 1; min-width: 0; }
+  /* Filtres du constructeur de deck : recherche pleine largeur, puis deux listes côte à côte. */
+  .filtres:not(.repliables) input[type=search] { flex: 1 1 100%; max-width: none; }
+  .filtres:not(.repliables) label { flex: 1 1 40%; }
+  .filtres:not(.repliables) label select { flex: 1; min-width: 0; }
+}

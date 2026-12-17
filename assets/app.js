@@ -222,7 +222,24 @@
   }
 
   // Liste filtrable, utilisée par les pages Set, Promos et Recherche.
+  // Sur téléphone, les filtres secondaires sont repliés derrière un bouton « Filtres » (voir .filtres-plus dans style.css).
+  let FILTRES_OUVERTS = false;
+  const boutonFiltres = () => `<button type="button" class="bouton-filtres" aria-expanded="${FILTRES_OUVERTS}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Filtres<span class="nb-filtres" hidden></span></button>`;
+  function brancherFiltres(f, compter) {
+    const b = f.querySelector(".bouton-filtres"), nb = b.querySelector(".nb-filtres");
+    f.classList.toggle("ouverts", FILTRES_OUVERTS);
+    b.addEventListener("click", () => {
+      FILTRES_OUVERTS = !FILTRES_OUVERTS;
+      f.classList.toggle("ouverts", FILTRES_OUVERTS);
+      b.setAttribute("aria-expanded", FILTRES_OUVERTS);
+    });
+    const majNb = () => { const n = compter(); nb.textContent = n; nb.hidden = !n; };
+    majNb();
+    return majNb;
+  }
+
   function listeFiltrable(titreHtml, base, params, route, options) {
+    FILTRES_OUVERTS = false; // chaque nouvelle page commence avec les filtres repliés
     document.body.classList.toggle("mode-rapide", RAPIDE.actif);
     const etat = {
       q: params.get("q") || "",
@@ -243,8 +260,10 @@
 
     app.innerHTML = `${titreHtml}
       <div class="conteneur">
-      <div class="filtres" role="group" aria-label="Filtres">
+      <div class="filtres repliables" role="group" aria-label="Filtres">
         <input type="search" id="fQ" placeholder="Filtrer…" value="${esc(etat.q)}" aria-label="Filtrer par texte">
+        ${boutonFiltres()}
+        <div class="filtres-plus">
         <div class="domaines-filtre" aria-label="Domaines">${doms.map((d) => `<button type="button" data-dom="${d}" style="--dom:${DOM_VAR(d)}" aria-pressed="${etat.dom.includes(d)}" aria-label="Domaine ${esc(NOM_DOM[d] || d)}" title="${esc(NOM_DOM[d] || d)}">${ico("domaines", d)}</button>`).join("")}</div>
         <label>Type <select id="fType"><option value="">Tous</option>${types.map((t) => `<option ${t === etat.type ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
         <label>Rareté <select id="fRar"><option value="">Toutes</option>${rars.map(([id, l]) => `<option value="${id}" ${id === etat.rar ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
@@ -258,6 +277,7 @@
           </span>
         </div>
         <label>Trier <select id="fTri"><option value="">Par numéro</option><option value="prix-desc" ${etat.tri === "prix-desc" ? "selected" : ""}>Prix décroissant</option><option value="prix-asc" ${etat.tri === "prix-asc" ? "selected" : ""}>Prix croissant</option><option value="nom" ${etat.tri === "nom" ? "selected" : ""}>Nom</option>${options.collection ? `<option value="valeur" ${etat.tri === "valeur" ? "selected" : ""}>Valeur possédée</option>` : ""}</select></label>
+        </div>
         <div class="vue" role="group" aria-label="Affichage"><button type="button" data-vue="grille" aria-pressed="${etat.vue === "grille"}">Grille</button><button type="button" data-vue="liste" aria-pressed="${etat.vue === "liste"}">Liste</button></div>
       </div>
       <p class="compteur" id="compteur" aria-live="polite"></p>
@@ -265,6 +285,8 @@
 
     const res = document.getElementById("resultats");
     const compteur = document.getElementById("compteur");
+    const majNbFiltres = brancherFiltres(app.querySelector(".filtres"), () =>
+      etat.dom.length + [etat.type, etat.rar, etat.set, etat.var, etat.tri].filter(Boolean).length);
 
     function majUrl() {
       const p = new URLSearchParams();
@@ -310,7 +332,7 @@
       if (plus) plus.onclick = () => { etat.n += PAGE; rendu(); };
     }
 
-    const maj = () => { etat.n = PAGE; majUrl(); rendu(); };
+    const maj = () => { etat.n = PAGE; majUrl(); majNbFiltres(); rendu(); };
     document.getElementById("fQ").addEventListener("input", (e) => { etat.q = e.target.value; maj(); });
     document.getElementById("fType").addEventListener("change", (e) => { etat.type = e.target.value; maj(); });
     document.getElementById("fRar").addEventListener("change", (e) => { etat.rar = e.target.value; maj(); });
@@ -631,8 +653,10 @@
     const vars = [...new Set(base.map((c) => c.variante))];
     const doms = ORDRE_DOMAINES.filter((d) => D.icones.domaines[d]);
     const sel = (v, x) => (v === x ? "selected" : "");
-    zone.innerHTML = `<div class="filtres filtres-gacha" role="group" aria-label="Filtrer ma collection Gacha">
+    zone.innerHTML = `<div class="filtres filtres-gacha repliables" role="group" aria-label="Filtrer ma collection Gacha">
         <input type="search" id="gQ" placeholder="Filtrer…" value="${esc(GFILTRE.q)}" aria-label="Filtrer par texte">
+        ${boutonFiltres()}
+        <div class="filtres-plus">
         <div class="domaines-filtre" aria-label="Domaines">${doms.map((d) => `<button type="button" data-gdom="${d}" style="--dom:${DOM_VAR(d)}" aria-pressed="${GFILTRE.dom.includes(d)}" aria-label="Domaine ${esc(NOM_DOM[d] || d)}" title="${esc(NOM_DOM[d] || d)}">${ico("domaines", d)}</button>`).join("")}</div>
         <label>Type <select id="gType"><option value="">Tous</option>${types.map((t) => `<option ${sel(t, GFILTRE.type)}>${esc(t)}</option>`).join("")}</select></label>
         <label>Rareté <select id="gRar"><option value="">Toutes</option>${rars.map(([id, l]) => `<option value="${id}" ${sel(id, GFILTRE.rar)}>${esc(l)}</option>`).join("")}</select></label>
@@ -640,11 +664,15 @@
         <label>Finition <select id="gFin"><option value="">Toutes</option><option value="f" ${sel("f", GFILTRE.fin)}>Foil</option><option value="n" ${sel("n", GFILTRE.fin)}>Normale</option><option value="d" ${sel("d", GFILTRE.fin)}>Doublons</option></select></label>
         <label>Trier <select id="gTri"><option value="">Par numéro</option><option value="prix" ${sel("prix", GFILTRE.tri)}>Valeur décroissante</option><option value="qte" ${sel("qte", GFILTRE.tri)}>Quantité</option><option value="nom" ${sel("nom", GFILTRE.tri)}>Nom</option></select></label>
         <label class="case"><input type="checkbox" id="gTout" ${GFILTRE.tout ? "checked" : ""}> Toutes les extensions</label>
+        </div>
       </div>
       <p class="compteur" id="gCompteur" aria-live="polite"></p>
       <div id="gGrille"></div>`;
     const valeurG = (c) => { const e = GACHA.cartes[c.id]; return e.n * prixUnitaire(c, "n", "tendance") + e.f * prixUnitaire(c, "f", "tendance"); };
+    const majNbFiltres = brancherFiltres(zone.querySelector(".filtres"), () =>
+      GFILTRE.dom.length + [GFILTRE.type, GFILTRE.rar, GFILTRE.var, GFILTRE.fin, GFILTRE.tri, GFILTRE.tout].filter(Boolean).length);
     function rendu() {
+      majNbFiltres();
       const q = norm(GFILTRE.q);
       let l = base.filter((c) => {
         const e = GACHA.cartes[c.id];
