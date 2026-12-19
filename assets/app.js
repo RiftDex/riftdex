@@ -1178,7 +1178,7 @@
       const st = document.createElement("div");
       st.className = "revelation" + (nb > 1 ? " multiple" : "");
       st.innerHTML = `<div class="rev-entete"><h2>${nb === 1 ? "Votre booster" : nb + " boosters"}</h2><p>Valeur révélée : <b id="revValeur">${eur(0)}</b> · <span id="revCompte">0 / ${ordre.length}</span></p></div>
-        <div class="rev-table">${ordre.map((x, i) => carteTiree(x, i, "distribuee")).join("")}</div>
+        <div class="rev-table${ordre.some((x) => x.c.orientation === "landscape") ? " avec-paysage" : ""}">${ordre.map((x, i) => carteTiree(x, i, "distribuee")).join("")}</div>
         <div class="rev-commandes">
           <div class="vue" role="group" aria-label="Mode de révélation"><button type="button" data-mode="manuel" aria-pressed="${mode === "manuel"}">Manuel</button><button type="button" data-mode="auto" aria-pressed="${mode === "auto"}">Automatique</button></div>
           <span class="rev-aide">${"Cliquez sur une carte ou appuyez sur Espace"}</span>

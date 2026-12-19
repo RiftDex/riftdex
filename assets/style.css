@@ -604,13 +604,15 @@ body.scene-ouverte { overflow: hidden; }
 .mode-3d .paillettes { z-index: 2; }
 .pack-nb-3d { position: absolute; top: 22px; left: 24px; background: var(--or); color: var(--abysse); font-weight: 800; padding: 5px 14px; border-radius: 20px; z-index: 3; }
 .commandes-scene { z-index: 4; }
-.revelation { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 70px 24px 24px; opacity: 0; transition: opacity .5s; }
+.revelation { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: safe center; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; gap: 18px; padding: 70px 24px 24px; opacity: 0; transition: opacity .5s; }
 .en-revelation .revelation { opacity: 1; }
 .rev-entete { text-align: center; }
 .rev-entete h2 { margin: 0; color: #fff; font-size: clamp(1.6rem, 3vw, 2.4rem); }
 .rev-entete p { margin: 6px 0 0; color: var(--brume); font-variant-numeric: tabular-nums; }
 .rev-entete b { color: var(--or-pale); font-size: 1.15em; }
-.rev-table { display: grid; grid-template-columns: repeat(7, min(150px, 12vw)); gap: 18px 14px; perspective: 1400px; }
+.rev-table { display: grid; grid-template-columns: repeat(7, min(150px, 12vw, calc((100vh - 330px) / 2 * 744 / 1039))); gap: 18px 14px; perspective: 1400px;  max-width: 100%; }
+.rev-table .carte-tiree { min-width: 0; }
+.rev-table.avec-paysage { grid-template-columns: repeat(8, min(150px, 10.5vw, calc((100vh - 330px) / 2 * 744 / 1039))); }
 .revelation.multiple .rev-table { grid-template-columns: repeat(auto-fill, 78px); width: min(1300px, 100%); max-height: 62vh; overflow-y: auto; gap: 10px; justify-content: center; padding: 6px; }
 .revelation.multiple .legende-tirage { display: none; }
 .rev-table .legende-tirage { color: var(--parchemin); }
