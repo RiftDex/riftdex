@@ -344,6 +344,9 @@ table.liste { width: 100%; border-collapse: collapse; font-size: .93rem; }
 .carte-tiree .face { display: block; aspect-ratio: 744/1039; border-radius: 4.5% / 3.2%; overflow: hidden; backface-visibility: hidden; transition: transform .55s var(--ease); }
 .carte-tiree .dos { display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #2d2660, #15122b 70%); box-shadow: inset 0 0 0 2px rgba(217,180,106,.5), 0 6px 16px rgba(0,0,0,.5); }
 .carte-tiree .dos svg { width: 42%; }
+.carte-tiree .dos { overflow: hidden; background: #0b0f11; }
+.carte-tiree .dos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.carte-tiree.paysage .dos img { inset: auto; left: 50%; top: 50%; width: calc(100% * 744 / 1039); height: calc(100% * 1039 / 744); transform: translate(-50%, -50%) rotate(90deg); }
 .carte-tiree .recto { position: absolute; inset: 0 0 auto 0; transform: rotateY(180deg); box-shadow: 0 6px 16px rgba(0,0,0,.5); }
 .carte-tiree .recto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .carte-tiree.retournee .dos { transform: rotateY(-180deg); }

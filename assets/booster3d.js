@@ -242,6 +242,11 @@
     // Cartes face cachée, rangées dans le booster.
     const geoCarte = new THREE.BoxGeometry(0.98, 1.37, 0.006);
     const matDos = new THREE.MeshStandardMaterial({ map: texDosCarte(), metalness: 0.3, roughness: 0.45 });
+    // Dos officiel des cartes classiques, s'il se charge (le site en ligne l'autorise en WebGL).
+    if (window.RIFTDEX_DOS) new THREE.TextureLoader().setCrossOrigin("anonymous").load(window.RIFTDEX_DOS, (t) => {
+      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = rendu.capabilities.getMaxAnisotropy();
+      const ancienne = matDos.map; matDos.map = t; matDos.roughness = 0.5; matDos.metalness = 0.1; matDos.needsUpdate = true; ancienne.dispose();
+    }, undefined, () => { /* on garde le dos dessiné */ });
     const matTranche = new THREE.MeshStandardMaterial({ color: 0xe9e0c8, roughness: 0.8 });
     const cartes = [];
     for (let i = 0; i < 7; i++) {

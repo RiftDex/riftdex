@@ -1020,8 +1020,13 @@
   }
 
   // Recto/verso d'une carte tirée (partagé par la révélation et la table).
+  // Dos officiels des cartes (fournis par Julien) : noir pour légendes et champs de bataille, blanc pour les runes, bleu pour les autres.
+  // Servis par le site en ligne : la copie locale ne garde aucune image.
+  const DOS_BASE = location.protocol.startsWith("http") ? "assets/dos/" : "https://riftdex.github.io/riftdex/assets/dos/";
+  const dosCarte = (c) => DOS_BASE + (c.type.includes("Rune") ? "rune" : c.type.includes("Légende") || c.type.includes("Champ de bataille") ? "legende" : "classique") + ".webp";
+  window.RIFTDEX_DOS = DOS_BASE + "classique.webp";
   const carteTiree = (x, i, cls) => `<button type="button" class="carte-tiree ${cls || ""} t-${palierCarte(x)} rang-${x.rang}${x.foil ? " foil" : ""}${x.c.orientation === "landscape" ? " paysage" : ""}" data-i="${i}" style="--i:${Math.min(i, 40)}" aria-label="Carte face cachée ${i + 1}">
-        <span class="face dos"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 16 16 30 3 16Z" fill="none" stroke="#d9b46a" stroke-width="1.5"/><path d="M16 8 23 16 16 24 9 16Z" fill="#8a7bff"/></svg></span>
+        <span class="face dos"><img src="${esc(dosCarte(x.c))}" alt="" draggable="false"></span>
         <span class="face recto"><img${tourne(x.c)} src="${esc(taille(x.c.image, 400))}" alt="${esc(x.c.nom)}">${x.nouvelle ? '<em class="nouveau">Nouveau</em>' : ""}${x.foil ? '<em class="tag-foil">Foil</em>' : ""}</span>
         <span class="legende-tirage">${esc(x.c.nom)}<b>${eur(prixTirage(x))}</b></span></button>`;
 
