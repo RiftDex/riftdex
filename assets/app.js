@@ -693,9 +693,11 @@
     let t = Math.random(), rar = "common";
     for (const [k, p] of FOIL_RARETE) { if (t < p) { rar = k; break; } t -= p; }
     // Ordre d'un vrai booster : la foil en premier, puis communes, peu communes, rares, et la rune à la fin.
+    // Une foil épique ou mieux est gardée pour la fin (juste avant la rune), pour le suspense.
     const foil = { c: tirer(r[rar].length ? r[rar] : r.common), foil: true, rang: 3 };
     const runeTiree = { c: Math.random() < P_RUNE_ALT && r.runeAlt.length ? tirer(r.runeAlt) : tirer(r.rune), foil: false, rang: 0 };
-    return [foil, ...cartes, runeTiree].filter((x) => x && x.c);
+    const grosseFoil = ORDRE_RARETE.indexOf(foil.c.rarete_id) >= ORDRE_RARETE.indexOf("epic");
+    return (grosseFoil ? [...cartes, foil, runeTiree] : [foil, ...cartes, runeTiree]).filter((x) => x && x.c);
   }
   const prixTirage = (x) => prixUnitaire(x.c, x.foil ? "f" : "n", "tendance") || prixUnitaire(x.c, x.foil ? "n" : "f", "tendance");
   function enregistrerTirage(sid, cartes) {
