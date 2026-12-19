@@ -344,7 +344,7 @@ table.liste { width: 100%; border-collapse: collapse; font-size: .93rem; }
 .carte-tiree .face { display: block; aspect-ratio: 744/1039; border-radius: 4.5% / 3.2%; overflow: hidden; backface-visibility: hidden; transition: transform .55s var(--ease); }
 .carte-tiree .dos { display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #2d2660, #15122b 70%); box-shadow: inset 0 0 0 2px rgba(217,180,106,.5), 0 6px 16px rgba(0,0,0,.5); }
 .carte-tiree .dos svg { width: 42%; }
-.carte-tiree .dos { overflow: hidden; background: #0b0f11; }
+.carte-tiree .dos { position: relative; overflow: hidden; background: #0b0f11; }
 .carte-tiree .dos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .carte-tiree.paysage .dos img { inset: auto; left: 50%; top: 50%; width: calc(100% * 744 / 1039); height: calc(100% * 1039 / 744); transform: translate(-50%, -50%) rotate(90deg); }
 .carte-tiree .recto { position: absolute; inset: 0 0 auto 0; transform: rotateY(180deg); box-shadow: 0 6px 16px rgba(0,0,0,.5); }
@@ -822,3 +822,33 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
 @keyframes aide-pouls { 0%, 100% { box-shadow: 0 0 0 0 rgba(217,180,106,0); } 50% { box-shadow: 0 0 0 6px rgba(217,180,106,.18); } }
 @media (max-width: 640px) { .aide-ouvrir { border-radius: 14px; font-size: .86rem; } .fleche-aide { display: none; } }
 @media (prefers-reduced-motion: reduce) { .aide-ouvrir.visible { animation: none; opacity: 1; } }
+
+/* ---------- Ouverture de plusieurs boosters côte à côte ---------- */
+.scene-booster.mode-multi { display: flex; align-items: center; justify-content: center; }
+.mode-multi .rangee { --l: clamp(70px, calc((100vw - 120px) / 5 - 18px), 150px); display: grid; grid-template-columns: repeat(5, var(--l)); gap: 34px 18px; z-index: 2; touch-action: none; }
+.mode-multi .mini-pack { position: relative; width: var(--l); aspect-ratio: 5 / 8.4; cursor: ew-resize; animation: mini-entree .6s cubic-bezier(.2,.8,.3,1.15) both; animation-delay: calc(var(--i) * 70ms); touch-action: none; -webkit-user-select: none; user-select: none; }
+.mode-multi .mini-flotte { position: absolute; inset: 0; animation: mini-flotte 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -310ms); filter: drop-shadow(0 14px 18px rgba(0,0,0,.55)); }
+.mode-multi .pack-haut, .mode-multi .pack-bas { position: absolute; inset: 0; overflow: hidden; border-radius: 6px; }
+.mode-multi .reflet { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.28) 48%, transparent 60%); background-size: 250% 100%; animation: brille-mini 4s ease-in-out infinite; animation-delay: calc(var(--i) * 120ms); pointer-events: none; }
+.mode-multi .coupe { position: absolute; left: 0; right: 0; top: 12.6%; height: 3px; transform-origin: left; transform: scaleX(var(--prog, 0)); background: linear-gradient(90deg, rgba(var(--lueur), .2), #fff); box-shadow: 0 0 10px 2px rgba(var(--lueur), .9); border-radius: 2px; pointer-events: none; }
+.mode-multi .coupe.inverse { transform-origin: right; background: linear-gradient(270deg, rgba(var(--lueur), .2), #fff); }
+.mode-multi.pret .mini-pack:hover .mini-flotte, .mode-multi .mini-pack.vise .mini-flotte { filter: drop-shadow(0 0 16px rgba(var(--lueur), .75)) drop-shadow(0 14px 18px rgba(0,0,0,.55)); }
+.mode-multi .ouvert .mini-flotte { animation: mini-secousse .35s ease; }
+.mode-multi .ouvert .pack-haut { animation: mini-haut .9s cubic-bezier(.15,.7,.3,1) forwards; }
+.mode-multi .ouvert .pack-bas { animation: mini-bas .9s .35s ease-in forwards; }
+.mode-multi .ouvert .coupe { opacity: 0; transition: opacity .2s; }
+.mode-multi .ouvert::after { content: ""; position: absolute; left: 50%; top: 12%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: rgba(var(--lueur), 1); box-shadow: 0 0 40px 26px rgba(var(--lueur), .8); animation: mini-eclat .8s ease-out forwards; pointer-events: none; }
+.mode-multi .consigne { z-index: 3; pointer-events: none; }
+.consigne.rappel { opacity: 1; animation: rappel .6s ease; color: #fff; }
+@keyframes rappel { 20% { transform: translateX(-8px); } 45% { transform: translateX(7px); } 70% { transform: translateX(-4px); } }
+@keyframes mini-entree { from { opacity: 0; transform: translateY(60vh) rotate(calc((var(--i) - 4.5) * 6deg)) scale(.6); } }
+@keyframes mini-flotte { 50% { transform: translateY(-7px); } }
+@keyframes brille-mini { 0%, 60% { background-position: 150% 0; } 100% { background-position: -100% 0; } }
+@keyframes mini-secousse { 25% { transform: translateX(-4px) rotate(-2deg); } 60% { transform: translateX(3px) rotate(1.5deg); } }
+@keyframes mini-haut { to { transform: translate(calc(var(--sens, 1) * 70%), -160%) rotate(calc(var(--sens, 1) * 50deg)); opacity: 0; } }
+@keyframes mini-bas { to { transform: translateY(18%) scale(.85); opacity: 0; } }
+@keyframes mini-eclat { from { opacity: 1; transform: scale(.4); } to { opacity: 0; transform: scale(3); } }
+@media (max-width: 640px) {
+  .mode-multi .rangee { --l: clamp(54px, calc((100vw - 40px) / 5 - 8px), 90px); gap: 26px 8px; }
+  .mode-multi .pack-nb-3d { top: auto; bottom: 22px; left: 50%; transform: translateX(-50%); }
+}

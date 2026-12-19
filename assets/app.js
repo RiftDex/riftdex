@@ -1030,9 +1030,90 @@
         <span class="face recto"><img${tourne(x.c)} src="${esc(taille(x.c.image, 400))}" alt="${esc(x.c.nom)}">${x.nouvelle ? '<em class="nouveau">Nouveau</em>' : ""}${x.foil ? '<em class="tag-foil">Foil</em>' : ""}</span>
         <span class="legende-tirage">${esc(x.c.nom)}<b>${eur(prixTirage(x))}</b></span></button>`;
 
+  // Plusieurs boosters : ils arrivent côte à côte, un seul geste de déchirure les ouvre tous.
+  function sceneMulti(s, nb, tirages) {
+    const niveau = palierTirage(tirages);
+    const el = document.createElement("div");
+    el.className = "scene-booster mode-multi niveau-" + niveau;
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-label", `Ouverture de ${nb} boosters ${s.nom}`);
+    const piece = (cls, clip) => `<span class="${cls}" style="clip-path:${clip};-webkit-clip-path:${clip}">${visuelBooster(s, 400)}<i class="reflet"></i></span>`;
+    el.innerHTML = `<div class="soleil"></div><div class="flash"></div>
+      <span class="pack-nb-3d">${nb} boosters</span>
+      <div class="rangee" style="--n:${nb}">${Array.from({ length: nb }, (_, i) => `<div class="mini-pack" style="--i:${i}"><div class="mini-flotte">
+        ${piece("pack-bas", CLIP_BAS)}${piece("pack-haut", CLIP_HAUT)}<i class="coupe"></i></div></div>`).join("")}</div>
+      <p class="consigne">Glissez le long du haut d’un seul booster pour les ouvrir tous</p>
+      <div class="commandes-scene">${boutonSon()}<button type="button" class="passer">Passer l'animation</button></div>`;
+    document.body.appendChild(el);
+    document.body.classList.add("scene-ouverte");
+    SON.jouer("arrivee");
+    const packs = [...el.querySelectorAll(".mini-pack")];
+    return new Promise((fini) => {
+      let fait = false, geste = null;
+      const finir = () => {
+        document.removeEventListener("keydown", clavier);
+        el.querySelector(".rangee").remove(); el.querySelector(".consigne").remove(); el.querySelector(".passer").remove(); el.querySelector(".pack-nb-3d").remove();
+        fini(el);
+      };
+      const toutOuvrir = async (depart, sens) => {
+        if (fait) return; fait = true;
+        el.classList.remove("pret"); el.classList.add("ouverture");
+        // La déchirure part du booster choisi et se propage à ses voisins.
+        packs.forEach((p, i) => {
+          const d = Math.abs(i - depart);
+          setTimeout(() => { p.style.setProperty("--sens", sens); p.classList.add("ouvert"); if (d % 3 === 0) SON.jouer("dechirure"); }, d * 90);
+        });
+        const duree = (Math.max(depart, nb - 1 - depart)) * 90;
+        setTimeout(() => { el.classList.add("dechire"); SON.jouer("lumiere", niveau); }, duree + 250);
+        await attendre(duree + 1300);
+        if (fait !== "fini") { fait = "fini"; finir(); }
+      };
+      const clavier = (e) => {
+        if ((e.key === "Enter" || e.key === " ") && el.classList.contains("pret")) { e.preventDefault(); toutOuvrir(0, 1); }
+        if (e.key === "Escape") el.querySelector(".passer")?.click();
+      };
+      document.addEventListener("keydown", clavier);
+      el.querySelector(".passer").addEventListener("click", () => { if (fait === "fini") return; fait = "fini"; finir(); });
+      setTimeout(() => { if (!fait) el.classList.add("pret"); }, 500 + nb * 70);
+      packs.forEach((p, i) => {
+        const coupe = p.querySelector(".coupe");
+        p.addEventListener("pointerdown", (e) => {
+          if (fait) return;
+          const r = p.getBoundingClientRect();
+          geste = { p, i, x0: e.clientX, l: r.width, max: 0, min: 0 };
+          p.setPointerCapture?.(e.pointerId);
+          p.classList.add("vise");
+          e.preventDefault();
+        });
+        p.addEventListener("pointermove", (e) => {
+          if (!geste || geste.p !== p || fait) return;
+          const dx = e.clientX - geste.x0;
+          geste.max = Math.max(geste.max, dx); geste.min = Math.min(geste.min, dx);
+          const prog = Math.max(geste.max, -geste.min) / geste.l;
+          const sens = geste.max >= -geste.min ? 1 : -1;
+          coupe.style.setProperty("--prog", Math.min(prog / 0.5, 1).toFixed(3));
+          coupe.classList.toggle("inverse", sens < 0);
+          if (prog >= 0.5) { geste = null; toutOuvrir(i, sens); }
+        });
+        const lacher = () => {
+          if (!geste || geste.p !== p) return;
+          geste = null; p.classList.remove("vise"); coupe.style.setProperty("--prog", 0);
+          if (!fait) { const c = el.querySelector(".consigne"); if (c) { c.classList.remove("rappel"); void c.offsetWidth; c.classList.add("rappel"); } }
+        };
+        p.addEventListener("pointerup", lacher);
+        p.addEventListener("pointercancel", lacher);
+      });
+    });
+  }
+
   // Ouverture complète : booster 3D (ou version CSS), puis révélation des cartes dans la même scène.
   async function ouvrirAnime(s, nb, tirages, ordre) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    if (nb > 1) {
+      const el = await sceneMulti(s, nb, tirages);
+      await revelation(el, ordre, nb);
+      return true;
+    }
     if (!(window.Booster3D && Booster3D.supporte() && s.booster)) {
       await sceneBooster(s, nb, tirages);
       const el = document.createElement("div");
