@@ -51,7 +51,8 @@
   function prixUnitaire(c, finition, mesure) {
     const p = c.prix;
     if (!p) return 0;
-    const sfx = finition === "f" ? "_foil" : "";
+    // Épiques et au-dessus n'ont qu'un prix : un exemplaire noté « foil » vaut ce prix.
+    const sfx = finition === "f" && !p.prix_unique ? "_foil" : "";
     const a = p[(mesure === "moyenne" ? "moyenne_30j" : "tendance") + sfx];
     const b = p[(mesure === "moyenne" ? "tendance" : "moyenne_30j") + sfx];
     return a ?? b ?? 0;
@@ -502,7 +503,8 @@
     if (!p) return '<p class="prix-absent">Pas encore de prix Cardmarket pour cette version.</p>';
     const ligne = (nom, t, m, b) => (t === null && m === null ? "" :
       `<tr><th scope="row">${nom}</th><td>${eur(t)}</td><td>${eur(m)}</td><td>${eur(b)}</td></tr>`);
-    const lignes = ligne("Normale", p.tendance, p.moyenne_30j, p.prix_bas) + ligne("Foil", p.tendance_foil, p.moyenne_30j_foil, p.prix_bas_foil);
+    const lignes = p.prix_unique ? ligne("Prix", p.tendance, p.moyenne_30j, p.prix_bas)
+      : ligne("Normale", p.tendance, p.moyenne_30j, p.prix_bas) + ligne("Foil", p.tendance_foil, p.moyenne_30j_foil, p.prix_bas_foil);
     return `<section class="prix" aria-label="Prix Cardmarket">
       <table><thead><tr><th></th><th>Tendance</th><th>Moyenne 30 jours</th><th>Prix le plus bas</th></tr></thead>
       <tbody>${lignes || '<tr><td colspan="4">Aucune vente récente.</td></tr>'}</tbody></table>
@@ -1171,7 +1173,7 @@
       for (const id of ids) {
         const c = PAR_ID.get(id), e = COL.cartes[id], p = c && c.prix;
         if (!p || !e) continue;
-        v += e.n * (p[cle] ?? p.tendance ?? 0) + e.f * (p[cle + "_foil"] ?? p.tendance_foil ?? 0);
+        v += e.n * (p[cle] ?? p.tendance ?? 0) + e.f * (p.prix_unique ? (p[cle] ?? p.tendance ?? 0) : (p[cle + "_foil"] ?? p.tendance_foil ?? 0));
       }
       const d = new Date(ref); d.setDate(d.getDate() - decalage);
       return { date: d, valeur: v, estime: true };

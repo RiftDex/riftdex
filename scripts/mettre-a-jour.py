@@ -308,7 +308,32 @@ def boosters(sets):
     return trouves
 
 
-def historique(toutes, date_prix):
+# Épiques et showcases (et au-dessus) : un seul prix, comme sur la page Cardmarket.
+# Le fichier de Cardmarket sépare « normal » et « foil » pour ces cartes, mais l'une des deux
+# colonnes ne vient que d'annonces mal renseignées. On garde la colonne la moins chère.
+RARETES_PRIX_UNIQUE = {"epic", "showcase"}
+CHAMPS = ("tendance", "moyenne_30j", "moyenne_7j", "moyenne_1j", "prix_bas")
+
+
+def prix_unique(toutes):
+    ids = set()
+    for c in toutes:
+        p = c.get("prix")
+        if not p or c.get("rarete_id") not in RARETES_PRIX_UNIQUE:
+            continue
+        n = p.get("tendance") or p.get("moyenne_30j")
+        f = p.get("tendance_foil") or p.get("moyenne_30j_foil")
+        if f and (not n or f < n):
+            for k in CHAMPS:
+                p[k] = p.get(k + "_foil")
+        for k in CHAMPS:
+            p[k + "_foil"] = None
+        p["prix_unique"] = True
+        ids.add(c["id"])
+    return ids
+
+
+def historique(toutes, date_prix, ids_uniques=()):
     """Ajoute les prix du jour à data/historique.json (une entrée par jour) pour le graphique de valeur."""
     chemin = os.path.join(DATA, "historique.json")
     try:
@@ -329,6 +354,12 @@ def historique(toutes, date_prix):
         serie = h["prix"].setdefault(c["id"], [])
         serie.extend([None] * (len(h["dates"]) - len(serie)))
         serie[i] = [p.get("tendance"), p.get("tendance_foil")]
+    # Anciens points enregistrés avant la règle du prix unique : on garde le moins cher des deux.
+    for cid in ids_uniques:
+        for q in h["prix"].get(cid, []):
+            if q and q[1] is not None:
+                q[0] = q[1] if q[0] is None else min(q[0], q[1])
+                q[1] = None
     with open(chemin, "w", encoding="utf-8") as f:
         json.dump(h, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(DATA, "historique.js"), "w", encoding="utf-8") as f:
@@ -489,6 +520,7 @@ def main():
     for sid, s in sets.items():
         s["ordre"] = ordre_promos.index(sid) if sid in ordre_promos else 99
     liste_sets = [s for s in sets.values() if s.get("nb_fiches")]
+    ids_uniques = prix_unique(cartes + promos)
     with open(os.path.join(DATA, "sets.json"), "w", encoding="utf-8") as f:
         json.dump(dict(meta, sets=liste_sets, icones=icones), f, ensure_ascii=False, indent=1)
     with open(os.path.join(DATA, "promos-en.json"), "w", encoding="utf-8") as f:
@@ -501,7 +533,7 @@ def main():
         json.dump(dict(meta, sets=liste_sets, icones=icones, cartes=cartes + promos), f,
                   ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
-    historique(cartes + promos, date_prix)
+    historique(cartes + promos, date_prix, ids_uniques)
     print(f"{len(cartes)} cartes, {len(promos)} promos, {len(liste_sets)} sets -> {DATA}")
 
 
