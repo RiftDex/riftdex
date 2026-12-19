@@ -2237,6 +2237,7 @@
   const SAUV = { fichier: null, permis: false, derniere: null, erreur: "" };
   let minuteurSauv = null;
   function sauvegardeAuto() {
+    if (window.RiftdexCompte) window.RiftdexCompte.changement(); // synchronisation du compte (assets/compte.js)
     clearTimeout(minuteurSauv);
     minuteurSauv = setTimeout(faireSauvegarde, 1500);
   }
@@ -2360,6 +2361,7 @@
     else if (page === "deck") (arg ? pageDeck(arg, params) : pageDecks());
     else if (page === "souhaits") pageSouhaits();
     else if (page === "statistiques") pageStats();
+    else if (page === "compte" && window.RiftdexCompte) window.RiftdexCompte.page(app);
     else introuvable();
     window.scrollTo(0, 0);
   }

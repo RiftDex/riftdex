@@ -38,6 +38,7 @@
     <a href="#/gacha">Pack Vault</a>
     <a href="#/collection">Ma collection <span class="nb-col" id="nbCol"></span></a>
     <a href="#/souhaits">Souhaits <span class="nb-col alerte" id="nbAlertes"></span></a>
+    <a href="#/compte" class="lien-compte" id="lienCompte"><span class="pastille-compte" aria-hidden="true"></span><span class="txt-compte">Se connecter</span></a>
   </nav>
   <form class="recherche-rapide" id="rechercheRapide" role="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2"/></svg>
@@ -53,6 +54,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="data/data.js"></script>
 <script src="assets/booster3d.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/compte.js"></script>
 <script src="assets/app.js"></script>
 <script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body>

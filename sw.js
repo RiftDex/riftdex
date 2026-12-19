@@ -1,7 +1,7 @@
 // Service worker Riftdex : le site s'ouvre hors ligne. Seuls le code et les données sont gardés en cache,
 // jamais les images des cartes (elles restent chargées depuis les serveurs officiels).
-const VERSION = "riftdex-v2";
-const COQUILLE = ["./", "./index.html", "./manifest.webmanifest", "./assets/style.css", "./assets/app.js", "./assets/booster3d.js",
+const VERSION = "riftdex-v3";
+const COQUILLE = ["./", "./index.html", "./manifest.webmanifest", "./assets/style.css", "./assets/config.js", "./assets/compte.js", "./assets/app.js", "./assets/booster3d.js",
   "./assets/vendor/three.min.js", "./data/data.js", "./data/historique.js", "./assets/icones/icone-192.png"];
 
 self.addEventListener("install", (e) => {

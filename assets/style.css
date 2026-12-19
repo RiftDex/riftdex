@@ -939,3 +939,40 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
 .g-curseur[hidden] { display: none; }
 .prix-filtre input[type=number] { background: var(--encre); color: var(--parchemin); border: 1px solid var(--trait); border-radius: 6px; padding: 9px 10px; font: inherit; font-size: .95rem; }
 .prix-filtre input[type=number]::placeholder { color: #7f799f; }
+
+/* ---------- Compte et synchronisation (assets/compte.js) ---------- */
+.lien-compte { display: inline-flex; align-items: center; gap: 7px; }
+.pastille-compte { width: 8px; height: 8px; border-radius: 50%; background: var(--trait); flex: 0 0 auto; display: inline-block; }
+[data-etat="ok"] > .pastille-compte, .pastille-compte[data-etat="ok"] { background: var(--calm); }
+[data-etat="attente"] > .pastille-compte, .pastille-compte[data-etat="attente"] { background: var(--or); }
+[data-etat="ko"] > .pastille-compte, .pastille-compte[data-etat="ko"] { background: var(--fury); }
+.page-compte { display: grid; gap: 18px; max-width: 640px; margin: 18px 0 60px; }
+.carte-compte { background: var(--encre); border: 1px solid var(--trait); border-radius: 14px; padding: 22px 24px; }
+.carte-compte h2 { font-size: 1.25rem; margin: 0 0 12px; }
+.carte-compte p { color: var(--brume); margin: 0 0 10px; }
+.carte-compte.discret { background: transparent; }
+.carte-compte.danger { border-color: rgba(216, 72, 59, .45); }
+.carte-compte.danger button { color: #ffb4ab; border-color: rgba(216, 72, 59, .6); }
+.form-compte { display: grid; gap: 14px; }
+.form-compte > button { justify-self: start; }
+.form-compte label { display: grid; gap: 6px; font-size: .9rem; color: var(--brume); }
+.form-compte input { background: var(--abysse); color: var(--parchemin); border: 1px solid var(--trait); border-radius: 8px; padding: 11px 12px; font: inherit; }
+.form-compte input:focus { border-color: var(--faille); outline: none; }
+.boutons-compte, .choix-compte { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 4px 0 10px; }
+.carte-compte button:not(.bouton-principal):not(.lien), .choix-compte button:not(.bouton-principal) {
+  background: transparent; color: var(--parchemin); border: 1px solid var(--trait); border-radius: 8px; padding: 11px 18px; font: inherit; cursor: pointer; }
+.carte-compte button:not(.bouton-principal):not(.lien):hover, .choix-compte button:not(.bouton-principal):hover { border-color: var(--or); }
+.carte-compte button:disabled { opacity: .55; cursor: wait; }
+.liens-compte { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 0 !important; }
+.email-compte { color: var(--parchemin) !important; font-weight: 600; font-size: 1.05rem; }
+.msg-compte { border-radius: 8px; padding: 10px 14px; font-size: .92rem; }
+.msg-compte.ok { background: rgba(63, 167, 117, .14); color: #bfe8d2 !important; }
+.msg-compte.ko { background: rgba(216, 72, 59, .14); color: #ffc9c2 !important; }
+.dialogue-compte { background: var(--encre); color: var(--parchemin); border: 1px solid var(--trait); border-radius: 16px; padding: 26px; width: min(520px, calc(100vw - 32px)); }
+.dialogue-compte::backdrop { background: rgba(10, 8, 24, .72); }
+.dialogue-compte h2 { font-size: 1.35rem; margin: 0 0 10px; }
+.dialogue-compte p { color: var(--brume); margin: 0 0 12px; }
+.dialogue-compte dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0 0 18px; }
+.dialogue-compte dt { color: var(--or-pale); font-weight: 600; }
+.dialogue-compte dd { margin: 0; }
+.dialogue-compte small { color: var(--brume); }

@@ -20,3 +20,16 @@
 - **data.js allégé** : le script retire les valeurs vides (environ 30 % plus léger), le site les remet au chargement.
 - **Pack Vault** (ancien Gacha) : boosters virtuels présentés en carrousel 3D (visuels officiels), ouverture animée en 3D, carte révélée affichée en grand d'un clic (flèches pour passer aux autres), cartes rangées dans une collection séparée de votre vraie collection.
 - **Decks** : constructeur qui vérifie les règles officielles (1 légende, 1 champion désigné, exactement 40 cartes des deux domaines de la légende, side de 0 ou 8 cartes, 3 exemplaires max par nom side compris, 3 Signature max du champion, 12 runes, 3 champs de bataille différents). Decks enregistrés dans le navigateur, avec export et import. Liste des cartes à acheter pour finir un deck, à copier ou à ajouter d'un coup à la liste de souhaits.
+
+## Comptes par adresse e-mail (synchronisation entre appareils)
+
+Le site peut synchroniser collection et albums, decks, liste de souhaits et Pack Vault entre plusieurs appareils grâce à un compte par e-mail (Supabase, plan gratuit). Tant que `assets/config.js` est vide, la page « Mon compte » indique que les comptes ne sont pas encore activés et rien ne change.
+
+Mise en place (une seule fois) :
+
+1. Créer un projet sur https://supabase.com (région Europe).
+2. SQL Editor > New query : coller `scripts/comptes.sql`, puis Run.
+3. Authentication > URL Configuration : Site URL et Redirect URLs = `https://riftdex.github.io/riftdex/`.
+4. Copier la Project URL et la clé publishable (ou anon) dans `assets/config.js`. Jamais la clé secret / service_role.
+
+Fonctionnement : une ligne par utilisateur (table `sauvegardes`, protégée par RLS) contient le paquet de sauvegarde habituel. Chaque envoi augmente une version ; si deux appareils ont modifié leurs données en même temps, le site propose de fusionner ou de choisir. Avant de remplacer les données d'un appareil, une copie est gardée dans « Restaurer une version précédente ». L'envoi d'e-mails intégré à Supabase est limité à quelques messages par heure.
