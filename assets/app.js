@@ -544,6 +544,7 @@
     if (!r.rune.length) r.rune = r.runeAlt.length ? r.runeAlt : l.filter(rune);
     return (reserves[sid] = r);
   }
+  const NOM_GACHA = "Pack Vault";
   const SETS_GACHA = D.sets.filter((s) => s.categorie === "extension" && reserve(s.id).common.length && reserve(s.id).rare.length);
   const tirer = (l) => l[Math.floor(Math.random() * l.length)];
   function booster(sid) {
@@ -589,37 +590,104 @@
 
   function pageGacha(params) {
     menuActif("gacha");
-    const sid = SETS.has(params.get("set")) && SETS_GACHA.some((s) => s.id === params.get("set")) ? params.get("set") : SETS_GACHA[0].id;
-    const s = SETS.get(sid);
-    app.innerHTML = `<section class="banniere"><img src="${esc(taille(s.image, 1800))}" alt="">
-      <div class="conteneur"><h1>Gacha</h1><p>Ouvrez des boosters virtuels de chaque extension. Les cartes obtenues rejoignent votre collection Gacha, séparée de votre vraie collection.</p></div></section>
-      <div class="conteneur">
-        <nav class="onglets" aria-label="Extension du booster">${SETS_GACHA.map((x) => `<a href="#/gacha?set=${x.id}" ${x.id === sid ? 'aria-current="page"' : ""}>${esc(x.nom)}</a>`).join("")}</nav>
-        <div class="comptoir">
-          <div class="paquet${s.booster ? " officiel" : ""}" aria-hidden="true">${visuelBooster(s, 500)}${s.booster ? "" : `<span>${esc(s.nom)}</span><small>14 cartes</small>`}</div>
-          <div class="comptoir-texte">
-            <h2>Booster ${esc(s.nom)}</h2>
-            <p>7 communes, 3 peu communes, 2 rares ou mieux, 1 foil et 1 rune. Une épique tous les 4 boosters environ, une illustration alternative tous les 12, une hors-série tous les 72.</p>
-            <div class="boutons-gacha">
-              <button type="button" class="bouton-principal" id="ouvrir1">Ouvrir un booster</button>
-              <button type="button" class="bouton-second" id="ouvrir10">Ouvrir 10 boosters</button>
-              ${boutonSon()}
-            </div>
-            <p class="petit">${(GACHA.ouverts[sid] || 0).toLocaleString("fr-FR")} boosters ${esc(s.nom)} ouverts.</p>
-          </div>
+    let sid = SETS.has(params.get("set")) && SETS_GACHA.some((s) => s.id === params.get("set")) ? params.get("set") : SETS_GACHA[0].id;
+    let actif = SETS_GACHA.findIndex((x) => x.id === sid);
+    app.innerHTML = `<section class="vitrine" aria-label="Choisir un booster">
+        <div class="vitrine-fond" id="vitrineFond"></div>
+        <div class="conteneur vitrine-tete"><h1>${NOM_GACHA}</h1><p>Ouvrez des boosters virtuels de chaque extension. Les cartes obtenues rejoignent une collection à part, séparée de votre vraie collection.</p></div>
+        <div class="carrousel" id="carrousel" role="listbox" aria-label="Boosters" tabindex="0">
+          ${SETS_GACHA.map((x, k) => `<div class="booster-c" role="option" data-i="${k}" aria-label="Booster ${esc(x.nom)}">
+            <div class="b3d"><div class="b-face avant">${visuelBooster(x, 500)}<i class="reflet"></i><i class="serti haut"></i><i class="serti bas"></i></div>
+              <div class="b-face dos"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 16 16 30 3 16Z" fill="none" stroke="#d9b46a" stroke-width="1.2"/><path d="M16 8 23 16 16 24 9 16Z" fill="#8a7bff"/></svg></div>
+              <div class="b-tranche gauche"></div><div class="b-tranche droite"></div></div>
+            <div class="ombre-b"></div></div>`).join("")}
+          <button type="button" class="fleche prec" id="cPrec" aria-label="Booster précédent">‹</button>
+          <button type="button" class="fleche suiv" id="cSuiv" aria-label="Booster suivant">›</button>
         </div>
+        <div class="conteneur infos-booster" id="infosBooster" aria-live="polite"></div>
+        <div class="points-c" role="tablist" aria-label="Extensions">${SETS_GACHA.map((x, k) => `<button type="button" role="tab" data-point="${k}" aria-label="${esc(x.nom)}"></button>`).join("")}</div>
+      </section>
+      <div class="conteneur">
         <div id="tirage"></div>
-        <h2>Ma collection Gacha</h2>
+        <h2 id="col">Ma collection ${NOM_GACHA}</h2>
         <div id="statsGacha"></div>
         <div id="colGacha"></div>
-        <p class="sauvegarde"><button type="button" id="resetGacha" class="danger">Réinitialiser la collection Gacha</button></p>
+        <p class="sauvegarde"><button type="button" id="resetGacha" class="danger">Réinitialiser cette collection</button></p>
       </div>`;
-    afficherColGacha(sid);
-    document.getElementById("ouvrir1").addEventListener("click", () => ouvrir(sid, 1));
-    document.getElementById("ouvrir10").addEventListener("click", () => ouvrir(sid, 10));
+    const car = document.getElementById("carrousel");
+    const items = [...car.querySelectorAll(".booster-c")];
+    const n = items.length;
+    const ecart = (k) => { let d = k - actif; if (d > n / 2) d -= n; if (d < -n / 2) d += n; return d; };
+    function infos() {
+      const s = SETS.get(sid);
+      document.getElementById("infosBooster").innerHTML = `<h2>Booster ${esc(s.nom)}</h2>
+        <p>14 cartes : 7 communes, 3 peu communes, 2 rares ou mieux, 1 foil et 1 rune. Une épique tous les 4 boosters environ, une illustration alternative tous les 12, une hors-série tous les 72.</p>
+        <div class="boutons-gacha">
+          <button type="button" class="bouton-principal" id="ouvrir1">Ouvrir un booster</button>
+          <button type="button" class="bouton-second" id="ouvrir10">Ouvrir 10 boosters</button>
+          ${boutonSon()}
+        </div>
+        <p class="petit">${(GACHA.ouverts[sid] || 0).toLocaleString("fr-FR")} boosters ${esc(s.nom)} ouverts.</p>`;
+      document.getElementById("ouvrir1").addEventListener("click", () => ouvrir(sid, 1));
+      document.getElementById("ouvrir10").addEventListener("click", () => ouvrir(sid, 10));
+      document.getElementById("vitrineFond").style.backgroundImage = `url('${taille(s.image, 1600)}')`;
+    }
+    function placer() {
+      items.forEach((el, k) => {
+        const d = ecart(k), a = Math.abs(d);
+        el.style.setProperty("--d", d); el.style.setProperty("--a", a);
+        el.classList.toggle("centre", d === 0);
+        el.setAttribute("aria-selected", d === 0 ? "true" : "false");
+        el.hidden = a > 2;
+      });
+      document.querySelectorAll("[data-point]").forEach((b, k) => b.setAttribute("aria-selected", k === actif ? "true" : "false"));
+    }
+    function choisir(k) {
+      actif = ((k % n) + n) % n;
+      const nouveau = SETS_GACHA[actif].id;
+      placer();
+      if (nouveau === sid) return;
+      sid = nouveau;
+      history.replaceState(null, "", "#/gacha?set=" + sid);
+      infos();
+      afficherColGacha(sid);
+      SON.jouer("froissement");
+    }
+    placer(); infos(); afficherColGacha(sid);
+    document.getElementById("cPrec").addEventListener("click", () => choisir(actif - 1));
+    document.getElementById("cSuiv").addEventListener("click", () => choisir(actif + 1));
+    document.querySelectorAll("[data-point]").forEach((b) => b.addEventListener("click", () => choisir(+b.dataset.point)));
+    car.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); choisir(actif - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); choisir(actif + 1); }
+      if (e.key === "Enter" && e.target === car) ouvrir(sid, 1);
+    });
+    // Glisser pour faire tourner ; clic sur un booster de côté pour l'amener au centre, sur celui du centre pour l'ouvrir.
+    let depart = null, glisse = false;
+    car.addEventListener("pointerdown", (e) => { if (e.target.closest(".fleche")) return; depart = { x: e.clientX, k: actif }; glisse = false; });
+    car.addEventListener("pointermove", (e) => {
+      const c = car.querySelector(".booster-c.centre .b3d");
+      if (c && e.pointerType === "mouse") {
+        const r = c.getBoundingClientRect();
+        c.style.setProperty("--rx", (((e.clientY - r.top) / r.height - 0.5) * -14).toFixed(2) + "deg");
+        c.style.setProperty("--ry", (((e.clientX - r.left) / r.width - 0.5) * 22).toFixed(2) + "deg");
+      }
+      if (!depart) return;
+      const dx = e.clientX - depart.x;
+      if (Math.abs(dx) > 50) { glisse = true; choisir(depart.k - Math.round(dx / 140) || depart.k - Math.sign(dx)); }
+    });
+    car.addEventListener("pointerleave", () => { const c = car.querySelector(".booster-c.centre .b3d"); if (c) { c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); } });
+    addEventListener("pointerup", () => { depart = null; }, { once: false });
+    car.addEventListener("click", (e) => {
+      if (glisse) { glisse = false; return; }
+      const it = e.target.closest(".booster-c");
+      if (!it) return;
+      const k = +it.dataset.i;
+      if (k === actif) ouvrir(sid, 1); else choisir(k);
+    });
     const r = document.getElementById("resetGacha");
     r.addEventListener("click", () => {
-      if (!r.dataset.confirme) { r.dataset.confirme = "1"; r.textContent = "Confirmer : effacer toutes les cartes Gacha"; return; }
+      if (!r.dataset.confirme) { r.dataset.confirme = "1"; r.textContent = "Confirmer : effacer toutes les cartes de cette collection"; return; }
       GACHA.cartes = {}; GACHA.ouverts = {}; GACHA.meilleure = null; sauverGacha(); route();
     });
   }
@@ -655,7 +723,7 @@
     const vars = [...new Set(base.map((c) => c.variante))];
     const doms = ORDRE_DOMAINES.filter((d) => D.icones.domaines[d]);
     const sel = (v, x) => (v === x ? "selected" : "");
-    zone.innerHTML = `<div class="filtres filtres-gacha repliables" role="group" aria-label="Filtrer ma collection Gacha">
+    zone.innerHTML = `<div class="filtres filtres-gacha repliables" role="group" aria-label="Filtrer ma collection Pack Vault">
         <input type="search" id="gQ" placeholder="Filtrer…" value="${esc(GFILTRE.q)}" aria-label="Filtrer par texte">
         ${boutonFiltres()}
         <div class="filtres-plus">
@@ -697,7 +765,7 @@
         const e = GACHA.cartes[c.id];
         return `<div class="bloc-carte hors-rapide"><a class="vignette${c.orientation === "landscape" ? " paysage" : ""}" href="${lienCarte(c)}"><div class="img"><span class="possede-badge">×${e.n + e.f}${e.f ? " · " + e.f + " foil" : ""}</span><img${tourne(c)} src="${esc(taille(c.image, 360))}" alt="${esc(c.nom)}" loading="lazy"></div>
           <div class="legende"><span class="num">${esc(String(c.numero).padStart(3, "0"))}</span><span class="nom">${esc(c.nom)}</span>${prixRef(c) !== null ? `<span class="prix-mini">${eur(prixRef(c))}</span>` : ""}</div></a></div>`;
-      }).join("")}</div>` : '<p class="vide">Aucune carte de votre collection Gacha ne correspond à ces filtres.</p>';
+      }).join("")}</div>` : '<p class="vide">Aucune carte de votre collection Pack Vault ne correspond à ces filtres.</p>';
     }
     const brancher = (id, cle, ev = "change") => { const x = document.getElementById(id); if (x) x.addEventListener(ev, (e) => { GFILTRE[cle] = e.target.value; rendu(); }); };
     brancher("gQ", "q", "input"); brancher("gType", "type"); brancher("gRar", "rar"); brancher("gVar", "var"); brancher("gFin", "fin"); brancher("gTri", "tri");
@@ -1347,7 +1415,7 @@
     document.getElementById("importer").addEventListener("change", async (e) => {
       try {
         const d = JSON.parse(await e.target.files[0].text());
-        if (d.format === "riftdex-sauvegarde") { if (confirm("Restaurer cette sauvegarde complète (collection, decks, souhaits, Gacha) ?")) { await faireSauvegarde(true); restaurerPaquet(d); } return; }
+        if (d.format === "riftdex-sauvegarde") { if (confirm("Restaurer cette sauvegarde complète (collection, decks, souhaits, Pack Vault) ?")) { await faireSauvegarde(true); restaurerPaquet(d); } return; }
         if (!d.cartes) throw new Error();
         COL.cartes = d.cartes; COL.albums = d.albums || [];
         sauver(); toast("Collection importée"); route();
@@ -1898,7 +1966,7 @@
     const fs = !!window.showSaveFilePicker;
     return `<section class="sauv-auto" id="sauvAuto" aria-label="Sauvegarde automatique">
       <h2>Sauvegarde automatique</h2>
-      <p class="chapeau">Collection, albums, decks, liste de souhaits et Gacha sont copiés dans ce navigateur à chaque changement (40 dernières versions).${fs ? " Choisissez aussi un fichier sur votre ordinateur, par exemple dans un dossier OneDrive : il sera réécrit automatiquement." : ""}</p>
+      <p class="chapeau">Collection, albums, decks, liste de souhaits et Pack Vault sont copiés dans ce navigateur à chaque changement (40 dernières versions).${fs ? " Choisissez aussi un fichier sur votre ordinateur, par exemple dans un dossier OneDrive : il sera réécrit automatiquement." : ""}</p>
       <p id="etatSauv" class="etat-sauv"></p>
       <div class="sauvegarde">
         ${fs ? `<button type="button" id="choisirSauv">${SAUV.fichier ? "Changer de fichier" : "Choisir un fichier de sauvegarde"}</button><button type="button" id="reactiverSauv" hidden>Réactiver la sauvegarde dans le fichier</button>` : ""}
