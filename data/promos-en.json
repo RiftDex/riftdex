@@ -48,10 +48,10 @@
    "prix_bas": 30,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 30.43,
-   "moyenne_30j_foil": 38.94,
-   "moyenne_7j_foil": 35.98,
-   "moyenne_1j_foil": 37.87,
+   "tendance_foil": 30.81,
+   "moyenne_30j_foil": 38.73,
+   "moyenne_7j_foil": 35.87,
+   "moyenne_1j_foil": 34,
    "prix_bas_foil": 30
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fbce641f5e4d8cdf2956e8ead5884b6cd3ccd90d-744x1040.png?accountingTag=RB"
@@ -101,10 +101,10 @@
    "prix_bas": 36.49,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 41.8,
-   "moyenne_30j_foil": 45.19,
-   "moyenne_7j_foil": 43.2,
-   "moyenne_1j_foil": 44.55,
+   "tendance_foil": 40.58,
+   "moyenne_30j_foil": 45.29,
+   "moyenne_7j_foil": 42.6,
+   "moyenne_1j_foil": 39.99,
    "prix_bas_foil": 36.49
   },
   "image_exacte": false,
@@ -159,10 +159,10 @@
    "prix_bas": 41.99,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 37.2,
-   "moyenne_30j_foil": 50.38,
-   "moyenne_7j_foil": 45.19,
-   "moyenne_1j_foil": 47.46,
+   "tendance_foil": 39.65,
+   "moyenne_30j_foil": 49.89,
+   "moyenne_7j_foil": 45.29,
+   "moyenne_1j_foil": 46.25,
    "prix_bas_foil": 41.99
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a576472c7bb00f475882ac814e1d8f9be233b402-744x1040.png?accountingTag=RB"
@@ -209,14 +209,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=920110",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 22,
+   "prix_bas": 27.99,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 28.31,
-   "moyenne_30j_foil": 31.91,
-   "moyenne_7j_foil": 29.55,
-   "moyenne_1j_foil": 33.5,
-   "prix_bas_foil": 22
+   "tendance_foil": 27.52,
+   "moyenne_30j_foil": 32.49,
+   "moyenne_7j_foil": 29.33,
+   "moyenne_1j_foil": 29,
+   "prix_bas_foil": 27.99
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0d53b477ed43fb9bbed84858443a606b2b51a2b5-744x1039.png?accountingTag=RB"
@@ -259,14 +259,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=920112",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 10.5,
+   "prix_bas": 10.98,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 11.07,
-   "moyenne_30j_foil": 13.65,
-   "moyenne_7j_foil": 12.02,
-   "moyenne_1j_foil": 13,
-   "prix_bas_foil": 10.5
+   "tendance_foil": 10.09,
+   "moyenne_30j_foil": 13.87,
+   "moyenne_7j_foil": 11.81,
+   "moyenne_1j_foil": 10.95,
+   "prix_bas_foil": 10.98
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f4b396780dd7a5aa1be43f763265f308ee0fe665-1039x744.png?accountingTag=RB"
@@ -367,14 +367,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=922470",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 1490,
+   "prix_bas": 1700,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
    "moyenne_1j_foil": null,
-   "prix_bas_foil": 1490
+   "prix_bas_foil": 1700
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ca217b57d0e8d2e04e7a35105deaa6be17e854f0-744x1039.png?accountingTag=RB"
@@ -3560,14 +3560,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=922550",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 80000,
+   "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
    "moyenne_1j_foil": null,
-   "prix_bas_foil": 80000
+   "prix_bas_foil": null
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/49e81916d7ae72b24de845223e1798652d26e789-744x1039.png?accountingTag=RB"
@@ -3889,14 +3889,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=922560",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 3000,
+   "prix_bas": 2888,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
    "moyenne_1j_foil": null,
-   "prix_bas_foil": 3000
+   "prix_bas_foil": 2888
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ffe064e002d3b9a366748eb85102a769b2545835-744x1039.png?accountingTag=RB"
  },
@@ -4272,14 +4272,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=922597",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 3300,
+   "prix_bas": 3157.85,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
    "moyenne_1j_foil": null,
-   "prix_bas_foil": 3300
+   "prix_bas_foil": 3157.85
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/68e4d3230b785738ae9d86f780f7f5607ef11807-744x1040.png?accountingTag=RB"
  },
@@ -4485,14 +4485,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=922612",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 1400,
+   "prix_bas": 1300,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
    "moyenne_1j_foil": null,
-   "prix_bas_foil": 1400
+   "prix_bas_foil": 1300
   },
   "image_source": "tcgplayer"
  },
@@ -4648,14 +4648,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=922616",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 3990,
+   "prix_bas": 3790.5,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
    "moyenne_1j_foil": null,
-   "prix_bas_foil": 3990
+   "prix_bas_foil": 3790.5
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/656ef2d1724b818e9e737ec5dcce923de067a316-744x1039.png?accountingTag=RB"
  },
@@ -4913,14 +4913,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=922621",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 1050,
+   "prix_bas": 1100,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
    "moyenne_1j_foil": null,
-   "prix_bas_foil": 1050
+   "prix_bas_foil": 1100
   },
   "image_source": "tcgplayer"
  },
@@ -5133,14 +5133,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=922625",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 1500,
+   "prix_bas": 1499,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": null,
-   "moyenne_30j_foil": null,
-   "moyenne_7j_foil": null,
-   "moyenne_1j_foil": null,
-   "prix_bas_foil": 1500
+   "tendance_foil": 1150,
+   "moyenne_30j_foil": 1150,
+   "moyenne_7j_foil": 1150,
+   "moyenne_1j_foil": 1150,
+   "prix_bas_foil": 1499
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0febae9c611339d9ed65c7ebe43237b5ec42c9a3-744x1039.png?accountingTag=RB"
  },
@@ -5243,14 +5243,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=922627",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 800,
+   "prix_bas": 790,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
    "moyenne_1j_foil": null,
-   "prix_bas_foil": 800
+   "prix_bas_foil": 790
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ebc612b2bf6003be8019930e059f0ac119997bc8-744x1039.png?accountingTag=RB"
  },
@@ -6228,14 +6228,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=922645",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 3200,
+   "prix_bas": 3158.75,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
    "moyenne_1j_foil": null,
-   "prix_bas_foil": 3200
+   "prix_bas_foil": 3158.75
   }
  },
  {
@@ -6340,14 +6340,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=922647",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 1780,
+   "prix_bas": 1750,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
    "moyenne_1j_foil": null,
-   "prix_bas_foil": 1780
+   "prix_bas_foil": 1750
   }
  },
  {
@@ -6614,11 +6614,11 @@
   "prix": {
    "id_produit": 850075,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=850075",
-   "tendance": 3.74,
-   "moyenne_30j": 4.34,
-   "prix_bas": 1.99,
-   "moyenne_7j": 4.61,
-   "moyenne_1j": 5.55,
+   "tendance": 3.9,
+   "moyenne_30j": 4.32,
+   "prix_bas": 0.5,
+   "moyenne_7j": 4.07,
+   "moyenne_1j": 4.99,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
@@ -6674,10 +6674,10 @@
    "prix_bas": 6.45,
    "moyenne_7j": 71.26,
    "moyenne_1j": 109.99,
-   "tendance_foil": 31.28,
-   "moyenne_30j_foil": 53.73,
+   "tendance_foil": 30.79,
+   "moyenne_30j_foil": 55.66,
    "moyenne_7j_foil": 39.63,
-   "moyenne_1j_foil": 50.99,
+   "moyenne_1j_foil": 49,
    "prix_bas_foil": 6.45
   }
  },
@@ -6727,14 +6727,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=855678",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 24.25,
+   "prix_bas": 24.22,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 78.49,
-   "moyenne_30j_foil": 131.81,
-   "moyenne_7j_foil": 86.22,
-   "moyenne_1j_foil": 80,
-   "prix_bas_foil": 24.25
+   "tendance_foil": 68.52,
+   "moyenne_30j_foil": 134.13,
+   "moyenne_7j_foil": 84.82,
+   "moyenne_1j_foil": 65,
+   "prix_bas_foil": 24.22
   }
  },
  {
@@ -6838,10 +6838,10 @@
    "prix_bas": 18.36,
    "moyenne_7j": 65,
    "moyenne_1j": 65,
-   "tendance_foil": 47.66,
-   "moyenne_30j_foil": 61.95,
-   "moyenne_7j_foil": 43.41,
-   "moyenne_1j_foil": 42.5,
+   "tendance_foil": 42.84,
+   "moyenne_30j_foil": 60.35,
+   "moyenne_7j_foil": 43.4,
+   "moyenne_1j_foil": 34.9,
    "prix_bas_foil": 18.36
   }
  },
@@ -6945,14 +6945,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=855682",
    "tendance": 14.61,
    "moyenne_30j": 16.25,
-   "prix_bas": 5.38,
+   "prix_bas": 5.37,
    "moyenne_7j": 16.25,
    "moyenne_1j": 10.99,
    "tendance_foil": 10.07,
    "moyenne_30j_foil": 13.2,
    "moyenne_7j_foil": 9.76,
    "moyenne_1j_foil": 9.4,
-   "prix_bas_foil": 5.38
+   "prix_bas_foil": 5.37
   }
  },
  {
@@ -7055,14 +7055,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=855684",
    "tendance": 34.59,
    "moyenne_30j": 28.99,
-   "prix_bas": 8.95,
+   "prix_bas": 8.94,
    "moyenne_7j": 28.99,
    "moyenne_1j": 21.95,
    "tendance_foil": 27.71,
    "moyenne_30j_foil": 26.87,
    "moyenne_7j_foil": 24.33,
    "moyenne_1j_foil": 70,
-   "prix_bas_foil": 8.95
+   "prix_bas_foil": 8.94
   }
  },
  {
@@ -7166,10 +7166,10 @@
    "prix_bas": 10.46,
    "moyenne_7j": 65.33,
    "moyenne_1j": 53,
-   "tendance_foil": 22.53,
-   "moyenne_30j_foil": 37.29,
-   "moyenne_7j_foil": 26.39,
-   "moyenne_1j_foil": 23.31,
+   "tendance_foil": 20.51,
+   "moyenne_30j_foil": 36.79,
+   "moyenne_7j_foil": 25.89,
+   "moyenne_1j_foil": 23,
    "prix_bas_foil": 10.46
   }
  },
@@ -7329,14 +7329,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=855693",
    "tendance": 20,
    "moyenne_30j": 20,
-   "prix_bas": 7.39,
+   "prix_bas": 7.36,
    "moyenne_7j": 20,
    "moyenne_1j": 20,
    "tendance_foil": 15.8,
    "moyenne_30j_foil": 18.65,
    "moyenne_7j_foil": 14.88,
    "moyenne_1j_foil": 14.5,
-   "prix_bas_foil": 7.39
+   "prix_bas_foil": 7.36
   }
  },
  {
@@ -7378,14 +7378,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=855694",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 155,
+   "prix_bas": 180,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 180.15,
    "moyenne_30j_foil": 198.52,
    "moyenne_7j_foil": 182.49,
    "moyenne_1j_foil": 160,
-   "prix_bas_foil": 155
+   "prix_bas_foil": 180
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/64b9df938587aa93a3d0769a349d9b0cc6942dc2-744x1039.png?accountingTag=RB"
  },
@@ -7437,10 +7437,10 @@
    "prix_bas": 6.49,
    "moyenne_7j": 41.83,
    "moyenne_1j": 400,
-   "tendance_foil": 15.33,
-   "moyenne_30j_foil": 16.22,
-   "moyenne_7j_foil": 15.82,
-   "moyenne_1j_foil": 17.46,
+   "tendance_foil": 16.02,
+   "moyenne_30j_foil": 16.19,
+   "moyenne_7j_foil": 16.03,
+   "moyenne_1j_foil": 16.66,
    "prix_bas_foil": 6.49
   }
  },
@@ -7489,14 +7489,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=856008",
    "tendance": 71.64,
    "moyenne_30j": 57.29,
-   "prix_bas": 9.38,
+   "prix_bas": 9.37,
    "moyenne_7j": 60.68,
    "moyenne_1j": 50,
-   "tendance_foil": 37.49,
-   "moyenne_30j_foil": 39.31,
-   "moyenne_7j_foil": 36.96,
-   "moyenne_1j_foil": 35.59,
-   "prix_bas_foil": 9.38
+   "tendance_foil": 36.67,
+   "moyenne_30j_foil": 39.64,
+   "moyenne_7j_foil": 36.03,
+   "moyenne_1j_foil": 33.59,
+   "prix_bas_foil": 9.37
   }
  },
  {
@@ -7547,10 +7547,10 @@
    "prix_bas": 7.5,
    "moyenne_7j": 20.33,
    "moyenne_1j": 19,
-   "tendance_foil": 10.81,
-   "moyenne_30j_foil": 13.27,
-   "moyenne_7j_foil": 12.14,
-   "moyenne_1j_foil": 9.59,
+   "tendance_foil": 10.75,
+   "moyenne_30j_foil": 13.01,
+   "moyenne_7j_foil": 12.05,
+   "moyenne_1j_foil": 10.66,
    "prix_bas_foil": 7.5
   }
  },
@@ -7599,10 +7599,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.57,
    "moyenne_1j": 0.2,
-   "tendance_foil": 0.12,
+   "tendance_foil": 0.11,
    "moyenne_30j_foil": 0.1,
    "moyenne_7j_foil": 0.13,
-   "moyenne_1j_foil": 0.49,
+   "moyenne_1j_foil": 0.02,
    "prix_bas_foil": 0.02
   }
  },
@@ -7646,14 +7646,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=856099",
    "tendance": 0.33,
    "moyenne_30j": 0.34,
-   "prix_bas": 0.05,
+   "prix_bas": 0.1,
    "moyenne_7j": 0.24,
    "moyenne_1j": 0.25,
    "tendance_foil": 0.33,
-   "moyenne_30j_foil": 0.35,
+   "moyenne_30j_foil": 0.34,
    "moyenne_7j_foil": 0.35,
-   "moyenne_1j_foil": 0.49,
-   "prix_bas_foil": 0.05
+   "moyenne_1j_foil": 0.25,
+   "prix_bas_foil": 0.1
   }
  },
  {
@@ -7752,10 +7752,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.16,
    "moyenne_1j": 0.15,
-   "tendance_foil": 0.19,
+   "tendance_foil": 0.17,
    "moyenne_30j_foil": 0.27,
-   "moyenne_7j_foil": 0.25,
-   "moyenne_1j_foil": 0.21,
+   "moyenne_7j_foil": 0.26,
+   "moyenne_1j_foil": 0.14,
    "prix_bas_foil": 0.02
   }
  },
@@ -7808,10 +7808,10 @@
    "prix_bas": 460,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 701.72,
-   "moyenne_30j_foil": 1109.1,
-   "moyenne_7j_foil": 710.83,
-   "moyenne_1j_foil": 500,
+   "tendance_foil": 554.78,
+   "moyenne_30j_foil": 1155.49,
+   "moyenne_7j_foil": 769.16,
+   "moyenne_1j_foil": 599.99,
    "prix_bas_foil": 460
   }
  },
@@ -7860,10 +7860,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.22,
    "moyenne_1j": 0.3,
-   "tendance_foil": 0.1,
+   "tendance_foil": 0.09,
    "moyenne_30j_foil": 0.11,
    "moyenne_7j_foil": 0.08,
-   "moyenne_1j_foil": 0.18,
+   "moyenne_1j_foil": 0.05,
    "prix_bas_foil": 0.02
   }
  },
@@ -7961,14 +7961,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=856105",
    "tendance": 0.49,
    "moyenne_30j": 0.42,
-   "prix_bas": 0.05,
+   "prix_bas": 0.09,
    "moyenne_7j": 0.58,
    "moyenne_1j": 0.35,
    "tendance_foil": 0.42,
    "moyenne_30j_foil": 0.32,
    "moyenne_7j_foil": 0.34,
    "moyenne_1j_foil": 0.28,
-   "prix_bas_foil": 0.05
+   "prix_bas_foil": 0.09
   }
  },
  {
@@ -8014,10 +8014,10 @@
    "prix_bas": 0.5,
    "moyenne_7j": 6.74,
    "moyenne_1j": 7.11,
-   "tendance_foil": 1.32,
-   "moyenne_30j_foil": 1.39,
-   "moyenne_7j_foil": 1.48,
-   "moyenne_1j_foil": 1.5,
+   "tendance_foil": 1.3,
+   "moyenne_30j_foil": 1.38,
+   "moyenne_7j_foil": 1.2,
+   "moyenne_1j_foil": 0.99,
    "prix_bas_foil": 0.5
   }
  },
@@ -8168,14 +8168,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=856109",
    "tendance": 0.32,
    "moyenne_30j": 0.26,
-   "prix_bas": 0.02,
+   "prix_bas": 0.05,
    "moyenne_7j": 0.3,
    "moyenne_1j": 0.3,
    "tendance_foil": 0.37,
-   "moyenne_30j_foil": 0.25,
-   "moyenne_7j_foil": 0.31,
-   "moyenne_1j_foil": 0.99,
-   "prix_bas_foil": 0.02
+   "moyenne_30j_foil": 0.24,
+   "moyenne_7j_foil": 0.3,
+   "moyenne_1j_foil": 0.2,
+   "prix_bas_foil": 0.05
   }
  },
  {
@@ -8272,10 +8272,10 @@
    "prix_bas": 0.04,
    "moyenne_7j": 0.24,
    "moyenne_1j": 0.49,
-   "tendance_foil": 0.36,
-   "moyenne_30j_foil": 0.2,
-   "moyenne_7j_foil": 0.26,
-   "moyenne_1j_foil": 1.5,
+   "tendance_foil": 0.32,
+   "moyenne_30j_foil": 0.19,
+   "moyenne_7j_foil": 0.35,
+   "moyenne_1j_foil": 0.05,
    "prix_bas_foil": 0.04
   },
   "image_exacte": true,
@@ -8321,14 +8321,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=856112",
    "tendance": 2.06,
    "moyenne_30j": 1.51,
-   "prix_bas": 0.74,
+   "prix_bas": 1,
    "moyenne_7j": 1.93,
    "moyenne_1j": 3.39,
    "tendance_foil": 3.23,
-   "moyenne_30j_foil": 3.04,
+   "moyenne_30j_foil": 2.99,
    "moyenne_7j_foil": 3.23,
    "moyenne_1j_foil": 3.47,
-   "prix_bas_foil": 0.74
+   "prix_bas_foil": 1
   }
  },
  {
@@ -8426,10 +8426,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.31,
    "moyenne_1j": 0.49,
-   "tendance_foil": 0.24,
+   "tendance_foil": 0.17,
    "moyenne_30j_foil": 0.26,
-   "moyenne_7j_foil": 0.29,
-   "moyenne_1j_foil": 0.4,
+   "moyenne_7j_foil": 0.25,
+   "moyenne_1j_foil": 0.09,
    "prix_bas_foil": 0.02
   }
  },
@@ -8477,7 +8477,7 @@
    "moyenne_7j": 0.54,
    "moyenne_1j": 1,
    "tendance_foil": 0.41,
-   "moyenne_30j_foil": 0.42,
+   "moyenne_30j_foil": 0.39,
    "moyenne_7j_foil": 0.23,
    "moyenne_1j_foil": 0.24,
    "prix_bas_foil": 0.1
@@ -8529,10 +8529,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.24,
    "moyenne_1j": 0.15,
-   "tendance_foil": 0.11,
-   "moyenne_30j_foil": 0.18,
-   "moyenne_7j_foil": 0.13,
-   "moyenne_1j_foil": 0.12,
+   "tendance_foil": 0.1,
+   "moyenne_30j_foil": 0.17,
+   "moyenne_7j_foil": 0.1,
+   "moyenne_1j_foil": 0.05,
    "prix_bas_foil": 0.02
   }
  },
@@ -8630,14 +8630,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=856118",
    "tendance": 3.16,
    "moyenne_30j": 4.04,
-   "prix_bas": 1.95,
+   "prix_bas": 1.85,
    "moyenne_7j": 3.93,
    "moyenne_1j": 4,
    "tendance_foil": 3.09,
    "moyenne_30j_foil": 3.54,
    "moyenne_7j_foil": 3.58,
    "moyenne_1j_foil": 3.49,
-   "prix_bas_foil": 1.95
+   "prix_bas_foil": 1.85
   }
  },
  {
@@ -8682,14 +8682,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=856119",
    "tendance": 4.75,
    "moyenne_30j": 5.46,
-   "prix_bas": 2.7,
+   "prix_bas": 2.89,
    "moyenne_7j": 5.03,
    "moyenne_1j": 5,
-   "tendance_foil": 3.57,
+   "tendance_foil": 3.45,
    "moyenne_30j_foil": 4.13,
-   "moyenne_7j_foil": 3.96,
-   "moyenne_1j_foil": 3.75,
-   "prix_bas_foil": 2.7
+   "moyenne_7j_foil": 4.02,
+   "moyenne_1j_foil": 3.06,
+   "prix_bas_foil": 2.89
   }
  },
  {
@@ -8737,10 +8737,10 @@
    "prix_bas": 1.99,
    "moyenne_7j": 3.05,
    "moyenne_1j": 3.3,
-   "tendance_foil": 2.57,
-   "moyenne_30j_foil": 2.72,
-   "moyenne_7j_foil": 2.42,
-   "moyenne_1j_foil": 2.75,
+   "tendance_foil": 2.47,
+   "moyenne_30j_foil": 2.78,
+   "moyenne_7j_foil": 2.36,
+   "moyenne_1j_foil": 2.07,
    "prix_bas_foil": 1.99
   }
  },
@@ -8841,10 +8841,10 @@
    "prix_bas": 1.5,
    "moyenne_7j": 3.36,
    "moyenne_1j": 4.8,
-   "tendance_foil": 2.08,
-   "moyenne_30j_foil": 2.34,
-   "moyenne_7j_foil": 2.37,
-   "moyenne_1j_foil": 1.95,
+   "tendance_foil": 2.06,
+   "moyenne_30j_foil": 2.33,
+   "moyenne_7j_foil": 2.38,
+   "moyenne_1j_foil": 2,
    "prix_bas_foil": 1.5
   }
  },
@@ -8894,14 +8894,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=858986",
    "tendance": 49.9,
    "moyenne_30j": 49.9,
-   "prix_bas": 40,
+   "prix_bas": 38,
    "moyenne_7j": 49.9,
    "moyenne_1j": 49.9,
    "tendance_foil": 39.21,
-   "moyenne_30j_foil": 54.51,
+   "moyenne_30j_foil": 58.72,
    "moyenne_7j_foil": 47.28,
    "moyenne_1j_foil": 39,
-   "prix_bas_foil": 40
+   "prix_bas_foil": 38
   }
  },
  {
@@ -8952,8 +8952,8 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 62.78,
-   "moyenne_30j_foil": 71.97,
-   "moyenne_7j_foil": 60.77,
+   "moyenne_30j_foil": 75.12,
+   "moyenne_7j_foil": 59.57,
    "moyenne_1j_foil": 89.9,
    "prix_bas_foil": 51
   }
@@ -9003,14 +9003,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=858988",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 69.98,
+   "prix_bas": 69,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 79.4,
-   "moyenne_30j_foil": 78.88,
-   "moyenne_7j_foil": 77.97,
-   "moyenne_1j_foil": 130,
-   "prix_bas_foil": 69.98
+   "tendance_foil": 78.14,
+   "moyenne_30j_foil": 78.93,
+   "moyenne_7j_foil": 77.25,
+   "moyenne_1j_foil": 69.98,
+   "prix_bas_foil": 69
   }
  },
  {
@@ -9059,14 +9059,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=858989",
    "tendance": 45,
    "moyenne_30j": 45,
-   "prix_bas": 39.9,
+   "prix_bas": 39.8,
    "moyenne_7j": 45,
    "moyenne_1j": 45,
    "tendance_foil": 63.08,
-   "moyenne_30j_foil": 66.9,
-   "moyenne_7j_foil": 59.86,
+   "moyenne_30j_foil": 67.56,
+   "moyenne_7j_foil": 64.09,
    "moyenne_1j_foil": 40,
-   "prix_bas_foil": 39.9
+   "prix_bas_foil": 39.8
   }
  },
  {
@@ -9117,10 +9117,10 @@
    "prix_bas": 115,
    "moyenne_7j": 76.67,
    "moyenne_1j": 90,
-   "tendance_foil": 133.58,
-   "moyenne_30j_foil": 137.43,
-   "moyenne_7j_foil": 139.29,
-   "moyenne_1j_foil": 120,
+   "tendance_foil": 136.49,
+   "moyenne_30j_foil": 135.89,
+   "moyenne_7j_foil": 142.07,
+   "moyenne_1j_foil": 140,
    "prix_bas_foil": 115
   }
  },
@@ -9173,8 +9173,8 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 216.19,
-   "moyenne_30j_foil": 226.49,
-   "moyenne_7j_foil": 191.43,
+   "moyenne_30j_foil": 285.97,
+   "moyenne_7j_foil": 230.71,
    "moyenne_1j_foil": 160,
    "prix_bas_foil": 155
   }
@@ -9227,10 +9227,10 @@
    "prix_bas": 0.05,
    "moyenne_7j": 0.48,
    "moyenne_1j": 0.25,
-   "tendance_foil": 0.45,
+   "tendance_foil": 0.58,
    "moyenne_30j_foil": 0.37,
    "moyenne_7j_foil": 0.38,
-   "moyenne_1j_foil": 0.18,
+   "moyenne_1j_foil": 0.64,
    "prix_bas_foil": 0.05
   }
  },
@@ -9284,7 +9284,7 @@
    "moyenne_7j": 4.02,
    "moyenne_1j": 2.03,
    "tendance_foil": 5.09,
-   "moyenne_30j_foil": 5.4,
+   "moyenne_30j_foil": 5.45,
    "moyenne_7j_foil": 5.04,
    "moyenne_1j_foil": 4.49,
    "prix_bas_foil": 4
@@ -9446,14 +9446,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=862802",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 189,
+   "prix_bas": 189.99,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 293.03,
-   "moyenne_30j_foil": 385.96,
-   "moyenne_7j_foil": 263.57,
-   "moyenne_1j_foil": 270,
-   "prix_bas_foil": 189
+   "tendance_foil": 278.15,
+   "moyenne_30j_foil": 378.6,
+   "moyenne_7j_foil": 255.5,
+   "moyenne_1j_foil": 244.5,
+   "prix_bas_foil": 189.99
   }
  },
  {
@@ -9499,10 +9499,10 @@
    "prix_bas": 20,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 59.3,
-   "moyenne_30j_foil": 57.41,
-   "moyenne_7j_foil": 57.57,
-   "moyenne_1j_foil": 45,
+   "tendance_foil": 56.81,
+   "moyenne_30j_foil": 57.76,
+   "moyenne_7j_foil": 58.14,
+   "moyenne_1j_foil": 49,
    "prix_bas_foil": 20
   }
  },
@@ -9549,10 +9549,10 @@
    "prix_bas": 20,
    "moyenne_7j": 23.99,
    "moyenne_1j": 23.99,
-   "tendance_foil": 28.13,
-   "moyenne_30j_foil": 38.02,
-   "moyenne_7j_foil": 35,
-   "moyenne_1j_foil": 22,
+   "tendance_foil": 26.02,
+   "moyenne_30j_foil": 38,
+   "moyenne_7j_foil": 34.86,
+   "moyenne_1j_foil": 24,
    "prix_bas_foil": 20
   }
  },
@@ -9809,10 +9809,10 @@
    "prix_bas": 3.99,
    "moyenne_7j": 10.33,
    "moyenne_1j": 10,
-   "tendance_foil": 6.55,
-   "moyenne_30j_foil": 9.24,
-   "moyenne_7j_foil": 7.59,
-   "moyenne_1j_foil": 9,
+   "tendance_foil": 7.28,
+   "moyenne_30j_foil": 9.03,
+   "moyenne_7j_foil": 8.08,
+   "moyenne_1j_foil": 11.95,
    "prix_bas_foil": 3.99
   }
  },
@@ -9864,9 +9864,9 @@
    "prix_bas": 2.99,
    "moyenne_7j": 5,
    "moyenne_1j": 5,
-   "tendance_foil": 3.79,
+   "tendance_foil": 3.6,
    "moyenne_30j_foil": 4.1,
-   "moyenne_7j_foil": 3.92,
+   "moyenne_7j_foil": 3.82,
    "moyenne_1j_foil": 3,
    "prix_bas_foil": 2.99
   }
@@ -9919,10 +9919,10 @@
    "prix_bas": 1.99,
    "moyenne_7j": 4.5,
    "moyenne_1j": 5,
-   "tendance_foil": 3.06,
-   "moyenne_30j_foil": 3.92,
-   "moyenne_7j_foil": 2.92,
-   "moyenne_1j_foil": 3.34,
+   "tendance_foil": 3.26,
+   "moyenne_30j_foil": 3.86,
+   "moyenne_7j_foil": 3.09,
+   "moyenne_1j_foil": 3.97,
    "prix_bas_foil": 1.99
   }
  },
@@ -9975,10 +9975,10 @@
    "prix_bas": 2.49,
    "moyenne_7j": 3.7,
    "moyenne_1j": 4,
-   "tendance_foil": 3.79,
-   "moyenne_30j_foil": 4.61,
-   "moyenne_7j_foil": 3.56,
-   "moyenne_1j_foil": 2.99,
+   "tendance_foil": 3.83,
+   "moyenne_30j_foil": 4.62,
+   "moyenne_7j_foil": 3.61,
+   "moyenne_1j_foil": 4.47,
    "prix_bas_foil": 2.49
   }
  },
@@ -10030,9 +10030,9 @@
    "prix_bas": 4.2,
    "moyenne_7j": 12,
    "moyenne_1j": 12.99,
-   "tendance_foil": 5.2,
-   "moyenne_30j_foil": 7.18,
-   "moyenne_7j_foil": 5.89,
+   "tendance_foil": 5.18,
+   "moyenne_30j_foil": 6.93,
+   "moyenne_7j_foil": 5.76,
    "moyenne_1j_foil": 5,
    "prix_bas_foil": 4.2
   }
@@ -10085,10 +10085,10 @@
    "prix_bas": 4.5,
    "moyenne_7j": 12.99,
    "moyenne_1j": 14,
-   "tendance_foil": 6.44,
-   "moyenne_30j_foil": 7.37,
-   "moyenne_7j_foil": 5.58,
-   "moyenne_1j_foil": 4.5,
+   "tendance_foil": 6.04,
+   "moyenne_30j_foil": 7.43,
+   "moyenne_7j_foil": 5.41,
+   "moyenne_1j_foil": 4.99,
    "prix_bas_foil": 4.5
   }
  },
@@ -10141,10 +10141,10 @@
    "prix_bas": 1.99,
    "moyenne_7j": 2.75,
    "moyenne_1j": 3,
-   "tendance_foil": 2.4,
-   "moyenne_30j_foil": 2.96,
-   "moyenne_7j_foil": 2.69,
-   "moyenne_1j_foil": 2.49,
+   "tendance_foil": 2.42,
+   "moyenne_30j_foil": 2.98,
+   "moyenne_7j_foil": 2.73,
+   "moyenne_1j_foil": 2.81,
    "prix_bas_foil": 1.99
   }
  },
@@ -10252,7 +10252,7 @@
    "moyenne_7j": 22.6,
    "moyenne_1j": 25,
    "tendance_foil": 15.59,
-   "moyenne_30j_foil": 17.51,
+   "moyenne_30j_foil": 17.68,
    "moyenne_7j_foil": 16.22,
    "moyenne_1j_foil": 19.99,
    "prix_bas_foil": 3.5
@@ -10364,7 +10364,7 @@
    "moyenne_7j": 24,
    "moyenne_1j": 24,
    "tendance_foil": 19.47,
-   "moyenne_30j_foil": 19.54,
+   "moyenne_30j_foil": 19.74,
    "moyenne_7j_foil": 18.88,
    "moyenne_1j_foil": 20.35,
    "prix_bas_foil": 13
@@ -10475,10 +10475,10 @@
    "prix_bas": 7.49,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 12.55,
-   "moyenne_30j_foil": 18.71,
-   "moyenne_7j_foil": 13.95,
-   "moyenne_1j_foil": 9.68,
+   "tendance_foil": 12.02,
+   "moyenne_30j_foil": 18.45,
+   "moyenne_7j_foil": 13.6,
+   "moyenne_1j_foil": 11.49,
    "prix_bas_foil": 7.49
   }
  },
@@ -10531,10 +10531,10 @@
    "prix_bas": 1.99,
    "moyenne_7j": 3.16,
    "moyenne_1j": 2.99,
-   "tendance_foil": 3.03,
-   "moyenne_30j_foil": 3.16,
+   "tendance_foil": 2.98,
+   "moyenne_30j_foil": 3.18,
    "moyenne_7j_foil": 3.24,
-   "moyenne_1j_foil": 4.75,
+   "moyenne_1j_foil": 2.99,
    "prix_bas_foil": 1.99
   }
  },
@@ -10587,10 +10587,10 @@
    "prix_bas": 3.49,
    "moyenne_7j": 5.5,
    "moyenne_1j": 11,
-   "tendance_foil": 5.62,
-   "moyenne_30j_foil": 5.19,
-   "moyenne_7j_foil": 5.05,
-   "moyenne_1j_foil": 6.7,
+   "tendance_foil": 5.49,
+   "moyenne_30j_foil": 5.2,
+   "moyenne_7j_foil": 5.1,
+   "moyenne_1j_foil": 4.78,
    "prix_bas_foil": 3.49
   }
  },
@@ -10640,14 +10640,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=874136",
    "tendance": 1.99,
    "moyenne_30j": 1.99,
-   "prix_bas": 0.9,
+   "prix_bas": 0.98,
    "moyenne_7j": 1.99,
    "moyenne_1j": 1.99,
-   "tendance_foil": 2.19,
-   "moyenne_30j_foil": 2.07,
-   "moyenne_7j_foil": 2.31,
-   "moyenne_1j_foil": 2.25,
-   "prix_bas_foil": 0.9
+   "tendance_foil": 1.99,
+   "moyenne_30j_foil": 2.02,
+   "moyenne_7j_foil": 2.1,
+   "moyenne_1j_foil": 0.95,
+   "prix_bas_foil": 0.98
   }
  },
  {
@@ -10688,11 +10688,11 @@
   "prix": {
    "id_produit": 881164,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=881164",
-   "tendance": 0.48,
+   "tendance": 0.49,
    "moyenne_30j": 0.43,
    "prix_bas": 0.05,
-   "moyenne_7j": 0.38,
-   "moyenne_1j": 0.55,
+   "moyenne_7j": 0.36,
+   "moyenne_1j": 0.5,
    "tendance_foil": 0.02,
    "moyenne_30j_foil": 8.88,
    "moyenne_7j_foil": 8.88,
@@ -10744,10 +10744,10 @@
    "prix_bas": 20,
    "moyenne_7j": 56.67,
    "moyenne_1j": 60,
-   "tendance_foil": 24.6,
-   "moyenne_30j_foil": 28.91,
-   "moyenne_7j_foil": 25.67,
-   "moyenne_1j_foil": 22.98,
+   "tendance_foil": 25.25,
+   "moyenne_30j_foil": 28.87,
+   "moyenne_7j_foil": 26.1,
+   "moyenne_1j_foil": 29.99,
    "prix_bas_foil": 20
   },
   "image_exacte": true,
@@ -10794,11 +10794,11 @@
   "prix": {
    "id_produit": 900480,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=900480",
-   "tendance": 11.33,
-   "moyenne_30j": 38.75,
+   "tendance": 12.07,
+   "moyenne_30j": 38.36,
    "prix_bas": 20,
-   "moyenne_7j": 26.46,
-   "moyenne_1j": 22,
+   "moyenne_7j": 25.62,
+   "moyenne_1j": 20,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
@@ -10849,11 +10849,11 @@
   "prix": {
    "id_produit": 900504,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=900504",
-   "tendance": 149.75,
-   "moyenne_30j": 261.06,
+   "tendance": 138.95,
+   "moyenne_30j": 256.28,
    "prix_bas": 120,
-   "moyenne_7j": 182.52,
-   "moyenne_1j": 170,
+   "moyenne_7j": 177.68,
+   "moyenne_1j": 173.38,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
@@ -10964,14 +10964,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=866422",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 2000,
+   "prix_bas": 1945,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2957.76,
-   "moyenne_30j_foil": 1115.21,
-   "moyenne_7j_foil": 2635.71,
-   "moyenne_1j_foil": 1000,
-   "prix_bas_foil": 2000
+   "tendance_foil": 2812.11,
+   "moyenne_30j_foil": 1140.49,
+   "moyenne_7j_foil": 2450,
+   "moyenne_1j_foil": 2000,
+   "prix_bas_foil": 1945
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ca8a2e11dd78dd09ad1c9ad3a23e5699254b947e-744x1039.png?accountingTag=RB"
  },
@@ -11075,14 +11075,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=871239",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 990,
+   "prix_bas": 900,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 1476.05,
    "moyenne_30j_foil": 664.28,
    "moyenne_7j_foil": 1054.75,
    "moyenne_1j_foil": 1500,
-   "prix_bas_foil": 990
+   "prix_bas_foil": 900
   }
  },
  {
@@ -15368,10 +15368,10 @@
    "prix_bas": 0.05,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.39,
-   "moyenne_30j_foil": 0.47,
-   "moyenne_7j_foil": 0.23,
-   "moyenne_1j_foil": 0.49,
+   "tendance_foil": 0.38,
+   "moyenne_30j_foil": 0.46,
+   "moyenne_7j_foil": 0.2,
+   "moyenne_1j_foil": 0.25,
    "prix_bas_foil": 0.05
   },
   "image_exacte": true,
@@ -15423,10 +15423,10 @@
    "prix_bas": 1.9,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.43,
-   "moyenne_30j_foil": 2.57,
-   "moyenne_7j_foil": 2.57,
-   "moyenne_1j_foil": 2.05,
+   "tendance_foil": 2.24,
+   "moyenne_30j_foil": 2.37,
+   "moyenne_7j_foil": 2.37,
+   "moyenne_1j_foil": 2.15,
    "prix_bas_foil": 1.9
   },
   "image_exacte": false,
@@ -15478,10 +15478,10 @@
    "prix_bas": 35,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 38,
-   "moyenne_30j_foil": 38,
-   "moyenne_7j_foil": 38,
-   "moyenne_1j_foil": 38,
+   "tendance_foil": 39.5,
+   "moyenne_30j_foil": 39,
+   "moyenne_7j_foil": 39,
+   "moyenne_1j_foil": 39.5,
    "prix_bas_foil": 35
   },
   "image_exacte": false,
@@ -15528,14 +15528,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917404",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.44,
+   "prix_bas": 0.45,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.59,
-   "moyenne_30j_foil": 0.86,
-   "moyenne_7j_foil": 0.66,
-   "moyenne_1j_foil": 0.53,
-   "prix_bas_foil": 0.44
+   "tendance_foil": 0.6,
+   "moyenne_30j_foil": 0.89,
+   "moyenne_7j_foil": 0.67,
+   "moyenne_1j_foil": 0.9,
+   "prix_bas_foil": 0.45
   },
   "image_exacte": true,
   "image_source": "tcgplayer"
@@ -15584,10 +15584,10 @@
    "prix_bas": 23,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 20.78,
-   "moyenne_30j_foil": 28.03,
-   "moyenne_7j_foil": 26.67,
-   "moyenne_1j_foil": 24.62,
+   "tendance_foil": 21.14,
+   "moyenne_30j_foil": 28.1,
+   "moyenne_7j_foil": 26.99,
+   "moyenne_1j_foil": 26.47,
    "prix_bas_foil": 23
   },
   "image_exacte": true,
@@ -15637,10 +15637,10 @@
    "prix_bas": 0.2,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.34,
-   "moyenne_30j_foil": 0.63,
-   "moyenne_7j_foil": 0.47,
-   "moyenne_1j_foil": 0.51,
+   "tendance_foil": 0.37,
+   "moyenne_30j_foil": 0.62,
+   "moyenne_7j_foil": 0.46,
+   "moyenne_1j_foil": 0.5,
    "prix_bas_foil": 0.2
   },
   "image_exacte": false,
@@ -15688,14 +15688,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917407",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.99,
+   "prix_bas": 0.98,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 1.23,
-   "moyenne_30j_foil": 1.34,
-   "moyenne_7j_foil": 1.34,
-   "moyenne_1j_foil": 1.6,
-   "prix_bas_foil": 0.99
+   "tendance_foil": 1,
+   "moyenne_30j_foil": 1.07,
+   "moyenne_7j_foil": 1.07,
+   "moyenne_1j_foil": 0.99,
+   "prix_bas_foil": 0.98
   },
   "image_exacte": true,
   "image_source": "tcgplayer"
@@ -15747,10 +15747,10 @@
    "prix_bas": 44,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 52.02,
-   "moyenne_30j_foil": 62.29,
-   "moyenne_7j_foil": 55.46,
-   "moyenne_1j_foil": 50.71,
+   "tendance_foil": 49.63,
+   "moyenne_30j_foil": 61.99,
+   "moyenne_7j_foil": 53.66,
+   "moyenne_1j_foil": 37.48,
    "prix_bas_foil": 44
   },
   "image_exacte": false,
@@ -15801,10 +15801,10 @@
    "prix_bas": 1.5,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.59,
-   "moyenne_30j_foil": 3.2,
-   "moyenne_7j_foil": 2.69,
-   "moyenne_1j_foil": 2.81,
+   "tendance_foil": 2.49,
+   "moyenne_30j_foil": 3.21,
+   "moyenne_7j_foil": 2.56,
+   "moyenne_1j_foil": 2.03,
    "prix_bas_foil": 1.5
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f95ed6ba0c4d4d357c45bf5bdb1a8e540af1f85f-744x1039.png?accountingTag=RB"
@@ -15851,14 +15851,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917609",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 1.9,
+   "prix_bas": 1.98,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.41,
-   "moyenne_30j_foil": 3.47,
-   "moyenne_7j_foil": 2.54,
-   "moyenne_1j_foil": 2.5,
-   "prix_bas_foil": 1.9
+   "tendance_foil": 2.31,
+   "moyenne_30j_foil": 3.54,
+   "moyenne_7j_foil": 2.51,
+   "moyenne_1j_foil": 2.24,
+   "prix_bas_foil": 1.98
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9b70aa1b334728a3e8beeea0c9154a2d0f79b1eb-744x1039.png?accountingTag=RB"
  },
@@ -15908,7 +15908,7 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 2.72,
-   "moyenne_30j_foil": 3.32,
+   "moyenne_30j_foil": 3.28,
    "moyenne_7j_foil": 2.55,
    "moyenne_1j_foil": 3.83,
    "prix_bas_foil": 2
@@ -15957,14 +15957,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917611",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 1.5,
+   "prix_bas": 0.55,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.13,
-   "moyenne_30j_foil": 3.12,
-   "moyenne_7j_foil": 2.5,
-   "moyenne_1j_foil": 2.82,
-   "prix_bas_foil": 1.5
+   "tendance_foil": 2.01,
+   "moyenne_30j_foil": 3.11,
+   "moyenne_7j_foil": 2.42,
+   "moyenne_1j_foil": 1.79,
+   "prix_bas_foil": 0.55
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3313c73c5b31daa482073bfefbf4d2255a89d7d0-744x1039.png?accountingTag=RB"
  },
@@ -16010,14 +16010,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917612",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 1.94,
+   "prix_bas": 1.99,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.9,
-   "moyenne_30j_foil": 3.69,
-   "moyenne_7j_foil": 3.62,
-   "moyenne_1j_foil": 2.35,
-   "prix_bas_foil": 1.94
+   "tendance_foil": 2.76,
+   "moyenne_30j_foil": 3.71,
+   "moyenne_7j_foil": 3.49,
+   "moyenne_1j_foil": 2.09,
+   "prix_bas_foil": 1.99
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3861fc566891a70c21cf3d3075adec716deb7080-744x1039.png?accountingTag=RB"
  },
@@ -16066,10 +16066,10 @@
    "prix_bas": 1.7,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.6,
-   "moyenne_30j_foil": 2.95,
-   "moyenne_7j_foil": 2.88,
-   "moyenne_1j_foil": 2.07,
+   "tendance_foil": 2.5,
+   "moyenne_30j_foil": 2.94,
+   "moyenne_7j_foil": 2.63,
+   "moyenne_1j_foil": 1.94,
    "prix_bas_foil": 1.7
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/71e7d71ebadb81ccad7ca4cb8b3fb85d2f5fd4bf-744x1039.png?accountingTag=RB"
@@ -16116,7 +16116,7 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.15,
-   "moyenne_30j_foil": 0.3,
+   "moyenne_30j_foil": 0.29,
    "moyenne_7j_foil": 0.16,
    "moyenne_1j_foil": 0.3,
    "prix_bas_foil": 0.03
@@ -16162,14 +16162,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917624",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.03,
+   "prix_bas": 0.02,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.04,
    "moyenne_30j_foil": 0.44,
    "moyenne_7j_foil": 0.27,
    "moyenne_1j_foil": 0.34,
-   "prix_bas_foil": 0.03
+   "prix_bas_foil": 0.02
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3adae96f4731752074cf2145507a175dee800411-744x1039.png?accountingTag=RB"
@@ -16212,14 +16212,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917625",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.04,
+   "prix_bas": 0.05,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.34,
-   "moyenne_30j_foil": 0.57,
-   "moyenne_7j_foil": 0.46,
-   "moyenne_1j_foil": 0.39,
-   "prix_bas_foil": 0.04
+   "moyenne_30j_foil": 0.56,
+   "moyenne_7j_foil": 0.47,
+   "moyenne_1j_foil": 0.25,
+   "prix_bas_foil": 0.05
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/02ef2a5c93cf60048bb932a709d3a5b17b93bb1d-744x1039.png?accountingTag=RB"
@@ -16266,7 +16266,7 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.27,
-   "moyenne_30j_foil": 0.46,
+   "moyenne_30j_foil": 0.47,
    "moyenne_7j_foil": 0.27,
    "moyenne_1j_foil": 0.1,
    "prix_bas_foil": 0.1
@@ -16365,8 +16365,8 @@
    "moyenne_1j": null,
    "tendance_foil": 0.37,
    "moyenne_30j_foil": 0.41,
-   "moyenne_7j_foil": 0.31,
-   "moyenne_1j_foil": 0.29,
+   "moyenne_7j_foil": 0.29,
+   "moyenne_1j_foil": 0.4,
    "prix_bas_foil": 0.03
   },
   "image_exacte": true,
@@ -16452,14 +16452,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917630",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.59,
+   "prix_bas": 0.5,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 1.3,
-   "moyenne_30j_foil": 1.48,
-   "moyenne_7j_foil": 1.22,
-   "moyenne_1j_foil": 0.93,
-   "prix_bas_foil": 0.59
+   "tendance_foil": 1.24,
+   "moyenne_30j_foil": 1.44,
+   "moyenne_7j_foil": 1.17,
+   "moyenne_1j_foil": 0.98,
+   "prix_bas_foil": 0.5
   },
   "image_exacte": true,
   "image_source": "tcgplayer"
@@ -16506,7 +16506,7 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.13,
-   "moyenne_30j_foil": 0.35,
+   "moyenne_30j_foil": 0.36,
    "moyenne_7j_foil": 0.27,
    "moyenne_1j_foil": 0.33,
    "prix_bas_foil": 0.05
@@ -16556,7 +16556,7 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.18,
-   "moyenne_30j_foil": 0.22,
+   "moyenne_30j_foil": 0.21,
    "moyenne_7j_foil": 0.17,
    "moyenne_1j_foil": 0.1,
    "prix_bas_foil": 0.02
@@ -16606,7 +16606,7 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.19,
-   "moyenne_30j_foil": 0.44,
+   "moyenne_30j_foil": 0.43,
    "moyenne_7j_foil": 0.23,
    "moyenne_1j_foil": 0.5,
    "prix_bas_foil": 0.02
@@ -16656,7 +16656,7 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.36,
-   "moyenne_30j_foil": 0.56,
+   "moyenne_30j_foil": 0.53,
    "moyenne_7j_foil": 0.46,
    "moyenne_1j_foil": 1,
    "prix_bas_foil": 0.1
@@ -16702,14 +16702,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917635",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.03,
+   "prix_bas": 0.05,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.35,
-   "moyenne_30j_foil": 0.56,
+   "moyenne_30j_foil": 0.58,
    "moyenne_7j_foil": 0.45,
    "moyenne_1j_foil": 0.44,
-   "prix_bas_foil": 0.03
+   "prix_bas_foil": 0.05
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0d9af22d38d32b0ec2a6584d25abe201730f9e11-744x1039.png?accountingTag=RB"
@@ -16805,10 +16805,10 @@
    "prix_bas": 0.08,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.33,
-   "moyenne_30j_foil": 0.38,
-   "moyenne_7j_foil": 0.38,
-   "moyenne_1j_foil": 0.43,
+   "tendance_foil": 0.31,
+   "moyenne_30j_foil": 0.39,
+   "moyenne_7j_foil": 0.35,
+   "moyenne_1j_foil": 0.22,
    "prix_bas_foil": 0.08
   },
   "image_exacte": false,
@@ -16852,14 +16852,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917638",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.15,
+   "prix_bas": 0.17,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.52,
-   "moyenne_30j_foil": 0.85,
-   "moyenne_7j_foil": 0.55,
-   "moyenne_1j_foil": 0.74,
-   "prix_bas_foil": 0.15
+   "tendance_foil": 0.51,
+   "moyenne_30j_foil": 0.86,
+   "moyenne_7j_foil": 0.57,
+   "moyenne_1j_foil": 0.84,
+   "prix_bas_foil": 0.17
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/dba5c879aae5c614198eb8408e0104a1b0618102-744x1039.png?accountingTag=RB"
@@ -16906,7 +16906,7 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.23,
-   "moyenne_30j_foil": 0.33,
+   "moyenne_30j_foil": 0.32,
    "moyenne_7j_foil": 0.27,
    "moyenne_1j_foil": 0.19,
    "prix_bas_foil": 0.05
@@ -17002,14 +17002,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917641",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.65,
+   "prix_bas": 0.6,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 1.44,
-   "moyenne_30j_foil": 1.69,
-   "moyenne_7j_foil": 1.41,
-   "moyenne_1j_foil": 1.01,
-   "prix_bas_foil": 0.65
+   "tendance_foil": 1.4,
+   "moyenne_30j_foil": 1.66,
+   "moyenne_7j_foil": 1.34,
+   "moyenne_1j_foil": 1.02,
+   "prix_bas_foil": 0.6
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b7ff5684309bcd346e6b3534e0d1f38ec1a38726-744x1039.png?accountingTag=RB"
@@ -17055,10 +17055,10 @@
    "prix_bas": 0.7,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 1.5,
-   "moyenne_30j_foil": 2.12,
-   "moyenne_7j_foil": 1.78,
-   "moyenne_1j_foil": 3,
+   "tendance_foil": 1.54,
+   "moyenne_30j_foil": 2.16,
+   "moyenne_7j_foil": 1.63,
+   "moyenne_1j_foil": 2.2,
    "prix_bas_foil": 0.7
   },
   "image_exacte": false,
@@ -17105,10 +17105,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.32,
-   "moyenne_30j_foil": 0.44,
-   "moyenne_7j_foil": 0.39,
-   "moyenne_1j_foil": 0.27,
+   "tendance_foil": 0.29,
+   "moyenne_30j_foil": 0.43,
+   "moyenne_7j_foil": 0.37,
+   "moyenne_1j_foil": 0.12,
    "prix_bas_foil": 0.02
   },
   "image_exacte": false,
@@ -17156,7 +17156,7 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.3,
-   "moyenne_30j_foil": 0.32,
+   "moyenne_30j_foil": 0.31,
    "moyenne_7j_foil": 0.23,
    "moyenne_1j_foil": 0.02,
    "prix_bas_foil": 0.02
@@ -17204,7 +17204,7 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.28,
-   "moyenne_30j_foil": 0.49,
+   "moyenne_30j_foil": 0.46,
    "moyenne_7j_foil": 0.31,
    "moyenne_1j_foil": 0.52,
    "prix_bas_foil": 0.05
@@ -17254,7 +17254,7 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.21,
-   "moyenne_30j_foil": 0.61,
+   "moyenne_30j_foil": 0.62,
    "moyenne_7j_foil": 0.39,
    "moyenne_1j_foil": 0.6,
    "prix_bas_foil": 0.1
@@ -17614,10 +17614,10 @@
    "prix_bas": 0.4,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.98,
-   "moyenne_30j_foil": 1.25,
-   "moyenne_7j_foil": 1.03,
-   "moyenne_1j_foil": 0.45,
+   "tendance_foil": 1.06,
+   "moyenne_30j_foil": 1.2,
+   "moyenne_7j_foil": 1.05,
+   "moyenne_1j_foil": 1.5,
    "prix_bas_foil": 0.4
   },
   "image_source": "tcgplayer"
@@ -17665,14 +17665,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=922696",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 18,
+   "prix_bas": 19.99,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 20.63,
-   "moyenne_30j_foil": 25.96,
-   "moyenne_7j_foil": 21.64,
-   "moyenne_1j_foil": 20.9,
-   "prix_bas_foil": 18
+   "tendance_foil": 20.51,
+   "moyenne_30j_foil": 26.07,
+   "moyenne_7j_foil": 21.41,
+   "moyenne_1j_foil": 21.48,
+   "prix_bas_foil": 19.99
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/60e0711c64958cc3a59a3bd3bf4c013758b1b92b-744x1039.png?accountingTag=RB"
@@ -17720,14 +17720,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=922697",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 180,
+   "prix_bas": 194.95,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 208.59,
-   "moyenne_30j_foil": 228.13,
-   "moyenne_7j_foil": 228.13,
-   "moyenne_1j_foil": 195,
-   "prix_bas_foil": 180
+   "tendance_foil": 204.89,
+   "moyenne_30j_foil": 221.52,
+   "moyenne_7j_foil": 221.52,
+   "moyenne_1j_foil": 205,
+   "prix_bas_foil": 194.95
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/53a7fdbb66f0d05111f4a7f54853db30f62fa5c4-744x1039.png?accountingTag=RB"
@@ -17766,11 +17766,11 @@
   "prix": {
    "id_produit": 924004,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=924004",
-   "tendance": 85,
-   "moyenne_30j": 90,
-   "prix_bas": 75,
-   "moyenne_7j": 90,
-   "moyenne_1j": 80,
+   "tendance": 75,
+   "moyenne_30j": 86.25,
+   "prix_bas": 29.95,
+   "moyenne_7j": 86.25,
+   "moyenne_1j": 75,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
@@ -17822,14 +17822,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=927455",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.57,
+   "prix_bas": 0.5,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.74,
+   "tendance_foil": 0.72,
    "moyenne_30j_foil": 0.86,
-   "moyenne_7j_foil": 0.84,
-   "moyenne_1j_foil": 0.72,
-   "prix_bas_foil": 0.57
+   "moyenne_7j_foil": 0.81,
+   "moyenne_1j_foil": 0.74,
+   "prix_bas_foil": 0.5
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f95ed6ba0c4d4d357c45bf5bdb1a8e540af1f85f-744x1039.png?accountingTag=RB"
  },
@@ -17875,14 +17875,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=927468",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.68,
+   "prix_bas": 0.6,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.77,
-   "moyenne_30j_foil": 0.89,
-   "moyenne_7j_foil": 0.87,
-   "moyenne_1j_foil": 0.72,
-   "prix_bas_foil": 0.68
+   "tendance_foil": 0.75,
+   "moyenne_30j_foil": 0.88,
+   "moyenne_7j_foil": 0.85,
+   "moyenne_1j_foil": 0.77,
+   "prix_bas_foil": 0.6
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9b70aa1b334728a3e8beeea0c9154a2d0f79b1eb-744x1039.png?accountingTag=RB"
  },
@@ -17928,14 +17928,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=927471",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.48,
+   "prix_bas": 0.47,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.76,
+   "tendance_foil": 0.7,
    "moyenne_30j_foil": 0.85,
-   "moyenne_7j_foil": 0.83,
-   "moyenne_1j_foil": 0.73,
-   "prix_bas_foil": 0.48
+   "moyenne_7j_foil": 0.82,
+   "moyenne_1j_foil": 0.64,
+   "prix_bas_foil": 0.47
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/33df1c56c6e76f9cb783c19161f16fcdbdc20f98-744x1039.png?accountingTag=RB"
  },
@@ -17981,14 +17981,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=927474",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.58,
+   "prix_bas": 0.5,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.74,
+   "tendance_foil": 0.72,
    "moyenne_30j_foil": 0.85,
-   "moyenne_7j_foil": 0.85,
-   "moyenne_1j_foil": 0.72,
-   "prix_bas_foil": 0.58
+   "moyenne_7j_foil": 0.83,
+   "moyenne_1j_foil": 0.74,
+   "prix_bas_foil": 0.5
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3313c73c5b31daa482073bfefbf4d2255a89d7d0-744x1039.png?accountingTag=RB"
  },
@@ -18034,14 +18034,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=927476",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.48,
+   "prix_bas": 0.45,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.76,
-   "moyenne_30j_foil": 0.89,
-   "moyenne_7j_foil": 0.88,
-   "moyenne_1j_foil": 0.73,
-   "prix_bas_foil": 0.48
+   "tendance_foil": 0.71,
+   "moyenne_30j_foil": 0.88,
+   "moyenne_7j_foil": 0.83,
+   "moyenne_1j_foil": 0.67,
+   "prix_bas_foil": 0.45
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3861fc566891a70c21cf3d3075adec716deb7080-744x1039.png?accountingTag=RB"
  },
@@ -18087,14 +18087,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=927479",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.48,
+   "prix_bas": 0.45,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.74,
+   "tendance_foil": 0.7,
    "moyenne_30j_foil": 0.85,
-   "moyenne_7j_foil": 0.84,
-   "moyenne_1j_foil": 0.73,
-   "prix_bas_foil": 0.48
+   "moyenne_7j_foil": 0.81,
+   "moyenne_1j_foil": 0.68,
+   "prix_bas_foil": 0.45
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/71e7d71ebadb81ccad7ca4cb8b3fb85d2f5fd4bf-744x1039.png?accountingTag=RB"
  },
@@ -18147,10 +18147,10 @@
    "prix_bas": 0.13,
    "moyenne_7j": 0.77,
    "moyenne_1j": 1.99,
-   "tendance_foil": 0.44,
+   "tendance_foil": 0.51,
    "moyenne_30j_foil": 0.59,
-   "moyenne_7j_foil": 0.51,
-   "moyenne_1j_foil": 0.5,
+   "moyenne_7j_foil": 0.55,
+   "moyenne_1j_foil": 1.03,
    "prix_bas_foil": 0.13
   }
  },
@@ -18198,14 +18198,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=873230",
    "tendance": 130,
    "moyenne_30j": 120,
-   "prix_bas": 69.99,
+   "prix_bas": 70,
    "moyenne_7j": 120,
    "moyenne_1j": 130,
-   "tendance_foil": 74.71,
-   "moyenne_30j_foil": 87.93,
-   "moyenne_7j_foil": 81.8,
-   "moyenne_1j_foil": 75,
-   "prix_bas_foil": 69.99
+   "tendance_foil": 73.13,
+   "moyenne_30j_foil": 87.04,
+   "moyenne_7j_foil": 79.42,
+   "moyenne_1j_foil": 69.99,
+   "prix_bas_foil": 70
   }
  },
  {
@@ -18354,14 +18354,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=874098",
    "tendance": 37.49,
    "moyenne_30j": 37.49,
-   "prix_bas": 24.9,
+   "prix_bas": 24.5,
    "moyenne_7j": 37.49,
    "moyenne_1j": 37.49,
    "tendance_foil": 25.24,
-   "moyenne_30j_foil": 30.71,
+   "moyenne_30j_foil": 30.85,
    "moyenne_7j_foil": 25.47,
    "moyenne_1j_foil": 24.99,
-   "prix_bas_foil": 24.9
+   "prix_bas_foil": 24.5
   }
  },
  {
@@ -18409,10 +18409,10 @@
    "prix_bas": 2.78,
    "moyenne_7j": 6.65,
    "moyenne_1j": 6.23,
-   "tendance_foil": 3.27,
-   "moyenne_30j_foil": 4.25,
-   "moyenne_7j_foil": 3.72,
-   "moyenne_1j_foil": 3.12,
+   "tendance_foil": 3.24,
+   "moyenne_30j_foil": 4.22,
+   "moyenne_7j_foil": 3.6,
+   "moyenne_1j_foil": 3.1,
    "prix_bas_foil": 2.78
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f95ed6ba0c4d4d357c45bf5bdb1a8e540af1f85f-744x1039.png?accountingTag=RB"
@@ -18462,10 +18462,10 @@
    "prix_bas": 3,
    "moyenne_7j": 6.78,
    "moyenne_1j": 3.95,
-   "tendance_foil": 4,
-   "moyenne_30j_foil": 4.63,
-   "moyenne_7j_foil": 4.05,
-   "moyenne_1j_foil": 3.27,
+   "tendance_foil": 3.96,
+   "moyenne_30j_foil": 4.61,
+   "moyenne_7j_foil": 3.79,
+   "moyenne_1j_foil": 3.65,
    "prix_bas_foil": 3
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9b70aa1b334728a3e8beeea0c9154a2d0f79b1eb-744x1039.png?accountingTag=RB"
@@ -18516,7 +18516,7 @@
    "moyenne_7j": 6.24,
    "moyenne_1j": 5.25,
    "tendance_foil": 4.1,
-   "moyenne_30j_foil": 4.65,
+   "moyenne_30j_foil": 4.69,
    "moyenne_7j_foil": 3.94,
    "moyenne_1j_foil": 3.74,
    "prix_bas_foil": 3.88
@@ -18568,10 +18568,10 @@
    "prix_bas": 2.5,
    "moyenne_7j": 4.13,
    "moyenne_1j": 3.95,
-   "tendance_foil": 3.26,
-   "moyenne_30j_foil": 3.82,
-   "moyenne_7j_foil": 3.41,
-   "moyenne_1j_foil": 2.5,
+   "tendance_foil": 3.29,
+   "moyenne_30j_foil": 3.77,
+   "moyenne_7j_foil": 3.31,
+   "moyenne_1j_foil": 3.09,
    "prix_bas_foil": 2.5
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3313c73c5b31daa482073bfefbf4d2255a89d7d0-744x1039.png?accountingTag=RB"
@@ -18621,10 +18621,10 @@
    "prix_bas": 4.89,
    "moyenne_7j": 6.7,
    "moyenne_1j": 6.71,
-   "tendance_foil": 5.06,
-   "moyenne_30j_foil": 5.87,
-   "moyenne_7j_foil": 5.78,
-   "moyenne_1j_foil": 4.77,
+   "tendance_foil": 5.1,
+   "moyenne_30j_foil": 5.9,
+   "moyenne_7j_foil": 5.7,
+   "moyenne_1j_foil": 5.54,
    "prix_bas_foil": 4.89
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3861fc566891a70c21cf3d3075adec716deb7080-744x1039.png?accountingTag=RB"
@@ -18674,10 +18674,10 @@
    "prix_bas": 2,
    "moyenne_7j": 4.88,
    "moyenne_1j": 4.95,
-   "tendance_foil": 3.91,
-   "moyenne_30j_foil": 4.59,
-   "moyenne_7j_foil": 4.62,
-   "moyenne_1j_foil": 2,
+   "tendance_foil": 3.67,
+   "moyenne_30j_foil": 4.71,
+   "moyenne_7j_foil": 4.58,
+   "moyenne_1j_foil": 3,
    "prix_bas_foil": 2
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/71e7d71ebadb81ccad7ca4cb8b3fb85d2f5fd4bf-744x1039.png?accountingTag=RB"
@@ -18728,10 +18728,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.14,
    "moyenne_1j": 0.17,
-   "tendance_foil": 0.13,
-   "moyenne_30j_foil": 0.13,
-   "moyenne_7j_foil": 0.14,
-   "moyenne_1j_foil": 0.1,
+   "tendance_foil": 0.15,
+   "moyenne_30j_foil": 0.14,
+   "moyenne_7j_foil": 0.16,
+   "moyenne_1j_foil": 0.25,
    "prix_bas_foil": 0.02
   }
  },
@@ -18832,10 +18832,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.14,
    "moyenne_1j": 0.16,
-   "tendance_foil": 0.11,
-   "moyenne_30j_foil": 0.14,
+   "tendance_foil": 0.1,
+   "moyenne_30j_foil": 0.13,
    "moyenne_7j_foil": 0.13,
-   "moyenne_1j_foil": 0.17,
+   "moyenne_1j_foil": 0.04,
    "prix_bas_foil": 0.02
   }
  },
@@ -18937,10 +18937,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.09,
    "moyenne_1j": 0.25,
-   "tendance_foil": 0.08,
-   "moyenne_30j_foil": 0.08,
-   "moyenne_7j_foil": 0.07,
-   "moyenne_1j_foil": 0.15,
+   "tendance_foil": 0.07,
+   "moyenne_30j_foil": 0.07,
+   "moyenne_7j_foil": 0.06,
+   "moyenne_1j_foil": 0.03,
    "prix_bas_foil": 0.02
   }
  },
@@ -19041,10 +19041,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.13,
    "moyenne_1j": 0.75,
-   "tendance_foil": 0.24,
-   "moyenne_30j_foil": 0.22,
-   "moyenne_7j_foil": 0.22,
-   "moyenne_1j_foil": 0.14,
+   "tendance_foil": 0.21,
+   "moyenne_30j_foil": 0.21,
+   "moyenne_7j_foil": 0.24,
+   "moyenne_1j_foil": 0.1,
    "prix_bas_foil": 0.02
   }
  },
@@ -19144,10 +19144,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.1,
    "moyenne_1j": 0.25,
-   "tendance_foil": 0.2,
+   "tendance_foil": 0.19,
    "moyenne_30j_foil": 0.14,
-   "moyenne_7j_foil": 0.15,
-   "moyenne_1j_foil": 0.2,
+   "moyenne_7j_foil": 0.16,
+   "moyenne_1j_foil": 0.05,
    "prix_bas_foil": 0.02
   }
  },
@@ -19250,7 +19250,7 @@
    "moyenne_7j": 0.17,
    "moyenne_1j": 0.17,
    "tendance_foil": 0.15,
-   "moyenne_30j_foil": 0.13,
+   "moyenne_30j_foil": 0.14,
    "moyenne_7j_foil": 0.16,
    "moyenne_1j_foil": 0.16,
    "prix_bas_foil": 0.02
@@ -19355,10 +19355,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.06,
    "moyenne_1j": 0.22,
-   "tendance_foil": 0.08,
+   "tendance_foil": 0.07,
    "moyenne_30j_foil": 0.09,
-   "moyenne_7j_foil": 0.09,
-   "moyenne_1j_foil": 0.16,
+   "moyenne_7j_foil": 0.08,
+   "moyenne_1j_foil": 0.04,
    "prix_bas_foil": 0.02
   }
  },
@@ -19408,9 +19408,9 @@
    "moyenne_7j": 0.24,
    "moyenne_1j": 0.15,
    "tendance_foil": 0.24,
-   "moyenne_30j_foil": 0.31,
-   "moyenne_7j_foil": 0.24,
-   "moyenne_1j_foil": 0.08,
+   "moyenne_30j_foil": 0.3,
+   "moyenne_7j_foil": 0.15,
+   "moyenne_1j_foil": 0.24,
    "prix_bas_foil": 0.02
   }
  },
@@ -19618,7 +19618,7 @@
    "moyenne_7j": 0.21,
    "moyenne_1j": 0.38,
    "tendance_foil": 0.27,
-   "moyenne_30j_foil": 0.21,
+   "moyenne_30j_foil": 0.22,
    "moyenne_7j_foil": 0.23,
    "moyenne_1j_foil": 0.25,
    "prix_bas_foil": 0.02
@@ -19718,14 +19718,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=878268",
    "tendance": 0.44,
    "moyenne_30j": 0.33,
-   "prix_bas": 0.05,
+   "prix_bas": 0.03,
    "moyenne_7j": 0.4,
    "moyenne_1j": 0.15,
    "tendance_foil": 0.32,
    "moyenne_30j_foil": 0.19,
    "moyenne_7j_foil": 0.24,
    "moyenne_1j_foil": 0.1,
-   "prix_bas_foil": 0.05
+   "prix_bas_foil": 0.03
   }
  },
  {
@@ -19769,10 +19769,10 @@
    "prix_bas": 0.99,
    "moyenne_7j": 1.57,
    "moyenne_1j": 1.2,
-   "tendance_foil": 3.01,
-   "moyenne_30j_foil": 2.42,
-   "moyenne_7j_foil": 3.12,
-   "moyenne_1j_foil": 3.65,
+   "tendance_foil": 2.83,
+   "moyenne_30j_foil": 2.4,
+   "moyenne_7j_foil": 2.96,
+   "moyenne_1j_foil": 1.33,
    "prix_bas_foil": 0.99
   },
   "image_exacte": true,
@@ -19819,10 +19819,10 @@
    "prix_bas": 40,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 43.79,
-   "moyenne_30j_foil": 52.48,
-   "moyenne_7j_foil": 43,
-   "moyenne_1j_foil": 44.99,
+   "tendance_foil": 43.05,
+   "moyenne_30j_foil": 51.98,
+   "moyenne_7j_foil": 43.14,
+   "moyenne_1j_foil": 40,
    "prix_bas_foil": 40
   },
   "image_exacte": true,
@@ -19866,14 +19866,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=878292",
    "tendance": 0.59,
    "moyenne_30j": 0.45,
-   "prix_bas": 0.15,
+   "prix_bas": 0.19,
    "moyenne_7j": 0.54,
    "moyenne_1j": 0.25,
    "tendance_foil": 1,
-   "moyenne_30j_foil": 0.74,
+   "moyenne_30j_foil": 0.68,
    "moyenne_7j_foil": 0.91,
    "moyenne_1j_foil": 1.42,
-   "prix_bas_foil": 0.15
+   "prix_bas_foil": 0.19
   },
   "image_exacte": true,
   "image_source": "tcgplayer"
@@ -19919,10 +19919,10 @@
    "prix_bas": 2,
    "moyenne_7j": 2.42,
    "moyenne_1j": 3,
-   "tendance_foil": 2.9,
-   "moyenne_30j_foil": 2.93,
-   "moyenne_7j_foil": 2.89,
-   "moyenne_1j_foil": 3.4,
+   "tendance_foil": 2.92,
+   "moyenne_30j_foil": 2.95,
+   "moyenne_7j_foil": 2.96,
+   "moyenne_1j_foil": 3.06,
    "prix_bas_foil": 2
   },
   "image_exacte": true,
@@ -19971,10 +19971,10 @@
    "prix_bas": 32,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 34.49,
-   "moyenne_30j_foil": 54.34,
-   "moyenne_7j_foil": 41.75,
-   "moyenne_1j_foil": 44.99,
+   "tendance_foil": 33.29,
+   "moyenne_30j_foil": 53.95,
+   "moyenne_7j_foil": 39.93,
+   "moyenne_1j_foil": 35.2,
    "prix_bas_foil": 32
   },
   "image_exacte": false,
@@ -20074,11 +20074,11 @@
   "prix": {
    "id_produit": 891138,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=891138",
-   "tendance": 8.25,
-   "moyenne_30j": 14.48,
+   "tendance": 8.46,
+   "moyenne_30j": 14.3,
    "prix_bas": 9.99,
-   "moyenne_7j": 11.48,
-   "moyenne_1j": 12.49,
+   "moyenne_7j": 11.45,
+   "moyenne_1j": 11,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
@@ -20136,10 +20136,10 @@
    "prix_bas": 2.49,
    "moyenne_7j": 12.29,
    "moyenne_1j": 8,
-   "tendance_foil": 3.95,
-   "moyenne_30j_foil": 3.79,
-   "moyenne_7j_foil": 3.78,
-   "moyenne_1j_foil": 5,
+   "tendance_foil": 3.78,
+   "moyenne_30j_foil": 3.78,
+   "moyenne_7j_foil": 3.75,
+   "moyenne_1j_foil": 3,
    "prix_bas_foil": 2.49
   }
  },
@@ -20406,10 +20406,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.39,
    "moyenne_1j": 0.14,
-   "tendance_foil": 0.05,
-   "moyenne_30j_foil": 0.1,
-   "moyenne_7j_foil": 0.09,
-   "moyenne_1j_foil": 0.1,
+   "tendance_foil": 0.06,
+   "moyenne_30j_foil": 0.09,
+   "moyenne_7j_foil": 0.11,
+   "moyenne_1j_foil": 0.05,
    "prix_bas_foil": 0.02
   }
  },
@@ -20459,10 +20459,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.1,
    "moyenne_1j": 0.09,
-   "tendance_foil": 0.1,
+   "tendance_foil": 0.09,
    "moyenne_30j_foil": 0.09,
-   "moyenne_7j_foil": 0.09,
-   "moyenne_1j_foil": 0.3,
+   "moyenne_7j_foil": 0.08,
+   "moyenne_1j_foil": 0.07,
    "prix_bas_foil": 0.02
   }
  },
@@ -20514,8 +20514,8 @@
    "moyenne_1j": 0.04,
    "tendance_foil": 0.1,
    "moyenne_30j_foil": 0.08,
-   "moyenne_7j_foil": 0.08,
-   "moyenne_1j_foil": 0.11,
+   "moyenne_7j_foil": 0.1,
+   "moyenne_1j_foil": 0.05,
    "prix_bas_foil": 0.02
   }
  },
@@ -20614,14 +20614,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=885260",
    "tendance": 0.26,
    "moyenne_30j": 0.24,
-   "prix_bas": 0.02,
+   "prix_bas": 0.03,
    "moyenne_7j": 0.25,
    "moyenne_1j": 0.3,
    "tendance_foil": 0.42,
    "moyenne_30j_foil": 0.33,
    "moyenne_7j_foil": 0.22,
    "moyenne_1j_foil": 0.6,
-   "prix_bas_foil": 0.02
+   "prix_bas_foil": 0.03
   }
  },
  {
@@ -20672,8 +20672,8 @@
    "moyenne_1j": 0.14,
    "tendance_foil": 0.14,
    "moyenne_30j_foil": 0.08,
-   "moyenne_7j_foil": 0.09,
-   "moyenne_1j_foil": 0.16,
+   "moyenne_7j_foil": 0.13,
+   "moyenne_1j_foil": 0.04,
    "prix_bas_foil": 0.02
   }
  },
@@ -20720,10 +20720,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.13,
    "moyenne_1j": 0.1,
-   "tendance_foil": 0.15,
+   "tendance_foil": 0.14,
    "moyenne_30j_foil": 0.12,
-   "moyenne_7j_foil": 0.12,
-   "moyenne_1j_foil": 0.3,
+   "moyenne_7j_foil": 0.16,
+   "moyenne_1j_foil": 0.03,
    "prix_bas_foil": 0.02
   }
  },
@@ -20772,10 +20772,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.09,
    "moyenne_1j": 0.04,
-   "tendance_foil": 0.16,
+   "tendance_foil": 0.14,
    "moyenne_30j_foil": 0.11,
-   "moyenne_7j_foil": 0.11,
-   "moyenne_1j_foil": 0.3,
+   "moyenne_7j_foil": 0.09,
+   "moyenne_1j_foil": 0.03,
    "prix_bas_foil": 0.02
   }
  },
@@ -20877,10 +20877,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.19,
    "moyenne_1j": 0.3,
-   "tendance_foil": 0.16,
+   "tendance_foil": 0.15,
    "moyenne_30j_foil": 0.15,
-   "moyenne_7j_foil": 0.12,
-   "moyenne_1j_foil": 0.5,
+   "moyenne_7j_foil": 0.13,
+   "moyenne_1j_foil": 0.05,
    "prix_bas_foil": 0.02
   }
  },
@@ -20979,10 +20979,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.13,
    "moyenne_1j": 0.04,
-   "tendance_foil": 0.15,
+   "tendance_foil": 0.13,
    "moyenne_30j_foil": 0.14,
-   "moyenne_7j_foil": 0.16,
-   "moyenne_1j_foil": 0.3,
+   "moyenne_7j_foil": 0.21,
+   "moyenne_1j_foil": 0.04,
    "prix_bas_foil": 0.02
   }
  },
@@ -21029,10 +21029,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.51,
    "moyenne_1j": 0.1,
-   "tendance_foil": 0.05,
+   "tendance_foil": 0.04,
    "moyenne_30j_foil": 0.1,
-   "moyenne_7j_foil": 0.05,
-   "moyenne_1j_foil": 0.02,
+   "moyenne_7j_foil": 0.06,
+   "moyenne_1j_foil": 0.13,
    "prix_bas_foil": 0.02
   }
  },
@@ -21083,9 +21083,9 @@
    "moyenne_7j": 0.2,
    "moyenne_1j": 0.22,
    "tendance_foil": 0.11,
-   "moyenne_30j_foil": 0.09,
-   "moyenne_7j_foil": 0.07,
-   "moyenne_1j_foil": 0.3,
+   "moyenne_30j_foil": 0.08,
+   "moyenne_7j_foil": 0.08,
+   "moyenne_1j_foil": 0.05,
    "prix_bas_foil": 0.02
   }
  },
@@ -21135,10 +21135,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.29,
    "moyenne_1j": 0.25,
-   "tendance_foil": 0.16,
-   "moyenne_30j_foil": 0.21,
-   "moyenne_7j_foil": 0.16,
-   "moyenne_1j_foil": 0.28,
+   "tendance_foil": 0.14,
+   "moyenne_30j_foil": 0.22,
+   "moyenne_7j_foil": 0.19,
+   "moyenne_1j_foil": 0.19,
    "prix_bas_foil": 0.02
   }
  },
@@ -21188,10 +21188,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.31,
    "moyenne_1j": 0.25,
-   "tendance_foil": 0.14,
-   "moyenne_30j_foil": 0.17,
+   "tendance_foil": 0.13,
+   "moyenne_30j_foil": 0.16,
    "moyenne_7j_foil": 0.13,
-   "moyenne_1j_foil": 0.17,
+   "moyenne_1j_foil": 0.1,
    "prix_bas_foil": 0.02
   }
  },
@@ -21241,10 +21241,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.14,
    "moyenne_1j": 0.1,
-   "tendance_foil": 0.12,
-   "moyenne_30j_foil": 0.15,
-   "moyenne_7j_foil": 0.11,
-   "moyenne_1j_foil": 0.28,
+   "tendance_foil": 0.11,
+   "moyenne_30j_foil": 0.14,
+   "moyenne_7j_foil": 0.16,
+   "moyenne_1j_foil": 0.05,
    "prix_bas_foil": 0.02
   }
  },
@@ -21291,10 +21291,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.22,
    "moyenne_1j": 0.1,
-   "tendance_foil": 0.1,
+   "tendance_foil": 0.09,
    "moyenne_30j_foil": 0.08,
-   "moyenne_7j_foil": 0.11,
-   "moyenne_1j_foil": 0.13,
+   "moyenne_7j_foil": 0.09,
+   "moyenne_1j_foil": 0.04,
    "prix_bas_foil": 0.02
   }
  },
@@ -21343,14 +21343,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=885515",
    "tendance": 2.11,
    "moyenne_30j": 1.55,
-   "prix_bas": 0.25,
+   "prix_bas": 0.4,
    "moyenne_7j": 1.79,
    "moyenne_1j": 1.5,
-   "tendance_foil": 0.77,
+   "tendance_foil": 0.75,
    "moyenne_30j_foil": 0.78,
    "moyenne_7j_foil": 0.72,
-   "moyenne_1j_foil": 0.69,
-   "prix_bas_foil": 0.25
+   "moyenne_1j_foil": 0.72,
+   "prix_bas_foil": 0.4
   }
  },
  {
@@ -21444,10 +21444,10 @@
    "prix_bas": 31,
    "moyenne_7j": 22.9,
    "moyenne_1j": 24.49,
-   "tendance_foil": 38.55,
-   "moyenne_30j_foil": 40.1,
-   "moyenne_7j_foil": 37.8,
-   "moyenne_1j_foil": 36.59,
+   "tendance_foil": 38.07,
+   "moyenne_30j_foil": 39.73,
+   "moyenne_7j_foil": 37.07,
+   "moyenne_1j_foil": 34.1,
    "prix_bas_foil": 31
   }
  },
@@ -21495,14 +21495,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=890059",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 70,
+   "prix_bas": 69.99,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 78.34,
    "moyenne_30j_foil": 107.71,
    "moyenne_7j_foil": 84.87,
    "moyenne_1j_foil": 80.69,
-   "prix_bas_foil": 70
+   "prix_bas_foil": 69.99
   },
   "image_source": "tcgplayer"
  },
@@ -21556,10 +21556,10 @@
    "prix_bas": 0.04,
    "moyenne_7j": 0.26,
    "moyenne_1j": 0.2,
-   "tendance_foil": 0.24,
-   "moyenne_30j_foil": 0.16,
-   "moyenne_7j_foil": 0.18,
-   "moyenne_1j_foil": 0.05,
+   "tendance_foil": 0.22,
+   "moyenne_30j_foil": 0.14,
+   "moyenne_7j_foil": 0.11,
+   "moyenne_1j_foil": 0.08,
    "prix_bas_foil": 0.04
   }
  },
@@ -21611,10 +21611,10 @@
    "prix_bas": 0.04,
    "moyenne_7j": 0.42,
    "moyenne_1j": 0.45,
-   "tendance_foil": 0.12,
-   "moyenne_30j_foil": 0.25,
-   "moyenne_7j_foil": 0.16,
-   "moyenne_1j_foil": 0.04,
+   "tendance_foil": 0.11,
+   "moyenne_30j_foil": 0.21,
+   "moyenne_7j_foil": 0.07,
+   "moyenne_1j_foil": 0.06,
    "prix_bas_foil": 0.04
   }
  },
@@ -21664,14 +21664,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=890062",
    "tendance": 3.02,
    "moyenne_30j": 2.23,
-   "prix_bas": 0.99,
+   "prix_bas": 0.95,
    "moyenne_7j": 2.26,
    "moyenne_1j": 2.5,
-   "tendance_foil": 1.66,
-   "moyenne_30j_foil": 1.35,
-   "moyenne_7j_foil": 1.56,
-   "moyenne_1j_foil": 0.99,
-   "prix_bas_foil": 0.99
+   "tendance_foil": 1.56,
+   "moyenne_30j_foil": 1.31,
+   "moyenne_7j_foil": 1.37,
+   "moyenne_1j_foil": 1,
+   "prix_bas_foil": 0.95
   }
  },
  {
@@ -21718,14 +21718,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=890063",
    "tendance": 49.97,
    "moyenne_30j": 49.97,
-   "prix_bas": 32.77,
+   "prix_bas": 31.13,
    "moyenne_7j": 49.97,
    "moyenne_1j": 49.97,
-   "tendance_foil": 40.81,
-   "moyenne_30j_foil": 51.2,
-   "moyenne_7j_foil": 42.98,
-   "moyenne_1j_foil": 48,
-   "prix_bas_foil": 32.77
+   "tendance_foil": 40.2,
+   "moyenne_30j_foil": 50.97,
+   "moyenne_7j_foil": 40.84,
+   "moyenne_1j_foil": 40,
+   "prix_bas_foil": 31.13
   },
   "image_source": "tcgplayer"
  },
@@ -21778,10 +21778,10 @@
    "prix_bas": 16.99,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 17.67,
-   "moyenne_30j_foil": 22,
-   "moyenne_7j_foil": 18.57,
-   "moyenne_1j_foil": 17,
+   "tendance_foil": 18.89,
+   "moyenne_30j_foil": 22.06,
+   "moyenne_7j_foil": 19.27,
+   "moyenne_1j_foil": 27,
    "prix_bas_foil": 16.99
   }
  },
@@ -21942,10 +21942,10 @@
    "prix_bas": 2.28,
    "moyenne_7j": 4.05,
    "moyenne_1j": 3,
-   "tendance_foil": 3.43,
-   "moyenne_30j_foil": 3.25,
-   "moyenne_7j_foil": 3.37,
-   "moyenne_1j_foil": 4.97,
+   "tendance_foil": 3.28,
+   "moyenne_30j_foil": 3.23,
+   "moyenne_7j_foil": 3.2,
+   "moyenne_1j_foil": 2.22,
    "prix_bas_foil": 2.28
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f95ed6ba0c4d4d357c45bf5bdb1a8e540af1f85f-744x1039.png?accountingTag=RB"
@@ -21996,7 +21996,7 @@
    "moyenne_7j": 5.06,
    "moyenne_1j": 4,
    "tendance_foil": 3.37,
-   "moyenne_30j_foil": 4.14,
+   "moyenne_30j_foil": 3.87,
    "moyenne_7j_foil": 3.4,
    "moyenne_1j_foil": 3.25,
    "prix_bas_foil": 2.5
@@ -22048,10 +22048,10 @@
    "prix_bas": 2.5,
    "moyenne_7j": 4.4,
    "moyenne_1j": 6,
-   "tendance_foil": 3.61,
-   "moyenne_30j_foil": 3.75,
-   "moyenne_7j_foil": 3.72,
-   "moyenne_1j_foil": 3.54,
+   "tendance_foil": 3.52,
+   "moyenne_30j_foil": 3.72,
+   "moyenne_7j_foil": 3.74,
+   "moyenne_1j_foil": 3.03,
    "prix_bas_foil": 2.5
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/33df1c56c6e76f9cb783c19161f16fcdbdc20f98-744x1039.png?accountingTag=RB"
@@ -22101,10 +22101,10 @@
    "prix_bas": 1.45,
    "moyenne_7j": 2.83,
    "moyenne_1j": 4.9,
-   "tendance_foil": 2.9,
-   "moyenne_30j_foil": 2.95,
-   "moyenne_7j_foil": 2.83,
-   "moyenne_1j_foil": 1.95,
+   "tendance_foil": 2.72,
+   "moyenne_30j_foil": 3.02,
+   "moyenne_7j_foil": 2.67,
+   "moyenne_1j_foil": 1.94,
    "prix_bas_foil": 1.45
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3313c73c5b31daa482073bfefbf4d2255a89d7d0-744x1039.png?accountingTag=RB"
@@ -22154,10 +22154,10 @@
    "prix_bas": 3,
    "moyenne_7j": 4.64,
    "moyenne_1j": 4.95,
-   "tendance_foil": 4.36,
-   "moyenne_30j_foil": 4.93,
-   "moyenne_7j_foil": 4.62,
-   "moyenne_1j_foil": 4.65,
+   "tendance_foil": 4.42,
+   "moyenne_30j_foil": 4.94,
+   "moyenne_7j_foil": 4.51,
+   "moyenne_1j_foil": 4.93,
    "prix_bas_foil": 3
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3861fc566891a70c21cf3d3075adec716deb7080-744x1039.png?accountingTag=RB"
@@ -22207,10 +22207,10 @@
    "prix_bas": 1.49,
    "moyenne_7j": 3.43,
    "moyenne_1j": 3.95,
-   "tendance_foil": 2.8,
-   "moyenne_30j_foil": 3.09,
-   "moyenne_7j_foil": 2.96,
-   "moyenne_1j_foil": 1.73,
+   "tendance_foil": 2.79,
+   "moyenne_30j_foil": 3.05,
+   "moyenne_7j_foil": 2.58,
+   "moyenne_1j_foil": 2.26,
    "prix_bas_foil": 1.49
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/71e7d71ebadb81ccad7ca4cb8b3fb85d2f5fd4bf-744x1039.png?accountingTag=RB"
@@ -22368,10 +22368,10 @@
    "prix_bas": 1.47,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.99,
-   "moyenne_30j_foil": 3.41,
-   "moyenne_7j_foil": 1.21,
-   "moyenne_1j_foil": 1,
+   "tendance_foil": 2.92,
+   "moyenne_30j_foil": 3.45,
+   "moyenne_7j_foil": 1.18,
+   "moyenne_1j_foil": 2.49,
    "prix_bas_foil": 1.47
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f95ed6ba0c4d4d357c45bf5bdb1a8e540af1f85f-744x1039.png?accountingTag=RB"
@@ -22421,10 +22421,10 @@
    "prix_bas": 1.55,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 3.2,
-   "moyenne_30j_foil": 2.91,
-   "moyenne_7j_foil": 1.15,
-   "moyenne_1j_foil": 1,
+   "tendance_foil": 2.91,
+   "moyenne_30j_foil": 2.83,
+   "moyenne_7j_foil": 1.05,
+   "moyenne_1j_foil": 1.55,
    "prix_bas_foil": 1.55
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9b70aa1b334728a3e8beeea0c9154a2d0f79b1eb-744x1039.png?accountingTag=RB"
@@ -22474,10 +22474,10 @@
    "prix_bas": 1.7,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 3.4,
-   "moyenne_30j_foil": 3.15,
-   "moyenne_7j_foil": 1.25,
-   "moyenne_1j_foil": 1,
+   "tendance_foil": 3.75,
+   "moyenne_30j_foil": 3.26,
+   "moyenne_7j_foil": 1.28,
+   "moyenne_1j_foil": 6.85,
    "prix_bas_foil": 1.7
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/33df1c56c6e76f9cb783c19161f16fcdbdc20f98-744x1039.png?accountingTag=RB"
@@ -22527,10 +22527,10 @@
    "prix_bas": 1.15,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 3.11,
-   "moyenne_30j_foil": 3.78,
-   "moyenne_7j_foil": 1.29,
-   "moyenne_1j_foil": 1,
+   "tendance_foil": 2.91,
+   "moyenne_30j_foil": 3.7,
+   "moyenne_7j_foil": 1.03,
+   "moyenne_1j_foil": 1.15,
    "prix_bas_foil": 1.15
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3313c73c5b31daa482073bfefbf4d2255a89d7d0-744x1039.png?accountingTag=RB"
@@ -22580,10 +22580,10 @@
    "prix_bas": 1.18,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 3.13,
-   "moyenne_30j_foil": 3.76,
-   "moyenne_7j_foil": 1.22,
-   "moyenne_1j_foil": 1,
+   "tendance_foil": 3.05,
+   "moyenne_30j_foil": 3.71,
+   "moyenne_7j_foil": 1.18,
+   "moyenne_1j_foil": 2.8,
    "prix_bas_foil": 1.18
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3861fc566891a70c21cf3d3075adec716deb7080-744x1039.png?accountingTag=RB"
@@ -22633,10 +22633,10 @@
    "prix_bas": 1.81,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.41,
-   "moyenne_30j_foil": 3.09,
-   "moyenne_7j_foil": 1.25,
-   "moyenne_1j_foil": 1,
+   "tendance_foil": 2.35,
+   "moyenne_30j_foil": 3.18,
+   "moyenne_7j_foil": 1.22,
+   "moyenne_1j_foil": 1.99,
    "prix_bas_foil": 1.81
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/71e7d71ebadb81ccad7ca4cb8b3fb85d2f5fd4bf-744x1039.png?accountingTag=RB"
@@ -22951,10 +22951,10 @@
    "prix_bas": 0.2,
    "moyenne_7j": 2.15,
    "moyenne_1j": 1.76,
-   "tendance_foil": 0.79,
+   "tendance_foil": 0.8,
    "moyenne_30j_foil": 0.91,
-   "moyenne_7j_foil": 0.92,
-   "moyenne_1j_foil": 0.94,
+   "moyenne_7j_foil": 0.94,
+   "moyenne_1j_foil": 0.93,
    "prix_bas_foil": 0.2
   },
   "image_standard": null
@@ -23003,10 +23003,10 @@
    "prix_bas": 26.99,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 28.53,
-   "moyenne_30j_foil": 32.53,
-   "moyenne_7j_foil": 32.8,
-   "moyenne_1j_foil": 27,
+   "tendance_foil": 28.16,
+   "moyenne_30j_foil": 32.39,
+   "moyenne_7j_foil": 30.39,
+   "moyenne_1j_foil": 28.9,
    "prix_bas_foil": 26.99
   },
   "image_exacte": true,
@@ -23055,10 +23055,10 @@
    "prix_bas": 2.98,
    "moyenne_7j": 5.7,
    "moyenne_1j": 5.78,
-   "tendance_foil": 4.06,
-   "moyenne_30j_foil": 4.1,
-   "moyenne_7j_foil": 3.89,
-   "moyenne_1j_foil": 3.56,
+   "tendance_foil": 4.09,
+   "moyenne_30j_foil": 4.11,
+   "moyenne_7j_foil": 3.84,
+   "moyenne_1j_foil": 3.86,
    "prix_bas_foil": 2.98
   },
   "image_source": "tcgplayer"
@@ -23106,10 +23106,10 @@
    "prix_bas": 2.48,
    "moyenne_7j": 5.68,
    "moyenne_1j": 4.95,
-   "tendance_foil": 3.11,
-   "moyenne_30j_foil": 3.62,
-   "moyenne_7j_foil": 3.35,
-   "moyenne_1j_foil": 3.25,
+   "tendance_foil": 3,
+   "moyenne_30j_foil": 3.61,
+   "moyenne_7j_foil": 3.12,
+   "moyenne_1j_foil": 2.62,
    "prix_bas_foil": 2.48
   },
   "image_source": "tcgplayer"
@@ -23157,10 +23157,10 @@
    "prix_bas": 3,
    "moyenne_7j": 8.48,
    "moyenne_1j": 6.99,
-   "tendance_foil": 4.41,
-   "moyenne_30j_foil": 4.9,
-   "moyenne_7j_foil": 4.54,
-   "moyenne_1j_foil": 4.69,
+   "tendance_foil": 4.43,
+   "moyenne_30j_foil": 4.84,
+   "moyenne_7j_foil": 4.35,
+   "moyenne_1j_foil": 3.99,
    "prix_bas_foil": 3
   },
   "image_source": "tcgplayer"
@@ -23208,10 +23208,10 @@
    "prix_bas": 1.7,
    "moyenne_7j": 4.78,
    "moyenne_1j": 3.99,
-   "tendance_foil": 2.39,
-   "moyenne_30j_foil": 2.51,
-   "moyenne_7j_foil": 2.58,
-   "moyenne_1j_foil": 2.64,
+   "tendance_foil": 2.32,
+   "moyenne_30j_foil": 2.52,
+   "moyenne_7j_foil": 2.42,
+   "moyenne_1j_foil": 1.97,
    "prix_bas_foil": 1.7
   },
   "image_source": "tcgplayer"
@@ -23256,14 +23256,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=898191",
    "tendance": 9.16,
    "moyenne_30j": 8.94,
-   "prix_bas": 5.5,
+   "prix_bas": 5.9,
    "moyenne_7j": 9.18,
    "moyenne_1j": 8.95,
-   "tendance_foil": 6.9,
-   "moyenne_30j_foil": 6.81,
-   "moyenne_7j_foil": 6.66,
-   "moyenne_1j_foil": 6.19,
-   "prix_bas_foil": 5.5
+   "tendance_foil": 6.85,
+   "moyenne_30j_foil": 6.71,
+   "moyenne_7j_foil": 6.56,
+   "moyenne_1j_foil": 5.93,
+   "prix_bas_foil": 5.9
   },
   "image_source": "tcgplayer"
  },
@@ -23307,14 +23307,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=898192",
    "tendance": 5.35,
    "moyenne_30j": 5.49,
-   "prix_bas": 1.9,
+   "prix_bas": 1.94,
    "moyenne_7j": 6.19,
    "moyenne_1j": 4.25,
-   "tendance_foil": 2.84,
-   "moyenne_30j_foil": 3.17,
-   "moyenne_7j_foil": 2.89,
-   "moyenne_1j_foil": 2.84,
-   "prix_bas_foil": 1.9
+   "tendance_foil": 2.77,
+   "moyenne_30j_foil": 3.16,
+   "moyenne_7j_foil": 2.71,
+   "moyenne_1j_foil": 1.93,
+   "prix_bas_foil": 1.94
   },
   "image_source": "tcgplayer"
  },
@@ -23361,10 +23361,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.23,
    "moyenne_1j": 0.14,
-   "tendance_foil": 0.15,
+   "tendance_foil": 0.14,
    "moyenne_30j_foil": 0.1,
-   "moyenne_7j_foil": 0.15,
-   "moyenne_1j_foil": 0.3,
+   "moyenne_7j_foil": 0.11,
+   "moyenne_1j_foil": 0.05,
    "prix_bas_foil": 0.02
   },
   "image_exacte": false,
@@ -23414,7 +23414,7 @@
    "tendance_foil": 0.31,
    "moyenne_30j_foil": 0.34,
    "moyenne_7j_foil": 0.29,
-   "moyenne_1j_foil": 0.47,
+   "moyenne_1j_foil": 0.27,
    "prix_bas_foil": 0.05
   },
   "image_exacte": true,
@@ -23515,10 +23515,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.84,
    "moyenne_1j": 0.9,
-   "tendance_foil": 0.24,
-   "moyenne_30j_foil": 0.3,
-   "moyenne_7j_foil": 0.06,
-   "moyenne_1j_foil": 0.16,
+   "tendance_foil": 0.2,
+   "moyenne_30j_foil": 0.29,
+   "moyenne_7j_foil": 0.07,
+   "moyenne_1j_foil": 0.1,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -23568,10 +23568,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.24,
    "moyenne_1j": 0.16,
-   "tendance_foil": 0.24,
+   "tendance_foil": 0.25,
    "moyenne_30j_foil": 0.14,
-   "moyenne_7j_foil": 0.17,
-   "moyenne_1j_foil": 0.2,
+   "moyenne_7j_foil": 0.16,
+   "moyenne_1j_foil": 0.07,
    "prix_bas_foil": 0.02
   },
   "image_exacte": false,
@@ -23620,10 +23620,10 @@
    "prix_bas": 0.05,
    "moyenne_7j": 1.19,
    "moyenne_1j": 0.63,
-   "tendance_foil": 0.5,
-   "moyenne_30j_foil": 0.56,
-   "moyenne_7j_foil": 0.5,
-   "moyenne_1j_foil": 0.5,
+   "tendance_foil": 0.51,
+   "moyenne_30j_foil": 0.58,
+   "moyenne_7j_foil": 0.55,
+   "moyenne_1j_foil": 0.8,
    "prix_bas_foil": 0.05
   },
   "image_exacte": true,
@@ -23721,10 +23721,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.73,
    "moyenne_1j": 0.7,
-   "tendance_foil": 0.15,
+   "tendance_foil": 0.14,
    "moyenne_30j_foil": 0.18,
-   "moyenne_7j_foil": 0.19,
-   "moyenne_1j_foil": 0.14,
+   "moyenne_7j_foil": 0.18,
+   "moyenne_1j_foil": 0.1,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -23773,10 +23773,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.42,
    "moyenne_1j": 0.18,
-   "tendance_foil": 0.09,
-   "moyenne_30j_foil": 0.13,
-   "moyenne_7j_foil": 0.08,
-   "moyenne_1j_foil": 0.09,
+   "tendance_foil": 0.07,
+   "moyenne_30j_foil": 0.12,
+   "moyenne_7j_foil": 0.09,
+   "moyenne_1j_foil": 0.05,
    "prix_bas_foil": 0.02
   },
   "image_exacte": false,
@@ -23823,10 +23823,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.44,
    "moyenne_1j": 0.05,
-   "tendance_foil": 0.11,
+   "tendance_foil": 0.1,
    "moyenne_30j_foil": 0.12,
-   "moyenne_7j_foil": 0.08,
-   "moyenne_1j_foil": 0.3,
+   "moyenne_7j_foil": 0.1,
+   "moyenne_1j_foil": 0.05,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -23874,9 +23874,9 @@
    "moyenne_7j": 0.4,
    "moyenne_1j": 0.5,
    "tendance_foil": 0.15,
-   "moyenne_30j_foil": 0.12,
+   "moyenne_30j_foil": 0.11,
    "moyenne_7j_foil": 0.15,
-   "moyenne_1j_foil": 0.34,
+   "moyenne_1j_foil": 0.07,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -23975,10 +23975,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.45,
    "moyenne_1j": 0.32,
-   "tendance_foil": 0.19,
+   "tendance_foil": 0.18,
    "moyenne_30j_foil": 0.2,
    "moyenne_7j_foil": 0.15,
-   "moyenne_1j_foil": 0.35,
+   "moyenne_1j_foil": 0.07,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -24025,10 +24025,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.45,
    "moyenne_1j": 0.17,
-   "tendance_foil": 0.21,
-   "moyenne_30j_foil": 0.12,
-   "moyenne_7j_foil": 0.15,
-   "moyenne_1j_foil": 0.3,
+   "tendance_foil": 0.18,
+   "moyenne_30j_foil": 0.11,
+   "moyenne_7j_foil": 0.09,
+   "moyenne_1j_foil": 0.05,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -24126,10 +24126,10 @@
    "prix_bas": 0.02,
    "moyenne_7j": 0.52,
    "moyenne_1j": 0.9,
-   "tendance_foil": 0.24,
-   "moyenne_30j_foil": 0.33,
-   "moyenne_7j_foil": 0.27,
-   "moyenne_1j_foil": 0.36,
+   "tendance_foil": 0.2,
+   "moyenne_30j_foil": 0.35,
+   "moyenne_7j_foil": 0.28,
+   "moyenne_1j_foil": 0.1,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -24174,14 +24174,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=898210",
    "tendance": 2,
    "moyenne_30j": 1.57,
-   "prix_bas": 0.15,
+   "prix_bas": 0.3,
    "moyenne_7j": 1.57,
    "moyenne_1j": 2.1,
-   "tendance_foil": 0.51,
+   "tendance_foil": 0.5,
    "moyenne_30j_foil": 0.8,
-   "moyenne_7j_foil": 0.63,
-   "moyenne_1j_foil": 0.38,
-   "prix_bas_foil": 0.15
+   "moyenne_7j_foil": 0.62,
+   "moyenne_1j_foil": 0.84,
+   "prix_bas_foil": 0.3
   },
   "image_exacte": true,
   "image_source": "tcgplayer"
@@ -24227,14 +24227,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=898211",
    "tendance": 239.99,
    "moyenne_30j": 239.99,
-   "prix_bas": 55,
+   "prix_bas": 50,
    "moyenne_7j": 239.99,
    "moyenne_1j": 239.99,
    "tendance_foil": 55.42,
-   "moyenne_30j_foil": 66.55,
+   "moyenne_30j_foil": 66.7,
    "moyenne_7j_foil": 58.65,
    "moyenne_1j_foil": 58.5,
-   "prix_bas_foil": 55
+   "prix_bas_foil": 50
   },
   "image_exacte": true,
   "image_source": "tcgplayer"
@@ -24335,8 +24335,8 @@
    "moyenne_7j": 35.49,
    "moyenne_1j": 39.8,
    "tendance_foil": 22.3,
-   "moyenne_30j_foil": 23.58,
-   "moyenne_7j_foil": 23.03,
+   "moyenne_30j_foil": 23.7,
+   "moyenne_7j_foil": 21.36,
    "moyenne_1j_foil": 19.92,
    "prix_bas_foil": 18
   },
@@ -24444,10 +24444,10 @@
    "prix_bas": 0.5,
    "moyenne_7j": 4.55,
    "moyenne_1j": 4.55,
-   "tendance_foil": 1.03,
-   "moyenne_30j_foil": 1.08,
-   "moyenne_7j_foil": 0.96,
-   "moyenne_1j_foil": 0.94,
+   "tendance_foil": 1.07,
+   "moyenne_30j_foil": 1.11,
+   "moyenne_7j_foil": 0.98,
+   "moyenne_1j_foil": 1.67,
    "prix_bas_foil": 0.5
   },
   "image_exacte": false,
@@ -24499,10 +24499,10 @@
    "prix_bas": 23,
    "moyenne_7j": 50,
    "moyenne_1j": 50,
-   "tendance_foil": 24.42,
-   "moyenne_30j_foil": 27.49,
-   "moyenne_7j_foil": 24.39,
-   "moyenne_1j_foil": 24,
+   "tendance_foil": 24.45,
+   "moyenne_30j_foil": 27.4,
+   "moyenne_7j_foil": 24.62,
+   "moyenne_1j_foil": 26.5,
    "prix_bas_foil": 23
   },
   "image_exacte": false,
@@ -24552,9 +24552,9 @@
    "prix_bas": 0.02,
    "moyenne_7j": 2.7,
    "moyenne_1j": 2.7,
-   "tendance_foil": 0.15,
-   "moyenne_30j_foil": 0.26,
-   "moyenne_7j_foil": 0.2,
+   "tendance_foil": 0.13,
+   "moyenne_30j_foil": 0.24,
+   "moyenne_7j_foil": 0.14,
    "moyenne_1j_foil": 0.1,
    "prix_bas_foil": 0.02
   },
@@ -24605,10 +24605,10 @@
    "prix_bas": 0.8,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.97,
-   "moyenne_30j_foil": 1.09,
+   "tendance_foil": 1.01,
+   "moyenne_30j_foil": 1.08,
    "moyenne_7j_foil": 1,
-   "moyenne_1j_foil": 0.84,
+   "moyenne_1j_foil": 1.31,
    "prix_bas_foil": 0.8
   },
   "image_exacte": true,
@@ -24655,14 +24655,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=906095",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 27.95,
+   "prix_bas": 26,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 23.34,
-   "moyenne_30j_foil": 25.54,
-   "moyenne_7j_foil": 25.18,
-   "moyenne_1j_foil": 26.54,
-   "prix_bas_foil": 27.95
+   "tendance_foil": 23.99,
+   "moyenne_30j_foil": 25.53,
+   "moyenne_7j_foil": 25.54,
+   "moyenne_1j_foil": 28,
+   "prix_bas_foil": 26
   },
   "image_exacte": true,
   "image_source": "tcgplayer"
@@ -24766,10 +24766,10 @@
    "prix_bas": 20,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 22.42,
-   "moyenne_30j_foil": 28.28,
-   "moyenne_7j_foil": 23.06,
-   "moyenne_1j_foil": 35,
+   "tendance_foil": 22.48,
+   "moyenne_30j_foil": 28.16,
+   "moyenne_7j_foil": 23.69,
+   "moyenne_1j_foil": 25,
    "prix_bas_foil": 20
   },
   "image_exacte": false,
@@ -24821,8 +24821,8 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.3,
-   "moyenne_30j_foil": 0.22,
-   "moyenne_7j_foil": 0.15,
+   "moyenne_30j_foil": 0.2,
+   "moyenne_7j_foil": 0.13,
    "moyenne_1j_foil": 0.1,
    "prix_bas_foil": 0.02
   },
@@ -24873,10 +24873,10 @@
    "prix_bas": 44,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 38.33,
-   "moyenne_30j_foil": 46.32,
-   "moyenne_7j_foil": 41.95,
-   "moyenne_1j_foil": 43.37,
+   "tendance_foil": 37.95,
+   "moyenne_30j_foil": 47.24,
+   "moyenne_7j_foil": 41.68,
+   "moyenne_1j_foil": 42,
    "prix_bas_foil": 44
   },
   "image_exacte": true,
@@ -24977,14 +24977,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917120",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.69,
+   "prix_bas": 0.65,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.78,
    "moyenne_30j_foil": 0.89,
    "moyenne_7j_foil": 0.75,
    "moyenne_1j_foil": 0.69,
-   "prix_bas_foil": 0.69
+   "prix_bas_foil": 0.65
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9b70aa1b334728a3e8beeea0c9154a2d0f79b1eb-744x1039.png?accountingTag=RB"
  },
@@ -25136,14 +25136,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917141",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.5,
+   "prix_bas": 0.6,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.81,
    "moyenne_30j_foil": 0.9,
    "moyenne_7j_foil": 0.83,
    "moyenne_1j_foil": 0.75,
-   "prix_bas_foil": 0.5
+   "prix_bas_foil": 0.6
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3861fc566891a70c21cf3d3075adec716deb7080-744x1039.png?accountingTag=RB"
  },
@@ -25193,7 +25193,7 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.8,
-   "moyenne_30j_foil": 0.88,
+   "moyenne_30j_foil": 0.89,
    "moyenne_7j_foil": 0.75,
    "moyenne_1j_foil": 0.75,
    "prix_bas_foil": 0.5
@@ -25243,10 +25243,10 @@
    "prix_bas": 20,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 20.14,
-   "moyenne_30j_foil": 29.82,
-   "moyenne_7j_foil": 28.15,
-   "moyenne_1j_foil": 25.18,
+   "tendance_foil": 19.82,
+   "moyenne_30j_foil": 29.46,
+   "moyenne_7j_foil": 26.67,
+   "moyenne_1j_foil": 24.55,
    "prix_bas_foil": 20
   },
   "image_exacte": true,
@@ -25354,10 +25354,10 @@
    "prix_bas": 7,
    "moyenne_7j": 18.99,
    "moyenne_1j": 18.99,
-   "tendance_foil": 14.32,
-   "moyenne_30j_foil": 14.16,
-   "moyenne_7j_foil": 13.8,
-   "moyenne_1j_foil": 15.09,
+   "tendance_foil": 13.86,
+   "moyenne_30j_foil": 13.96,
+   "moyenne_7j_foil": 13.4,
+   "moyenne_1j_foil": 10.63,
    "prix_bas_foil": 7
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/76283fb4384cf39408489f35d00827e0d5b1f9bb-744x1039.png?accountingTag=RB"
@@ -25408,10 +25408,10 @@
    "prix_bas": 8,
    "moyenne_7j": 25.9,
    "moyenne_1j": 25.9,
-   "tendance_foil": 18.45,
-   "moyenne_30j_foil": 30.81,
-   "moyenne_7j_foil": 26.76,
-   "moyenne_1j_foil": 35.5,
+   "tendance_foil": 18.75,
+   "moyenne_30j_foil": 28.6,
+   "moyenne_7j_foil": 27.37,
+   "moyenne_1j_foil": 24.39,
    "prix_bas_foil": 8
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/36900508e2ce61196450a4bf7e27722ae36521d9-744x1039.png?accountingTag=RB"
@@ -25445,16 +25445,16 @@
   "prix": {
    "id_produit": 900392,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=900392",
-   "tendance": 3.57,
-   "moyenne_30j": 3.6,
-   "prix_bas": 2.8,
-   "moyenne_7j": 3.76,
-   "moyenne_1j": 3.99,
+   "tendance": 3.5,
+   "moyenne_30j": 3.59,
+   "prix_bas": 2.79,
+   "moyenne_7j": 3.75,
+   "moyenne_1j": 2.79,
    "tendance_foil": 23.59,
    "moyenne_30j_foil": 20.04,
    "moyenne_7j_foil": 18.54,
    "moyenne_1j_foil": 25,
-   "prix_bas_foil": 13.5
+   "prix_bas_foil": 13.99
   },
   "image_standard": null
  },
@@ -25487,11 +25487,11 @@
   "prix": {
    "id_produit": 900393,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=900393",
-   "tendance": 7.73,
-   "moyenne_30j": 8.18,
-   "prix_bas": 5.99,
-   "moyenne_7j": 8.25,
-   "moyenne_1j": 7.49,
+   "tendance": 7.6,
+   "moyenne_30j": 8.13,
+   "prix_bas": 6.38,
+   "moyenne_7j": 7.92,
+   "moyenne_1j": 7.12,
    "tendance_foil": 19.25,
    "moyenne_30j_foil": 17.13,
    "moyenne_7j_foil": 16.01,
@@ -25529,16 +25529,16 @@
   "prix": {
    "id_produit": 900394,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=900394",
-   "tendance": 4.41,
-   "moyenne_30j": 3.65,
+   "tendance": 4.39,
+   "moyenne_30j": 3.57,
    "prix_bas": 1.95,
-   "moyenne_7j": 3.93,
-   "moyenne_1j": 9.99,
+   "moyenne_7j": 3.69,
+   "moyenne_1j": 3.58,
    "tendance_foil": 16.66,
    "moyenne_30j_foil": 13.81,
    "moyenne_7j_foil": 15.06,
    "moyenne_1j_foil": 13.99,
-   "prix_bas_foil": 8.48
+   "prix_bas_foil": 8
   },
   "image_standard": null
  },
@@ -25571,11 +25571,11 @@
   "prix": {
    "id_produit": 900395,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=900395",
-   "tendance": 3.69,
-   "moyenne_30j": 3.87,
+   "tendance": 3.74,
+   "moyenne_30j": 3.77,
    "prix_bas": 1.9,
-   "moyenne_7j": 4.37,
-   "moyenne_1j": 8.49,
+   "moyenne_7j": 4.07,
+   "moyenne_1j": 3.19,
    "tendance_foil": 29.86,
    "moyenne_30j_foil": 26.94,
    "moyenne_7j_foil": 31.75,
@@ -25613,11 +25613,11 @@
   "prix": {
    "id_produit": 900396,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=900396",
-   "tendance": 8.98,
-   "moyenne_30j": 8.87,
+   "tendance": 9.1,
+   "moyenne_30j": 9.09,
    "prix_bas": 6.99,
-   "moyenne_7j": 9.34,
-   "moyenne_1j": 9.36,
+   "moyenne_7j": 9.42,
+   "moyenne_1j": 9.99,
    "tendance_foil": 22.45,
    "moyenne_30j_foil": 29.12,
    "moyenne_7j_foil": 26.26,
@@ -25669,14 +25669,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=904070",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 55,
+   "prix_bas": 54.95,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 149.25,
    "moyenne_30j_foil": 217.48,
    "moyenne_7j_foil": 205.56,
    "moyenne_1j_foil": 200,
-   "prix_bas_foil": 55
+   "prix_bas_foil": 54.95
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3907dc56d3a639e62f5222eaa0fd589c7a582da6-744x1039.png?accountingTag=RB"
@@ -25834,14 +25834,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=904073",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 470,
+   "prix_bas": 450,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 2059.17,
    "moyenne_30j_foil": 2385,
    "moyenne_7j_foil": 2385,
    "moyenne_1j_foil": 2125,
-   "prix_bas_foil": 470
+   "prix_bas_foil": 450
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ec694ac53a49fd4419434cb144daaaf0f38da574-744x1039.png?accountingTag=RB"
@@ -25889,14 +25889,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=904074",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 109,
+   "prix_bas": 108.95,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 274.79,
    "moyenne_30j_foil": 439.21,
    "moyenne_7j_foil": 316.66,
    "moyenne_1j_foil": 625,
-   "prix_bas_foil": 109
+   "prix_bas_foil": 108.95
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fc3f1248dc4a02ce90ce172c3b3d5ec35e5f14c3-744x1039.png?accountingTag=RB"
@@ -26059,14 +26059,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=904077",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 1000,
+   "prix_bas": 750,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 3950.91,
    "moyenne_30j_foil": 3987.5,
    "moyenne_7j_foil": 3987.5,
    "moyenne_1j_foil": 3000,
-   "prix_bas_foil": 1000
+   "prix_bas_foil": 750
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e6ff9ad3d6e2b96ff76cda4c7bc75415c1cdcced-744x1039.png?accountingTag=RB"
  },
@@ -26220,10 +26220,10 @@
    "prix_bas": 24.9,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 43.1,
-   "moyenne_30j_foil": 36.37,
-   "moyenne_7j_foil": 36.37,
-   "moyenne_1j_foil": 39.6,
+   "tendance_foil": 42.17,
+   "moyenne_30j_foil": 36.81,
+   "moyenne_7j_foil": 36.81,
+   "moyenne_1j_foil": 39.25,
    "prix_bas_foil": 24.9
   },
   "image_exacte": false,
@@ -26278,10 +26278,10 @@
    "prix_bas": 24.9,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 33.34,
-   "moyenne_30j_foil": 32.27,
-   "moyenne_7j_foil": 32.27,
-   "moyenne_1j_foil": 31.37,
+   "tendance_foil": 30.57,
+   "moyenne_30j_foil": 31.95,
+   "moyenne_7j_foil": 31.95,
+   "moyenne_1j_foil": 29,
    "prix_bas_foil": 24.9
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e6ff9ad3d6e2b96ff76cda4c7bc75415c1cdcced-744x1039.png?accountingTag=RB"
@@ -26329,14 +26329,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=923945",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 19.49,
+   "prix_bas": 16.8,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 24.06,
-   "moyenne_30j_foil": 23.42,
-   "moyenne_7j_foil": 23.42,
-   "moyenne_1j_foil": 23.83,
-   "prix_bas_foil": 19.49
+   "tendance_foil": 18.95,
+   "moyenne_30j_foil": 22.36,
+   "moyenne_7j_foil": 22.36,
+   "moyenne_1j_foil": 16,
+   "prix_bas_foil": 16.8
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fc3f1248dc4a02ce90ce172c3b3d5ec35e5f14c3-744x1039.png?accountingTag=RB"
@@ -26384,14 +26384,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=923946",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 19.49,
+   "prix_bas": 15,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 20.81,
-   "moyenne_30j_foil": 21.37,
-   "moyenne_7j_foil": 21.37,
-   "moyenne_1j_foil": 21.49,
-   "prix_bas_foil": 19.49
+   "tendance_foil": 19.74,
+   "moyenne_30j_foil": 20.75,
+   "moyenne_7j_foil": 20.75,
+   "moyenne_1j_foil": 19.49,
+   "prix_bas_foil": 15
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ec694ac53a49fd4419434cb144daaaf0f38da574-744x1039.png?accountingTag=RB"
@@ -26439,14 +26439,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=923947",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 12.5,
+   "prix_bas": 10,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 14.92,
-   "moyenne_30j_foil": 14.93,
-   "moyenne_7j_foil": 14.93,
-   "moyenne_1j_foil": 15.25,
-   "prix_bas_foil": 12.5
+   "tendance_foil": 13.3,
+   "moyenne_30j_foil": 14.63,
+   "moyenne_7j_foil": 14.63,
+   "moyenne_1j_foil": 12.5,
+   "prix_bas_foil": 10
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3907dc56d3a639e62f5222eaa0fd589c7a582da6-744x1039.png?accountingTag=RB"
@@ -26531,14 +26531,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=922959",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 11,
+   "prix_bas": 13.99,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 10.55,
-   "moyenne_30j_foil": 15.63,
+   "moyenne_30j_foil": 15.7,
    "moyenne_7j_foil": 12.85,
    "moyenne_1j_foil": 10.99,
-   "prix_bas_foil": 11
+   "prix_bas_foil": 13.99
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9a02ae108f32a8b88be47a94b5f0d39b5a06a6a1-1039x744.png?accountingTag=RB"
@@ -26585,7 +26585,7 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 10.99,
-   "moyenne_30j_foil": 15.05,
+   "moyenne_30j_foil": 15.19,
    "moyenne_7j_foil": 12.56,
    "moyenne_1j_foil": 9.99,
    "prix_bas_foil": 10
@@ -26631,14 +26631,14 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=922965",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 29.49,
+   "prix_bas": 28.99,
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 31.63,
-   "moyenne_30j_foil": 20.59,
+   "moyenne_30j_foil": 20.38,
    "moyenne_7j_foil": 27.05,
    "moyenne_1j_foil": 30,
-   "prix_bas_foil": 29.49
+   "prix_bas_foil": 28.99
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e7e25d90506d805f1996e7f751cb5b6baa8ec305-1039x744.png?accountingTag=RB"
