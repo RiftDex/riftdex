@@ -1205,7 +1205,8 @@
     // Les meilleures cartes sont révélées en dernier.
     const ordre = nb === 1 ? tirages : tirages.slice().sort((a, b) => prixTirage(a) - prixTirage(b));
     const total = tirages.reduce((t, x) => t + prixTirage(x), 0);
-    document.querySelector(".comptoir .petit").textContent = `${GACHA.ouverts[sid].toLocaleString("fr-FR")} boosters ${SETS.get(sid).nom} ouverts.`;
+    const compteur = document.querySelector("#infosBooster .petit");
+    if (compteur) compteur.textContent = `${GACHA.ouverts[sid].toLocaleString("fr-FR")} boosters ${SETS.get(sid).nom} ouverts.`;
     ouvrirAnime(SETS.get(sid), nb, tirages, ordre).then((revele) => afficherTirage(ordre, nb, total, revele));
   }
 
