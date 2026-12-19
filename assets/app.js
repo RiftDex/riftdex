@@ -542,6 +542,8 @@
       runeAlt: l.filter((c) => rune(c) && c.variante !== "standard"),
     };
     if (!r.rune.length) r.rune = r.runeAlt.length ? r.runeAlt : l.filter(rune);
+    // Certains sets (Spiritforged, Unleashed) n'ont leurs runes que dans le catalogue Cardmarket : on les prend là.
+    if (!r.rune.length) r.rune = (PAR_SET.get(sid) || []).filter((c) => rune(c) && c.image);
     return (reserves[sid] = r);
   }
   const NOM_GACHA = "Pack Vault";
@@ -561,9 +563,10 @@
     if (speciale) cartes[11] = { c: speciale, foil: false, rang: 4 };
     let t = Math.random(), rar = "common";
     for (const [k, p] of FOIL_RARETE) { if (t < p) { rar = k; break; } t -= p; }
-    pousser(tirer(r[rar].length ? r[rar] : r.common), true, 3);
-    pousser(Math.random() < P_RUNE_ALT && r.runeAlt.length ? tirer(r.runeAlt) : tirer(r.rune), false, 0);
-    return cartes.filter((x) => x && x.c);
+    // Ordre d'un vrai booster : la foil en premier, puis communes, peu communes, rares, et la rune à la fin.
+    const foil = { c: tirer(r[rar].length ? r[rar] : r.common), foil: true, rang: 3 };
+    const runeTiree = { c: Math.random() < P_RUNE_ALT && r.runeAlt.length ? tirer(r.runeAlt) : tirer(r.rune), foil: false, rang: 0 };
+    return [foil, ...cartes, runeTiree].filter((x) => x && x.c);
   }
   const prixTirage = (x) => prixUnitaire(x.c, x.foil ? "f" : "n", "tendance") || prixUnitaire(x.c, x.foil ? "n" : "f", "tendance");
   function enregistrerTirage(sid, cartes) {
