@@ -692,12 +692,14 @@
     if (speciale) cartes[11] = { c: speciale, foil: false, rang: 4 };
     let t = Math.random(), rar = "common";
     for (const [k, p] of FOIL_RARETE) { if (t < p) { rar = k; break; } t -= p; }
-    // Ordre d'un vrai booster : la foil en premier, puis communes, peu communes, rares, et la rune à la fin.
-    // Une foil épique ou mieux est gardée pour la fin (juste avant la rune), pour le suspense.
+    // Ordre d'un vrai booster (Julien) : communes, peu communes, puis la foil (commune ou peu commune),
+    // puis rares, épiques et au-dessus ; une foil rare ou mieux se range avec sa rareté. Cartes spéciales, puis la rune.
     const foil = { c: tirer(r[rar].length ? r[rar] : r.common), foil: true, rang: 3 };
     const runeTiree = { c: Math.random() < P_RUNE_ALT && r.runeAlt.length ? tirer(r.runeAlt) : tirer(r.rune), foil: false, rang: 0 };
-    const grosseFoil = ORDRE_RARETE.indexOf(foil.c.rarete_id) >= ORDRE_RARETE.indexOf("epic");
-    return (grosseFoil ? [...cartes, foil, runeTiree] : [foil, ...cartes, runeTiree]).filter((x) => x && x.c);
+    const rg = (x) => { const k = ORDRE_RARETE.indexOf(x.c.rarete_id), v = k < 0 ? ORDRE_RARETE.length : k; return x.foil ? Math.max(v, 1) : v; };
+    const tri = [...cartes, foil].filter((x) => x && x.c).map((x, i) => [x, i])
+      .sort(([a, i], [b, j]) => (a.rang === 4) - (b.rang === 4) || rg(a) - rg(b) || a.foil - b.foil || i - j).map(([x]) => x);
+    return [...tri, runeTiree].filter((x) => x && x.c);
   }
   const prixTirage = (x) => prixUnitaire(x.c, x.foil ? "f" : "n", "tendance") || prixUnitaire(x.c, x.foil ? "n" : "f", "tendance");
   function enregistrerTirage(sid, cartes) {
