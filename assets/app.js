@@ -605,6 +605,7 @@
           <button type="button" class="fleche suiv" id="cSuiv" aria-label="Booster suivant">›</button>
         </div>
         <div class="conteneur infos-booster" id="infosBooster" aria-live="polite"></div>
+        <p class="aide-ouvrir" id="aideOuvrir" aria-live="polite"></p>
         <div class="points-c" role="tablist" aria-label="Extensions">${SETS_GACHA.map((x, k) => `<button type="button" role="tab" data-point="${k}" aria-label="${esc(x.nom)}"></button>`).join("")}</div>
       </section>
       <div class="conteneur">
@@ -631,6 +632,11 @@
       document.getElementById("ouvrir1").addEventListener("click", () => ouvrir(sid, 1));
       document.getElementById("ouvrir10").addEventListener("click", () => ouvrir(sid, 10));
       document.getElementById("vitrineFond").style.backgroundImage = `url('${taille(s.image, 1600)}')`;
+      // Aide : ce qu'il faut faire pour ouvrir le booster choisi (rejouée à chaque changement).
+      const tactile = matchMedia("(hover: none)").matches;
+      const aide = document.getElementById("aideOuvrir");
+      aide.innerHTML = `<span class="etape-aide"><b>1</b>${tactile ? "Touchez" : "Cliquez sur"} le booster ${esc(s.nom)}</span><span class="fleche-aide" aria-hidden="true">→</span><span class="etape-aide"><b>2</b>Glissez le long du haut du booster, d’un bord à l’autre, pour le déchirer</span>`;
+      aide.classList.remove("visible"); void aide.offsetWidth; aide.classList.add("visible");
     }
     function placer() {
       items.forEach((el, k) => {
