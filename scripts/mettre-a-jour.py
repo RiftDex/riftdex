@@ -9,9 +9,11 @@ Ne dépend que de la bibliothèque standard de Python 3.8+.
 """
 import collections
 import datetime
+import html
 import json
 import os
 import re
+import urllib.parse
 import urllib.request
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -368,6 +370,96 @@ def historique(toutes, date_prix, ids_uniques=()):
         f.write(";\n")
 
 
+# data.js allégé : sans les valeurs vides ou par défaut, préfixe d'image raccourci.
+# app.js remet tout en place au chargement (voir deplier() dans app.js) : garder les deux en accord.
+CHAMPS_CARTE = ["sous_titre", "type", "super_type", "rarete", "rarete_id", "domaines", "domaines_id", "energie", "puissance",
+                "power", "bonus_puissance", "texte", "effet", "illustrateurs", "tags", "image", "orientation", "variante", "source"]
+DEFAUTS_CARTE = {"orientation": "portrait", "variante": "standard", "source": "galerie officielle"}
+CHAMPS_PRIX = ["tendance", "moyenne_30j", "prix_bas", "moyenne_7j", "moyenne_1j",
+               "tendance_foil", "moyenne_30j_foil", "moyenne_7j_foil", "moyenne_1j_foil", "prix_bas_foil"]
+IMG_DEBUT, IMG_FIN = "https://cmsassets.rgpub.io/sanity/images/dsfx7636/", "?accountingTag=RB"
+
+
+def compacter(c):
+    c = dict(c)
+    for k in CHAMPS_CARTE:
+        if k in c and (c[k] is None or c[k] == [] or DEFAUTS_CARTE.get(k) == c[k]):
+            del c[k]
+    for k in ("image", "image_standard"):
+        v = c.get(k)
+        if v and v.startswith(IMG_DEBUT) and v.endswith(IMG_FIN):
+            c[k] = "~" + v[len(IMG_DEBUT):-len(IMG_FIN)]
+    if c.get("prix"):
+        p = dict(c["prix"])
+        if p.get("url") == "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=%s" % p.get("id_produit"):
+            del p["url"]
+        for k in CHAMPS_PRIX:
+            if k in p and p[k] is None:
+                del p[k]
+        c["prix"] = p
+    return c
+
+
+def fichier_partage(cid):
+    """Nom de fichier sûr partout (Windows compris) ; même règle que fichierPartage() dans app.js."""
+    return re.sub(r"[^a-z0-9-]", lambda m: "_%02x" % ord(m.group()), cid) + ".html"
+
+
+def pages_partage(toutes, sets):
+    """Une petite page par carte dans data/partage/ : quand on colle le lien dans Discord, WhatsApp
+    ou un SMS, l'aperçu montre le nom et l'image de la carte, puis la page ouvre la fiche du site.
+    Aucun prix dedans : les fichiers ne changent que si la carte change."""
+    dossier = os.path.join(DATA, "partage")
+    os.makedirs(dossier, exist_ok=True)
+    image_nom = {}
+    for c in toutes:
+        if c.get("image") and c.get("source") == "galerie officielle":
+            image_nom.setdefault(norm(c["nom"]), c["image"])
+    gardes = set()
+    for c in toutes:
+        nom_f = fichier_partage(c["id"])
+        if nom_f in gardes:
+            continue
+        gardes.add(nom_f)
+        img = c.get("image") or c.get("image_standard") or image_nom.get(norm(c["nom"])) or ""
+        if "cmsassets.rgpub.io" in img:
+            img += ("&" if "?" in img else "?") + "w=600"
+        s = sets.get(c["set"], {})
+        e = lambda t: html.escape(str(t or ""), quote=True)
+        titre = f'{c["nom"]} ({c["code"]})'
+        desc = ", ".join(x for x in [" ".join(c.get("type") or []), s.get("nom"), c.get("rarete")] if x)
+        desc += ". Prix Cardmarket, versions et collection sur Riftdex."
+        cible = "../../#/carte/" + urllib.parse.quote(c["id"], safe="")
+        page = f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>{e(titre)} : Riftdex</title>
+<meta name="description" content="{e(desc)}">
+<meta property="og:site_name" content="Riftdex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{e(titre)}">
+<meta property="og:description" content="{e(desc)}">
+{f'<meta property="og:image" content="{e(img)}">' if img else ''}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15122b">
+<meta http-equiv="refresh" content="0;url={e(cible)}">
+<script>location.replace({json.dumps(cible)})</script>
+</head><body><p><a href="{e(cible)}">Voir {e(c["nom"])} sur Riftdex</a></p></body></html>
+"""
+        chemin = os.path.join(dossier, nom_f)
+        try:
+            with open(chemin, encoding="utf-8") as f:
+                if f.read() == page:
+                    continue
+        except OSError:
+            pass
+        with open(chemin, "w", encoding="utf-8", newline="\n") as f:
+            f.write(page)
+    for f in os.listdir(dossier):
+        if f.endswith(".html") and f not in gardes:
+            os.remove(os.path.join(dossier, f))
+    return len(gardes)
+
+
 def sans_parentheses(label):
     return re.sub(r"\s*\([^)]*\)$", "", label) if label else label
 
@@ -530,10 +622,11 @@ def main():
     # data.js : permet d'ouvrir index.html par double-clic, sans serveur.
     with open(os.path.join(DATA, "data.js"), "w", encoding="utf-8") as f:
         f.write("window.RIFTBOUND = ")
-        json.dump(dict(meta, sets=liste_sets, icones=icones, cartes=cartes + promos), f,
+        json.dump(dict(meta, sets=liste_sets, icones=icones, compact=1, cartes=[compacter(c) for c in cartes + promos]), f,
                   ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
     historique(cartes + promos, date_prix, ids_uniques)
+    print(f"  {pages_partage(cartes + promos, sets)} pages de partage")
     print(f"{len(cartes)} cartes, {len(promos)} promos, {len(liste_sets)} sets -> {DATA}")
 
 

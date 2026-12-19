@@ -12,5 +12,11 @@
 - **Statistiques** : complétion et valeur par extension, cartes les plus chères, rareté et domaines (lien depuis Ma collection).
 - **Liste de souhaits** : bouton sur la fiche d'une carte, avec un prix d'alerte ; les cartes passées sous leur seuil sont signalées dans le menu « Souhaits ».
 - **Graphique de valeur** : chaque lancement du script ajoute les prix du jour à `data/historique.json`. Lancez-le régulièrement (par exemple chaque semaine) pour enrichir la courbe.
-- **Pack Vault** (ancien Gacha) : boosters virtuels présentés en carrousel 3D (visuels officiels), ouverture animée en 3D, cartes rangées dans une collection séparée de votre vraie collection.
-- **Decks** : constructeur qui vérifie les règles officielles (1 légende, 1 champion désigné, exactement 40 cartes des deux domaines de la légende, side de 0 ou 8 cartes, 3 exemplaires max par nom side compris, 3 Signature max du champion, 12 runes, 3 champs de bataille différents). Decks enregistrés dans le navigateur, avec export et import.
+- **Courbe de prix d'une carte** : sur chaque fiche, avec la variation sur 7 et 30 jours (normale ou foil). L'historique n'est chargé que sur les pages qui s'en servent.
+- **Cartes manquantes** : sur la page d'une extension, le nombre de cartes du set de base qui vous manquent et leur coût ; filtre « Collection : possédées / manquantes » partout.
+- **Filtres** : tag, illustrateur et fourchette de prix en plus des domaines, type, rareté et version.
+- **Fiche carte** : flèches du clavier ou glissé du doigt pour passer à la carte voisine ; bouton « Partager ».
+- **Liens partagés** : `data/partage/` contient une petite page par carte (faite par le script) pour que Discord, WhatsApp ou un SMS affichent le nom et l'image de la carte.
+- **data.js allégé** : le script retire les valeurs vides (environ 30 % plus léger), le site les remet au chargement.
+- **Pack Vault** (ancien Gacha) : boosters virtuels présentés en carrousel 3D (visuels officiels), ouverture animée en 3D, carte révélée affichée en grand d'un clic (flèches pour passer aux autres), cartes rangées dans une collection séparée de votre vraie collection.
+- **Decks** : constructeur qui vérifie les règles officielles (1 légende, 1 champion désigné, exactement 40 cartes des deux domaines de la légende, side de 0 ou 8 cartes, 3 exemplaires max par nom side compris, 3 Signature max du champion, 12 runes, 3 champs de bataille différents). Decks enregistrés dans le navigateur, avec export et import. Liste des cartes à acheter pour finir un deck, à copier ou à ajouter d'un coup à la liste de souhaits.

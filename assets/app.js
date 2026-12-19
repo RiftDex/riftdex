@@ -8,6 +8,26 @@
     return;
   }
 
+  // data.js est allégé par le script (compacter() dans mettre-a-jour.py) : on remet chaque champ en place.
+  if (D.compact) {
+    const VIDES = ["type", "super_type", "domaines", "domaines_id", "illustrateurs", "tags"];
+    const NULS = ["sous_titre", "rarete", "rarete_id", "energie", "puissance", "power", "bonus_puissance", "texte", "effet", "image"];
+    const DEFAUTS = { orientation: "portrait", variante: "standard", source: "galerie officielle" };
+    const PRIX = ["tendance", "moyenne_30j", "prix_bas", "moyenne_7j", "moyenne_1j", "tendance_foil", "moyenne_30j_foil", "moyenne_7j_foil", "moyenne_1j_foil", "prix_bas_foil"];
+    const img = (v) => (typeof v === "string" && v[0] === "~" ? "https://cmsassets.rgpub.io/sanity/images/dsfx7636/" + v.slice(1) + "?accountingTag=RB" : v);
+    for (const c of D.cartes) {
+      for (const k of VIDES) if (c[k] === undefined) c[k] = [];
+      for (const k of NULS) if (c[k] === undefined) c[k] = null;
+      for (const k in DEFAUTS) if (c[k] === undefined) c[k] = DEFAUTS[k];
+      c.image = img(c.image);
+      if (c.image_standard) c.image_standard = img(c.image_standard);
+      const p = c.prix;
+      if (p) {
+        for (const k of PRIX) if (p[k] === undefined) p[k] = null;
+        if (!p.url) p.url = "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=" + p.id_produit;
+      }
+    }
+  }
   const SETS = new Map(D.sets.map((s) => [s.id, s]));
   const CARTES = D.cartes;
   const PAR_ID = new Map(CARTES.map((c) => [c.id, c]));
@@ -251,6 +271,11 @@
       var: params.get("var") || (options.toutesVariantes ? "" : ""),
       vue: params.get("vue") || "grille",
       tri: params.get("tri") || "",
+      ill: params.get("ill") || "",
+      tag: params.get("tag") || "",
+      pmin: params.get("pmin") || "",
+      pmax: params.get("pmax") || "",
+      poss: params.get("poss") || "",
       n: PAGE,
     };
     const types = [...new Set(base.flatMap((c) => c.type))].sort();
@@ -258,6 +283,9 @@
       .sort((a, b) => ORDRE_RARETE.indexOf(a[0]) - ORDRE_RARETE.indexOf(b[0]));
     const doms = ORDRE_DOMAINES.filter((d) => D.icones.domaines[d]);
     const vars = [...new Set(base.map((c) => c.variante))];
+    const trier = (l) => l.sort((a, b) => a.localeCompare(b, "fr", { sensitivity: "base" }));
+    const ills = trier([...new Set(base.flatMap((c) => c.illustrateurs))]);
+    const tags = trier([...new Set(base.flatMap((c) => c.tags))]);
 
     app.innerHTML = `${titreHtml}
       <div class="conteneur">
@@ -270,6 +298,10 @@
         <label>Rareté <select id="fRar"><option value="">Toutes</option>${rars.map(([id, l]) => `<option value="${id}" ${id === etat.rar ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
         ${options.choixSet ? `<label>Set <select id="fSet"><option value="">Tous</option>${D.sets.map((s) => `<option value="${s.id}" ${s.id === etat.set ? "selected" : ""}>${esc(s.nom)}</option>`).join("")}</select></label>` : ""}
         ${vars.length > 1 ? `<label>Version <select id="fVar"><option value="">Toutes</option>${vars.map((v) => `<option value="${v}" ${v === etat.var ? "selected" : ""}>${esc(LIBELLE_VARIANTE[v] || "Standard")}</option>`).join("")}</select></label>` : ""}
+        ${tags.length > 1 ? `<label>Tag <select id="fTag"><option value="">Tous</option>${tags.map((t) => `<option ${t === etat.tag ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>` : ""}
+        ${ills.length > 1 ? `<label>Illustrateur <select id="fIll"><option value="">Tous</option>${ills.map((t) => `<option ${t === etat.ill ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>` : ""}
+        <span class="prix-filtre" role="group" aria-label="Prix de référence"><label>Prix min <input type="number" id="fPmin" min="0" step="0.5" inputmode="decimal" placeholder="0 €" value="${esc(etat.pmin)}"></label><label>Prix max <input type="number" id="fPmax" min="0" step="0.5" inputmode="decimal" placeholder="€" value="${esc(etat.pmax)}"></label></span>
+        ${options.collection ? "" : `<label>Collection <select id="fPoss"><option value="">Toutes les cartes</option><option value="oui" ${etat.poss === "oui" ? "selected" : ""}>Possédées</option><option value="manque" ${etat.poss === "manque" ? "selected" : ""}>Manquantes</option></select></label>`}
         <div class="rapide">
           <button type="button" id="fRapide" aria-pressed="${RAPIDE.actif}">Ajout rapide</button>
           <span class="rapide-options" ${RAPIDE.actif ? "" : "hidden"}>
@@ -287,7 +319,7 @@
     const res = document.getElementById("resultats");
     const compteur = document.getElementById("compteur");
     const majNbFiltres = brancherFiltres(app.querySelector(".filtres"), () =>
-      etat.dom.length + [etat.type, etat.rar, etat.set, etat.var, etat.tri].filter(Boolean).length);
+      etat.dom.length + [etat.type, etat.rar, etat.set, etat.var, etat.tri, etat.tag, etat.ill, etat.pmin || etat.pmax, etat.poss].filter(Boolean).length);
 
     function majUrl() {
       const p = new URLSearchParams();
@@ -300,19 +332,26 @@
       if (etat.var) p.set("var", etat.var);
       if (etat.vue !== "grille") p.set("vue", etat.vue);
       if (etat.tri) p.set("tri", etat.tri);
+      for (const k of ["tag", "ill", "pmin", "pmax", "poss"]) if (etat[k]) p.set(k, etat[k]);
       const h = "#/" + route + (p.toString() ? "?" + p : "");
       history.replaceState(null, "", h);
     }
 
     function rendu() {
       const mots = norm(etat.q).split(/\s+/).filter(Boolean);
+      const pmin = parseFloat(String(etat.pmin).replace(",", ".")) || 0, pmax = parseFloat(String(etat.pmax).replace(",", ".")) || 0;
       const liste = base.filter((c) =>
         (!mots.length || mots.every((m) => INDEX.get(c.id).includes(m))) &&
         (!etat.dom.length || etat.dom.every((d) => c.domaines_id.includes(d))) &&
         (!etat.type || c.type.includes(etat.type)) &&
         (!etat.rar || c.rarete_id === etat.rar) &&
         (!etat.set || c.set === etat.set) &&
-        (!etat.var || c.variante === etat.var));
+        (!etat.var || c.variante === etat.var) &&
+        (!etat.tag || c.tags.includes(etat.tag)) &&
+        (!etat.ill || c.illustrateurs.includes(etat.ill)) &&
+        (!pmin || (prixRef(c) ?? -1) >= pmin) &&
+        (!pmax || (prixRef(c) !== null && prixRef(c) <= pmax)) &&
+        (!etat.poss || (etat.poss === "oui") === !!COL.cartes[c.id]));
       if (etat.tri === "valeur") liste.sort((a, b) => valeurDe(b, "tendance") - valeurDe(a, "tendance"));
       else if (etat.tri === "nom") liste.sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
       else if (etat.tri) {
@@ -350,6 +389,8 @@
     document.getElementById("fAlbum").addEventListener("change", (e) => { RAPIDE.album = e.target.value; });
     const fSet = document.getElementById("fSet"); if (fSet) fSet.addEventListener("change", (e) => { etat.set = e.target.value; maj(); });
     const fVar = document.getElementById("fVar"); if (fVar) fVar.addEventListener("change", (e) => { etat.var = e.target.value; maj(); });
+    for (const [id, k] of [["fTag", "tag"], ["fIll", "ill"], ["fPoss", "poss"]]) { const el = document.getElementById(id); if (el) el.addEventListener("change", (e) => { etat[k] = e.target.value; maj(); }); }
+    for (const [id, k] of [["fPmin", "pmin"], ["fPmax", "pmax"]]) document.getElementById(id).addEventListener("input", (e) => { etat[k] = e.target.value; maj(); });
     app.querySelectorAll("[data-dom]").forEach((b) => b.addEventListener("click", () => {
       const d = b.dataset.dom;
       etat.dom = etat.dom.includes(d) ? etat.dom.filter((x) => x !== d) : [...etat.dom, d];
@@ -388,9 +429,18 @@
       if (pf != null) { master += pf; exemplaires++; }
       if (c.variante === "standard") base += pn ?? pf;
     }
+    // Cartes manquantes du set de base (version standard), d'après Ma collection.
+    const std = l.filter((c) => c.variante === "standard");
+    const manquent = std.filter((c) => !COL.cartes[c.id]);
+    const coutManque = manquent.reduce((t, c) => t + prixUnitaire(c, foilSeul(c) ? "f" : "n", "tendance"), 0);
+    const aDesCartes = l.some((c) => COL.cartes[c.id]);
+    const blocManque = !aDesCartes || !std.length ? "" : manquent.length
+      ? `<div class="manque-set"><dt>Il vous manque</dt><dd>${manquent.length} / ${std.length}</dd><span>cartes du set de base, environ ${eur(coutManque)} au prix de référence. <a href="${lienSet(id)}?var=standard&amp;poss=manque">Voir les cartes manquantes</a></span></div>`
+      : `<div class="manque-set complet"><dt>Set de base</dt><dd>Complet ✓</dd><span>vous avez une version standard de chaque carte</span></div>`;
     const encart = `<dl class="master-set">
         <div><dt>Master set</dt><dd>${eur(master)}</dd><span>${exemplaires.toLocaleString("fr-FR")} exemplaires : toutes les versions, en normale et en foil</span></div>
         ${!promo ? `<div><dt>Set de base</dt><dd>${eur(base)}</dd><span>une version standard de chaque carte</span></div>` : ""}
+        ${blocManque}
       </dl>${sansPrix ? `<p class="master-note">${sansPrix} carte${sansPrix > 1 ? "s" : ""} sans prix sur Cardmarket, non comptée${sansPrix > 1 ? "s" : ""}. Prix de référence (tendance) Cardmarket.</p>` : `<p class="master-note">Prix de référence (tendance) Cardmarket.</p>`}`;
     listeFiltrable(banniere(s, fil, texte, encart), l, params, "set/" + encodeURIComponent(id), {});
   }
@@ -427,13 +477,14 @@
     app.innerHTML = `<div class="scene"><div class="fond" style="background-image:url('${esc(taille(c.image, 600))}')"></div>
       <div class="conteneur">
         <nav class="voisines" aria-label="Cartes voisines">
-          ${prec ? `<a href="${lienCarte(prec)}">← ${num(prec)} ${esc(prec.nom)}</a>` : "<span></span>"}
-          ${suiv ? `<a href="${lienCarte(suiv)}">${num(suiv)} ${esc(suiv.nom)} →</a>` : "<span></span>"}
+          ${prec ? `<a href="${lienCarte(prec)}" data-sens="prec" title="Carte précédente (flèche gauche)">← ${num(prec)} ${esc(prec.nom)}</a>` : "<span></span>"}
+          ${suiv ? `<a href="${lienCarte(suiv)}" data-sens="suiv" title="Carte suivante (flèche droite)">${num(suiv)} ${esc(suiv.nom)} →</a>` : "<span></span>"}
         </nav>
         <article class="fiche">
           <div class="visuel${pays}">${c.image ? (tourne(c) ? `<div class="cadre-paysage"><img${tourne(c)} src="${esc(c.image)}" alt="${esc(c.nom)}"></div>` : `<img src="${esc(c.image)}" alt="${esc(c.nom)}">`) : imageStandard(c) ? `<div class="avec-bandeau"><img src="${esc(imageStandard(c))}" alt="${esc(c.nom)}, illustration de la version standard"><span class="bandeau-standard">Visuel de la version standard, pas de cette promo</span></div>` : `<div class="sans-image grand"><b>${esc(c.nom)}</b><small>Visuel de cette version non publié</small></div>`}
             ${!c.image && imageStandard(c) ? `<p class="note-langue">Aucune source publique ne montre encore le visuel de cette promo : l'image ci-dessus est celle de la version standard.</p>` : ""}
-            ${c.image ? `<a href="${esc(c.image)}" target="_blank" rel="noopener">Ouvrir l'image en taille réelle</a>` : ""}</div>
+            <p class="liens-visuel">${c.image ? `<a href="${esc(c.image)}" target="_blank" rel="noopener">Ouvrir l'image en taille réelle</a>` : ""}
+              <button type="button" class="bouton-second partager" id="partager"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Partager</button></p></div>
           <div>
             <nav class="ariane" aria-label="Fil d'Ariane"><a href="#/">Accueil</a> / <a href="${lienSet(s.id)}">${esc(s.nom)}</a></nav>
             <div class="code-carte">${esc(c.code)}</div>
@@ -444,6 +495,7 @@
             ${blocCollection(c)}
             ${blocSouhait(c)}
             ${blocPrix(c)}
+            ${c.prix ? `<section class="courbe-prix" id="courbePrix" data-id="${esc(c.id)}" aria-label="Évolution du prix"></section>` : ""}
             ${c.texte ? `<div class="texte-carte">${texteCarte(c.texte)}</div>` : ""}
             ${c.effet ? `<div class="texte-carte"><strong>Effet : </strong>${texteCarte(c.effet)}</div>` : ""}
             ${c.texte || c.effet ? '<p class="note-langue">Texte en anglais, comme sur la galerie officielle française.</p>' : ""}
@@ -461,6 +513,22 @@
       </div></div>`;
     brancherCollection(c);
     brancherSouhait(c);
+    chargerHisto().then(() => courbePrix(c));
+    document.getElementById("partager").addEventListener("click", () => partagerCarte(c));
+  }
+
+  // Lien de partage : une petite page par carte (data/partage/, faite par le script) donne l'aperçu
+  // nom + image dans Discord, WhatsApp ou un SMS, puis ouvre la fiche. Même règle de nom que fichier_partage().
+  const SITE_EN_LIGNE = "https://riftdex.github.io/riftdex/";
+  const fichierPartage = (id) => id.replace(/[^a-z0-9-]/g, (m) => "_" + m.charCodeAt(0).toString(16).padStart(2, "0")) + ".html";
+  function partagerCarte(c) {
+    const base = /^https?:$/.test(location.protocol) ? location.href.split("#")[0].replace(/[^/]*$/, "") : SITE_EN_LIGNE;
+    const url = base + "data/partage/" + fichierPartage(c.id);
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      navigator.share({ title: `${c.nom} : Riftdex`, url }).catch(() => {});
+      return;
+    }
+    navigator.clipboard.writeText(url).then(() => toast("Lien copié : collez-le dans Discord, WhatsApp ou un message"), () => prompt("Copiez ce lien :", url));
   }
 
   function blocCollection(c) {
@@ -510,6 +578,67 @@
       <tbody>${lignes || '<tr><td colspan="4">Aucune vente récente.</td></tr>'}</tbody></table>
       <p>Prix Cardmarket du ${D.prix_du ? new Date(D.prix_du).toLocaleDateString("fr-FR") : "jour"}, toutes langues confondues${p.appariement ? ", version estimée parmi plusieurs impressions" : ""}. <a href="${esc(p.url)}" target="_blank" rel="noopener">Voir les offres sur Cardmarket</a></p>
     </section>`;
+  }
+
+  /* ---------- Historique des prix (chargé seulement quand une page en a besoin) ---------- */
+  let promesseHisto = null;
+  function chargerHisto() {
+    if (window.RIFTBOUND_HISTO !== undefined) return Promise.resolve(window.RIFTBOUND_HISTO);
+    if (!promesseHisto) promesseHisto = new Promise((ok) => {
+      const s = document.createElement("script");
+      s.src = "data/historique.js";
+      s.onload = () => { if (window.RIFTBOUND_HISTO === undefined) window.RIFTBOUND_HISTO = null; ok(window.RIFTBOUND_HISTO); };
+      s.onerror = () => { window.RIFTBOUND_HISTO = null; ok(null); };
+      document.head.appendChild(s);
+    });
+    return promesseHisto;
+  }
+
+  // Prix d'une carte jour après jour. Avant le premier relevé, trois points estimés
+  // d'après les moyennes Cardmarket sur 30 jours, 7 jours et 1 jour.
+  function seriePrix(c, finition) {
+    const p = c.prix, H = window.RIFTBOUND_HISTO, sfx = finition === "f" && !p.prix_unique ? "_foil" : "";
+    const k = finition === "f" && !p.prix_unique ? 1 : 0;
+    const jour = (d) => new Date(d + "T12:00:00");
+    const ref = jour((D.prix_du || D.genere_le).slice(0, 10));
+    const reels = [];
+    const s = H && H.prix[c.id];
+    if (s) H.dates.forEach((d, i) => { const v = s[i] && s[i][k]; if (v != null) reels.push({ date: jour(d), valeur: v, estime: false }); });
+    const auj = p["tendance" + sfx];
+    if (!reels.length && auj != null) reels.push({ date: ref, valeur: auj, estime: false });
+    const premiere = reels.length ? reels[0].date : ref;
+    const pts = [];
+    for (const [dec, cle] of [[30, "moyenne_30j"], [7, "moyenne_7j"], [1, "moyenne_1j"]]) {
+      const v = p[cle + sfx], d = new Date(ref); d.setDate(d.getDate() - dec);
+      if (v != null && d < premiere) pts.push({ date: d, valeur: v, estime: true });
+    }
+    return pts.concat(reels);
+  }
+  // Variation entre le point le plus proche d'il y a N jours et le dernier point.
+  function variation(pts, jours) {
+    if (pts.length < 2) return null;
+    const fin = pts[pts.length - 1], cible = +fin.date - jours * 864e5;
+    let ancien = null;
+    for (const p of pts) if (+p.date <= cible + 864e5 / 2) ancien = p;
+    if (!ancien || !ancien.valeur || ancien === fin) return null;
+    return (fin.valeur - ancien.valeur) / ancien.valeur;
+  }
+  function courbePrix(c, finition) {
+    const zone = document.getElementById("courbePrix");
+    if (!zone || zone.dataset.id !== c.id) return;
+    const p = c.prix, double = !p.prix_unique && (p.tendance != null || p.moyenne_30j != null) && (p.tendance_foil != null || p.moyenne_30j_foil != null);
+    if (!finition) finition = p.tendance == null && p.moyenne_30j == null && !p.prix_unique ? "f" : "n";
+    const pts = seriePrix(c, finition);
+    if (pts.length < 2) { zone.hidden = true; return; }
+    const v7 = variation(pts, 7), v30 = variation(pts, 30);
+    const pct = (v, t) => v == null ? "" : `<span class="variation ${v > 0.005 ? "hausse" : v < -0.005 ? "baisse" : ""}"><b>${v > 0 ? "+" : ""}${(v * 100).toLocaleString("fr-FR", { maximumFractionDigits: 0 })} %</b> ${t}</span>`;
+    zone.innerHTML = `<div class="courbe-tete"><h2>Évolution du prix</h2>
+        ${double ? `<div class="vue" role="group" aria-label="Finition"><button type="button" data-fin="n" aria-pressed="${finition === "n"}">Normale</button><button type="button" data-fin="f" aria-pressed="${finition === "f"}">Foil</button></div>` : ""}</div>
+      <div class="variations">${pct(v7, "sur 7 jours")}${pct(v30, "sur 30 jours")}</div>
+      ${graphique(pts, "Évolution du prix de " + c.nom, true)}
+      <p class="note-graphe">Prix de référence Cardmarket relevé chaque jour. Les points en pointillés, avant le premier relevé, sont estimés d'après les moyennes sur 30, 7 et 1 jour.</p>`;
+    brancherGraphique(pts);
+    zone.querySelectorAll("[data-fin]").forEach((b) => b.addEventListener("click", () => courbePrix(c, b.dataset.fin)));
   }
 
   /* ---------- Gacha : ouverture de boosters virtuels ---------- */
@@ -1190,7 +1319,7 @@
       SON.jouer("distribution", ordre.length);
       const cartes = [...st.querySelectorAll(".carte-tiree")];
       let valeur = 0, revelees = 0, enCours = false, ferme = false, minuteur = null;
-      const majCompteur = () => { st.querySelector("#revValeur").textContent = eur(valeur); st.querySelector("#revCompte").textContent = `${revelees} / ${ordre.length}`; if (revelees === ordre.length) st.querySelector("#revFin").classList.add("pulse"); };
+      const majCompteur = () => { st.querySelector("#revValeur").textContent = eur(valeur); st.querySelector("#revCompte").textContent = `${revelees} / ${ordre.length}`; if (revelees === ordre.length) { st.querySelector("#revFin").classList.add("pulse"); st.querySelector(".rev-aide").textContent = "Cliquez sur une carte pour l'afficher en grand"; } };
       // Suspense : une grande carte tremble et s'illumine avant de se retourner.
       const SUSPENSE = { normal: 0, epique: 650, showcase: 1300, signee: 1900 };
       async function retourner(b, rapide) {
@@ -1220,9 +1349,10 @@
         }
         enCours = false;
       }
-      cartes.forEach((b) => b.addEventListener("click", () => { if (b.classList.contains("retournee")) return; retourner(b); }));
+      const visibles = () => cartes.filter((k) => k.classList.contains("retournee")).map((k) => ordre[+k.dataset.i]);
+      cartes.forEach((b) => b.addEventListener("click", () => { if (b.classList.contains("retournee")) { const l = visibles(); loupe(l, l.indexOf(ordre[+b.dataset.i])); return; } retourner(b); }));
       const clavier = (e) => {
-        if (vedetteOuverte) return;
+        if (vedetteOuverte || loupeOuverte) return;
         if (e.key === " " && mode === "manuel") { e.preventDefault(); const b = suivante(); if (b) retourner(b); }
         if (e.key === "Escape") terminer();
       };
@@ -1288,6 +1418,67 @@
     el.querySelector("button").focus({ preventScroll: true });
   }
 
+  // Carte tirée affichée en grand, avec les flèches pour passer aux autres cartes du tirage.
+  let loupeOuverte = null;
+  function loupe(liste, i) {
+    if (loupeOuverte || i < 0 || !liste[i]) return;
+    const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const el = document.createElement("div");
+    el.className = "loupe";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    document.body.appendChild(el);
+    loupeOuverte = el;
+    const montrer = () => {
+      const x = liste[i], c = x.c;
+      el.setAttribute("aria-label", c.nom);
+      el.innerHTML = `<div class="loupe-contenu">
+          <div class="loupe-carte${c.orientation === "landscape" ? " paysage" : ""}${x.foil ? " foil" : ""}"><img${tourne(c)} src="${esc(taille(c.image, 900))}" alt="${esc(c.nom)}">${x.foil ? '<i class="holo"></i>' : ""}<i class="reflet"></i></div>
+          <div class="loupe-infos"><h2>${esc(c.nom)}</h2>
+            <p>${esc(c.rarete || "")}${x.foil ? " · foil" : ""} · <b>${eur(prixTirage(x))}</b>${liste.length > 1 ? ` · ${i + 1} / ${liste.length}` : ""}</p>
+            <p class="loupe-actions"><a class="bouton-second" href="${lienCarte(c)}" data-fiche>Voir la fiche</a><button type="button" class="bouton-principal" data-fermer>Fermer</button></p></div>
+        </div>
+        ${liste.length > 1 ? `<button type="button" class="loupe-nav prec" data-nav="-1" aria-label="Carte précédente">‹</button><button type="button" class="loupe-nav suiv" data-nav="1" aria-label="Carte suivante">›</button>` : ""}`;
+      el.querySelector("[data-fermer]").focus({ preventScroll: true });
+    };
+    const aller = (d) => { i = (i + d + liste.length) % liste.length; montrer(); };
+    let ferme = false;
+    const fermer = () => {
+      if (ferme) return; ferme = true;
+      document.removeEventListener("keydown", clavier, true);
+      el.classList.add("sortie");
+      setTimeout(() => { el.remove(); loupeOuverte = null; }, 250);
+    };
+    const clavier = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); fermer(); }
+      else if (e.key === "ArrowLeft" && liste.length > 1) { e.preventDefault(); e.stopPropagation(); aller(-1); }
+      else if (e.key === "ArrowRight" && liste.length > 1) { e.preventDefault(); e.stopPropagation(); aller(1); }
+      else if (e.key === " ") { e.preventDefault(); e.stopPropagation(); }
+    };
+    document.addEventListener("keydown", clavier, true);
+    el.addEventListener("click", (e) => {
+      const n = e.target.closest("[data-nav]");
+      if (n) { aller(+n.dataset.nav); return; }
+      if (e.target.closest("[data-fiche]")) {
+        // Quitter la scène d'ouverture (comme « Terminer ») pour aller sur la fiche.
+        fermer();
+        const fin = document.getElementById("revFin");
+        if (fin) fin.click();
+        return;
+      }
+      if (e.target.closest("[data-fermer]") || !e.target.closest(".loupe-carte, .loupe-infos")) fermer();
+    });
+    if (!reduit) el.addEventListener("pointermove", (e) => {
+      const k = el.querySelector(".loupe-carte"); if (!k) return;
+      k.style.setProperty("--ry", ((e.clientX / innerWidth - 0.5) * 2).toFixed(3));
+      k.style.setProperty("--rx", ((e.clientY / innerHeight - 0.5) * 2).toFixed(3));
+    });
+    let doigtX = null;
+    el.addEventListener("touchstart", (e) => { doigtX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    el.addEventListener("touchend", (e) => { if (doigtX == null || liste.length < 2) return; const dx = e.changedTouches[0].clientX - doigtX; if (Math.abs(dx) > 60) aller(dx < 0 ? 1 : -1); doigtX = null; }, { passive: true });
+    montrer();
+  }
+
   function ouvrir(sid, nb) {
     const tirages = [];
     for (let i = 0; i < nb; i++) { const b = booster(sid); enregistrerTirage(sid, b); tirages.push(...b); }
@@ -1310,14 +1501,14 @@
     if (revele) {
       zone.querySelector(".tirage-entete p").textContent = `Valeur du tirage : ${eur(total)}. Cliquez sur une carte pour voir sa fiche.`;
       zone.querySelector("#toutReveler").remove();
-      cartes.forEach((b) => { const x = ordre[+b.dataset.i]; b.setAttribute("aria-label", `${x.c.nom}${x.foil ? " foil" : ""}, ${eur(prixTirage(x))}`); b.addEventListener("click", () => { location.hash = lienCarte(x.c); }); });
+      cartes.forEach((b) => { const x = ordre[+b.dataset.i]; b.setAttribute("aria-label", `${x.c.nom}${x.foil ? " foil" : ""}, ${eur(prixTirage(x))}`); b.addEventListener("click", () => loupe(ordre, +b.dataset.i)); });
       afficherColGacha(ordre[0].c.set);
       zone.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
     SON.jouer("distribution", cartes.length);
     const retourner = (b, discret) => {
-      if (b.classList.contains("retournee")) { location.hash = lienCarte(ordre[+b.dataset.i].c); return; }
+      if (b.classList.contains("retournee")) { const l = cartes.filter((k) => k.classList.contains("retournee")).map((k) => ordre[+k.dataset.i]); loupe(l, l.indexOf(ordre[+b.dataset.i])); return; }
       b.classList.add("retournee");
       const x = ordre[+b.dataset.i];
       const palier = palierCarte(x);
@@ -1372,21 +1563,32 @@
     return pts.sort((a, b) => a.date - b.date);
   }
 
-  function graphique(pts) {
+  function graphique(pts, libelle, zoom) {
     const L = 760, Hh = 240, g = 64, d = 16, h = 16, b = 34;
     const xs = pts.map((p) => +p.date), ys = pts.map((p) => p.valeur);
     const x0 = Math.min(...xs), x1 = Math.max(...xs) || x0 + 1;
-    let y1 = Math.max(...ys, 1);
-    const pas = Math.pow(10, Math.floor(Math.log10(y1))) * (y1 / Math.pow(10, Math.floor(Math.log10(y1))) > 5 ? 2 : 1);
-    y1 = Math.ceil(y1 / pas) * pas;
+    let y0 = 0, y1 = Math.max(...ys, zoom ? 0.01 : 1);
+    if (zoom) {
+      // Prix d'une carte : l'axe suit les valeurs (sans partir de 0) pour que les variations se voient.
+      let lo = Math.min(...ys), hi = y1;
+      if (hi - lo < hi * 0.2) { const m = (hi + lo) / 2; lo = m * 0.9; hi = m * 1.1; }
+      const pad = (hi - lo) * 0.1, brut = (hi - lo + 2 * pad) / 4;
+      const e = Math.pow(10, Math.floor(Math.log10(brut))), pasZ = [1, 2, 2.5, 5, 10].map((k) => k * e).find((k) => k >= brut);
+      y0 = Math.max(0, Math.floor((lo - pad) / pasZ) * pasZ);
+      y1 = y0 + 4 * pasZ;
+      while (y1 < hi) y1 += pasZ;
+    } else {
+      const pas = Math.pow(10, Math.floor(Math.log10(y1))) * (y1 / Math.pow(10, Math.floor(Math.log10(y1))) > 5 ? 2 : 1);
+      y1 = Math.ceil(y1 / pas) * pas;
+    }
     const X = (v) => g + (x1 === x0 ? (L - g - d) / 2 : ((v - x0) / (x1 - x0)) * (L - g - d));
-    const Y = (v) => h + (1 - v / y1) * (Hh - h - b);
+    const Y = (v) => h + (1 - (v - y0) / (y1 - y0)) * (Hh - h - b);
     const fmtD = (t) => new Date(t).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
-    const grille = [0, .25, .5, .75, 1].map((k) => `<line x1="${g}" x2="${L - d}" y1="${Y(y1 * k)}" y2="${Y(y1 * k)}" class="g-grille"/><text x="${g - 8}" y="${Y(y1 * k) + 4}" class="g-axe" text-anchor="end">${EUR.format(y1 * k).replace(/,00/, "")}</text>`).join("");
+    const grille = [0, .25, .5, .75, 1].map((k) => y0 + (y1 - y0) * k).map((v) => `<line x1="${g}" x2="${L - d}" y1="${Y(v)}" y2="${Y(v)}" class="g-grille"/><text x="${g - 8}" y="${Y(v) + 4}" class="g-axe" text-anchor="end">${EUR.format(v).replace(/,00/, "")}</text>`).join("");
     const chemin = pts.map((p, i) => `${i ? "L" : "M"}${X(+p.date).toFixed(1)},${Y(p.valeur).toFixed(1)}`).join("");
     const reel = pts.findIndex((p) => !p.estime);
     const cheminReel = pts.slice(Math.max(reel, 0)).map((p, i) => `${i ? "L" : "M"}${X(+p.date).toFixed(1)},${Y(p.valeur).toFixed(1)}`).join("");
-    const aire = `${chemin}L${X(xs[xs.length - 1])},${Y(0)}L${X(xs[0])},${Y(0)}Z`;
+    const aire = `${chemin}L${X(xs[xs.length - 1])},${Y(y0)}L${X(xs[0])},${Y(y0)}Z`;
     // Dates sous l'axe : la dernière toujours, les autres seulement si elles ne se chevauchent pas.
     let dernierX = Infinity;
     const etiq = pts.map((p) => +p.date).reverse().filter((t, i, l) => {
@@ -1396,10 +1598,10 @@
     }).map((t) => `<text x="${X(t)}" y="${Hh - 10}" class="g-axe" text-anchor="middle">${fmtD(t)}</text>`).join("");
     const points = pts.map((p, i) => `<circle cx="${X(+p.date)}" cy="${Y(p.valeur)}" r="4" class="${p.estime ? "g-pt estime" : "g-pt"}" data-i="${i}"/>`).join("");
     return `<div class="graphe" id="graphe">
-      <svg viewBox="0 0 ${L} ${Hh}" role="img" aria-label="Évolution de la valeur de la collection">
+      <svg viewBox="0 0 ${L} ${Hh}" role="img" aria-label="${esc(libelle || "Évolution de la valeur de la collection")}">
         ${grille}<path d="${aire}" class="g-aire"/><path d="${chemin}" class="g-ligne estime"/><path d="${cheminReel}" class="g-ligne"/>
-        ${etiq}${points}<line class="g-curseur" y1="${h}" y2="${Y(0)}" hidden/>
-        <rect x="${g}" y="${h}" width="${L - g - d}" height="${Y(0) - h}" fill="transparent" id="gZone"/>
+        ${etiq}${points}<line class="g-curseur" y1="${h}" y2="${Y(y0)}" hidden/>
+        <rect x="${g}" y="${h}" width="${L - g - d}" height="${Y(y0) - h}" fill="transparent" id="gZone"/>
       </svg><div class="g-bulle" id="gBulle" hidden></div></div>`;
   }
 
@@ -1604,6 +1806,7 @@
     const k = compoDeck(d);
     const lignes = [[k.leg, 1], [k.champ, 1], ...k.principal, ...k.side, ...k.runes, ...k.champs.map((c) => [c, 1])].filter(([c]) => c);
     let total = 0, manque = 0, manquants = 0;
+    const liste = [];
     const dispo = new Map();
     for (const [id, e] of Object.entries(COL.cartes)) { const c = PAR_ID.get(id); if (c && c.type.length) { const cle = c.type[0] + "#" + cleNom(c); dispo.set(cle, (dispo.get(cle) || 0) + e.n + e.f); } }
     const besoin = new Map();
@@ -1615,9 +1818,10 @@
     }
     for (const [cle, { c, n }] of besoin) {
       const m = Math.max(0, n - (dispo.get(cle) || 0));
-      if (m) { manquants += m; manque += m * prixUnitaire(c, foilSeul(c) ? "f" : "n", "tendance"); }
+      if (m) { const pu = prixUnitaire(c, foilSeul(c) ? "f" : "n", "tendance"); manquants += m; manque += m * pu; liste.push({ c, m, pu }); }
     }
-    return { total, manque, manquants, dispo };
+    liste.sort((a, b) => b.m * b.pu - a.m * a.pu || a.c.nom.localeCompare(b.c.nom));
+    return { total, manque, manquants, dispo, liste };
   }
 
   function pageDecks() {
@@ -1696,6 +1900,11 @@
           <ul>${r.map((x) => `<li class="${x.ok ? "ok" : "ko"}"><span aria-hidden="true">${x.ok ? "✓" : "!"}</span>${esc(x.texte)}</li>`).join("")}</ul></div>
         <dl class="chiffres-deck"><div><dt>Valeur (tendance)</dt><dd>${eur(v.total)}</dd></div>
           <div><dt>Manque dans ma collection</dt><dd>${v.manquants ? v.manquants + " carte" + (v.manquants > 1 ? "s" : "") + ", " + eur(v.manque) : "Rien"}</dd></div></dl>
+        ${v.liste.length ? `<details class="manquantes-deck" ${etat.manqueOuvert ? "open" : ""}><summary>Voir les ${v.manquants} carte${v.manquants > 1 ? "s" : ""} à acheter</summary>
+          <table><tbody>${v.liste.map(({ c, m, pu }) => `<tr><td class="qte">${m}</td><td><a href="${lienCarte(c)}">${esc(c.nom)}</a></td><td class="prix-tab">${pu ? eur(pu) : "–"}</td><td class="prix-tab">${pu ? eur(pu * m) : ""}</td></tr>`).join("")}</tbody>
+          <tfoot><tr><th colspan="3">Total</th><td class="prix-tab">${eur(v.manque)}</td></tr></tfoot></table>
+          <p class="actions-manque"><button type="button" class="bouton-second" id="copierManque">Copier la liste d'achat</button><button type="button" class="bouton-second" id="souhaitManque">Tout ajouter à ma liste de souhaits</button></p>
+          <p class="note-langue">Prix de référence Cardmarket de la version standard. Une carte que vous possédez dans une autre version (alt-art, promo) compte comme possédée.</p></details>` : ""}
         ${k.nbPrincipal ? `<figure class="courbe" aria-label="Courbe d'énergie"><figcaption>Courbe d'énergie</figcaption><div>${courbe.map((n, i) => `<span title="${n} carte${n > 1 ? "s" : ""} à ${i}${i === 7 ? "+" : ""} énergie"><i style="height:${(n / max) * 100}%"></i><b>${n || ""}</b><small>${i}${i === 7 ? "+" : ""}</small></span>`).join("")}</div></figure>` : ""}
         ${k.champ ? `<h3>Champion désigné</h3><ul class="liste-deck">${ligne(k.champ, 1, "champion")}</ul>` : ""}
         ${Object.keys(groupes).sort().map((t) => `<h3>${esc(t)} <span>${groupes[t].reduce((s, [, n]) => s + n, 0)}</span></h3><ul class="liste-deck">${tri(groupes[t]).map(([c, n]) => ligne(c, n, "principal")).join("")}</ul>`).join("")}
@@ -1706,6 +1915,20 @@
           <button type="button" class="bouton-second" id="copierListe">Copier la liste</button>
           <button type="button" class="bouton-second" id="dupliquer">Dupliquer</button>
           <button type="button" class="bouton-second danger" id="supprimer">Supprimer le deck</button></div>`;
+      const det = app.querySelector(".manquantes-deck");
+      if (det) {
+        det.addEventListener("toggle", () => { etat.manqueOuvert = det.open; });
+        document.getElementById("copierManque").addEventListener("click", () => {
+          const t = v.liste.map(({ c, m }) => `${m} ${c.nom}${estChampion(c) && c.sous_titre ? ", " + c.sous_titre : ""}`).join("\n");
+          navigator.clipboard.writeText(t).then(() => toast("Liste d'achat copiée"), () => toast("Copie impossible dans ce navigateur"));
+        });
+        document.getElementById("souhaitManque").addEventListener("click", () => {
+          let n = 0;
+          for (const { c } of v.liste) if (!SOUH.cartes[c.id]) { const f = foilSeul(c) ? "f" : "n"; SOUH.cartes[c.id] = { f, seuil: null, prix0: prixSouhait(c, f), date: new Date().toISOString() }; n++; }
+          sauverSouhaits();
+          toast(n ? `${n} carte${n > 1 ? "s" : ""} ajoutée${n > 1 ? "s" : ""} à votre liste de souhaits` : "Ces cartes sont déjà dans votre liste de souhaits");
+        });
+      }
       const chg = document.getElementById("changerLegende");
       if (chg) chg.addEventListener("click", () => { etat.zone = "legende"; afficherChoix(); });
       document.getElementById("copierListe").addEventListener("click", () => {
@@ -2132,7 +2355,7 @@
     else if (page === "carte") pageCarte(arg);
     else if (page === "promos") pagePromos(params);
     else if (page === "recherche") pageRecherche(params);
-    else if (page === "collection") pageCollection(params);
+    else if (page === "collection") { if (window.RIFTBOUND_HISTO === undefined) { app.innerHTML = '<p class="vide conteneur">Chargement…</p>'; chargerHisto().then(() => { if (location.hash.startsWith("#/collection")) route(); }); return; } pageCollection(params); }
     else if (page === "gacha") pageGacha(params);
     else if (page === "deck") (arg ? pageDeck(arg, params) : pageDecks());
     else if (page === "souhaits") pageSouhaits();
@@ -2141,6 +2364,29 @@
     window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
+  // Fiche carte : flèches du clavier et glissé du doigt pour passer à la carte voisine.
+  const carteVoisine = (sens) => {
+    const a = location.hash.startsWith("#/carte/") && document.querySelector(`.voisines a[data-sens="${sens}"]`);
+    if (a) { location.hash = a.getAttribute("href"); return true; }
+    return false;
+  };
+  document.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !location.hash.startsWith("#/carte/")) return;
+    if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+    if (e.key === "ArrowLeft" && carteVoisine("prec")) e.preventDefault();
+    if (e.key === "ArrowRight" && carteVoisine("suiv")) e.preventDefault();
+  });
+  let doigt = null;
+  app.addEventListener("touchstart", (e) => {
+    doigt = location.hash.startsWith("#/carte/") && e.touches.length === 1 && !e.target.closest(".graphe, input, select, textarea, .prix table")
+      ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() } : null;
+  }, { passive: true });
+  app.addEventListener("touchend", (e) => {
+    if (!doigt) return;
+    const t = e.changedTouches[0], dx = t.clientX - doigt.x, dy = t.clientY - doigt.y;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < Math.abs(dx) * 0.5 && Date.now() - doigt.t < 800) carteVoisine(dx < 0 ? "suiv" : "prec");
+    doigt = null;
+  }, { passive: true });
   document.getElementById("rechercheRapide").addEventListener("submit", (e) => {
     e.preventDefault();
     const q = document.getElementById("champRapide").value.trim();

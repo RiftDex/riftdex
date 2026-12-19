@@ -854,3 +854,88 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
   .mode-multi .rangee { --l: clamp(54px, calc((100vw - 40px) / 5 - 8px), 90px); gap: 26px 8px; }
   .mode-multi .pack-nb-3d { top: auto; bottom: 22px; left: 50%; transform: translateX(-50%); }
 }
+
+/* ---------- Filtres tag, illustrateur, prix, collection ---------- */
+.filtres #fTag, .filtres #fIll { max-width: 170px; }
+.prix-filtre { display: inline-flex; gap: 6px; align-items: center; }
+.prix-filtre input[type=number] { width: 68px; }
+@media (max-width: 860px) {
+  .filtres-plus .prix-filtre { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .filtres-plus .prix-filtre input[type=number] { width: 100%; min-width: 0; }
+  .filtres #fTag, .filtres #fIll { max-width: none; }
+}
+
+/* ---------- Cartes manquantes d'un set ---------- */
+.master-set .manque-set { border-top-color: var(--faille); }
+.master-set .manque-set a { color: var(--or-pale); white-space: nowrap; }
+.master-set .manque-set.complet { border-top-color: var(--calm); }
+
+/* ---------- Fiche carte : partage et courbe de prix ---------- */
+.fiche .visuel .liens-visuel { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 12px 0 0; }
+.fiche .visuel .liens-visuel a { margin-top: 0; }
+.partager { display: inline-flex; align-items: center; gap: 6px; }
+.partager svg { width: 16px; height: 16px; }
+.courbe-prix { margin: 0 0 24px; max-width: 66ch; }
+.courbe-prix[hidden] { display: none; }
+.courbe-tete { display: flex; align-items: center; gap: 12px; }
+.courbe-tete h2 { font-size: 1.05rem; margin: 0; }
+.courbe-tete .vue button { padding: 6px 12px; }
+.variations { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 6px 0 4px; font-size: .88rem; color: var(--brume); }
+.variations b { font-variant-numeric: tabular-nums; color: var(--parchemin); }
+.variations .hausse b { color: #7fd6a2; }
+.variations .baisse b { color: #ff9b8f; }
+.courbe-prix .graphe { max-width: none; }
+.note-graphe { font-size: .78rem; color: var(--brume); margin: 6px 0 0; }
+
+/* ---------- Deck : cartes à acheter ---------- */
+.manquantes-deck { margin: 0 0 16px; background: var(--encre); border-radius: 6px; padding: 8px 12px; }
+.manquantes-deck summary { cursor: pointer; color: var(--or-pale); font-size: .92rem; }
+.manquantes-deck table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.manquantes-deck td, .manquantes-deck th { padding: 4px 6px; border-bottom: 1px solid var(--trait); text-align: left; }
+.manquantes-deck .qte { width: 2em; color: var(--brume); }
+.manquantes-deck .prix-tab { text-align: right; white-space: nowrap; }
+.manquantes-deck tfoot th, .manquantes-deck tfoot td { border-bottom: 0; font-weight: 600; }
+.manquantes-deck a { color: var(--parchemin); }
+.actions-manque { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.partager { padding: 7px 14px; font-size: .88rem; }
+
+/* ---------- Pack Vault : carte tirée en grand ---------- */
+.loupe { position: fixed; inset: 0; z-index: 130; display: grid; place-items: center; padding: 20px; cursor: zoom-out;
+  background: rgba(5, 4, 12, .92); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: scene-in .25s ease both; perspective: 1400px; }
+.loupe.sortie { animation: scene-out .25s ease forwards; }
+.loupe-contenu { display: flex; flex-direction: column; align-items: center; gap: 14px; max-height: 100%; cursor: default; }
+.loupe-carte { --rx: 0; --ry: 0; position: relative; width: min(460px, 88vw, calc((100dvh - 190px) * 744 / 1039)); aspect-ratio: 744/1039; border-radius: 4.5% / 3.2%; overflow: hidden;
+  transform: rotateX(calc(var(--rx) * -8deg)) rotateY(calc(var(--ry) * 10deg)); transition: transform .2s ease-out;
+  box-shadow: 0 0 0 1px rgba(217,180,106,.5), 0 30px 80px rgba(0,0,0,.7); animation: loupe-in .3s var(--ease) both; }
+.loupe-carte.paysage { width: min(640px, 92vw, calc((100dvh - 190px) * 1039 / 744)); aspect-ratio: 1039/744; }
+.loupe-carte img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.loupe-carte .reflet { background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.35) 49%, transparent 60%); background-size: 300% 100%; background-position: calc(50% - var(--ry) * 60%) 0; mix-blend-mode: overlay; }
+.loupe-carte .holo { opacity: .4; mix-blend-mode: color-dodge; background: linear-gradient(calc(120deg + var(--ry) * 50deg), rgba(255,0,170,.3), rgba(0,220,255,.3) 30%, rgba(255,240,120,.3) 55%, rgba(150,90,255,.3) 80%); }
+@keyframes loupe-in { from { opacity: 0; transform: scale(.85); } }
+.loupe-infos { text-align: center; }
+.loupe-infos h2 { margin: 0; font-size: 1.3rem; }
+.loupe-infos p { margin: 4px 0 0; color: var(--brume); font-variant-numeric: tabular-nums; }
+.loupe-infos b { color: var(--or-pale); }
+.loupe-actions { display: flex; gap: 10px; justify-content: center; margin-top: 12px !important; }
+.loupe-actions .bouton-second, .loupe-actions .bouton-principal { padding: 9px 18px; text-decoration: none; }
+.loupe-nav { position: fixed; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--trait);
+  background: rgba(31,27,58,.85); color: var(--parchemin); font-size: 1.8rem; line-height: 1; cursor: pointer; }
+.loupe-nav:hover { border-color: var(--or); }
+.loupe-nav.prec { left: max(12px, env(safe-area-inset-left)); }
+.loupe-nav.suiv { right: max(12px, env(safe-area-inset-right)); }
+@media (max-width: 640px) { .loupe-nav { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); transform: none; width: 44px; height: 44px; } }
+
+/* Révélation sur téléphone : 4 cartes par rangée, légendes sur deux lignes sans chevauchement. */
+@media (max-width: 640px) {
+  .revelation { padding: 64px 12px 20px; gap: 14px; }
+  .rev-table, .rev-table.avec-paysage { grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: 12px 8px; }
+  .rev-table .legende-tirage { flex-direction: column; gap: 0; font-size: .7rem; line-height: 1.25; }
+  .rev-table .legende-tirage, .table-tirage .legende-tirage { min-width: 0; }
+  .rev-table .legende-tirage { overflow: hidden; }
+  .rev-table .legende-tirage { white-space: nowrap; text-overflow: ellipsis; }
+  .rev-table .carte-tiree .nouveau, .rev-table .carte-tiree .tag-foil { font-size: .55rem; padding: 0 5px; top: 4px; }
+  .rev-table .carte-tiree .nouveau { left: 4px; } .rev-table .carte-tiree .tag-foil { right: 4px; }
+}
+.g-curseur[hidden] { display: none; }
+.prix-filtre input[type=number] { background: var(--encre); color: var(--parchemin); border: 1px solid var(--trait); border-radius: 6px; padding: 9px 10px; font: inherit; font-size: .95rem; }
+.prix-filtre input[type=number]::placeholder { color: #7f799f; }
