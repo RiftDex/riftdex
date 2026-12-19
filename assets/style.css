@@ -765,11 +765,12 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
 .carrousel:focus-visible { box-shadow: inset 0 0 0 2px var(--or); border-radius: 12px; }
 .booster-c { --d: 0; --a: 0; position: absolute; left: 50%; top: 50%; width: 210px; aspect-ratio: 5/8; margin: 0; cursor: pointer;
   transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
-  transform: translate(-50%, -50%) translateX(calc(var(--d) * 235px)) translateZ(calc(var(--a) * -260px)) rotateY(calc(var(--d) * -34deg));
+  transform: translate(-50%, -50%) translateX(calc(var(--d) * 235px)) translateZ(calc(var(--a) * -260px));
   opacity: calc(1 - var(--a) * .3); z-index: calc(10 - var(--a));
   transition: transform .7s var(--ease), opacity .5s, filter .5s; filter: brightness(calc(1 - var(--a) * .28)) saturate(calc(1 - var(--a) * .25)); }
 .booster-c[hidden] { display: block; opacity: 0; pointer-events: none; }
-.b3d { --rx: 0deg; --ry: 0deg; position: absolute; inset: 0; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .35s var(--ease); }
+.b3d { --rx: 0deg; --ry: 0deg; position: absolute; inset: 0; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .6s var(--ease); }
+.booster-c.sans-transition { transition: none; }
 .booster-c.centre .b3d { animation: flotte 5s ease-in-out infinite; }
 @keyframes flotte { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 .b-face { position: absolute; inset: 0; border-radius: 9px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
@@ -802,7 +803,7 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
 .points-c button[aria-selected=true] { width: 26px; background: var(--or); }
 @media (max-width: 640px) {
   .carrousel { height: 340px; }
-  .booster-c { width: 160px; transform: translate(-50%, -50%) translateX(calc(var(--d) * 150px)) translateZ(calc(var(--a) * -220px)) rotateY(calc(var(--d) * -38deg)); }
+  .booster-c { width: 160px; transform: translate(-50%, -50%) translateX(calc(var(--d) * 150px)) translateZ(calc(var(--a) * -220px)); }
   .fleche { width: 38px; height: 38px; font-size: 1.4rem; }
 }
 @media (prefers-reduced-motion: reduce) {

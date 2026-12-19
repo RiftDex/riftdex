@@ -638,9 +638,16 @@
       aide.innerHTML = `<span class="etape-aide"><b>1</b>${tactile ? "Touchez" : "Cliquez sur"} le booster ${esc(s.nom)}</span><span class="fleche-aide" aria-hidden="true">→</span><span class="etape-aide"><b>2</b>Glissez le long du haut du booster, d’un bord à l’autre, pour le déchirer</span>`;
       aide.classList.remove("visible"); void aide.offsetWidth; aide.classList.add("visible");
     }
+    let precedents = items.map((_, k) => ecart(k));
     function placer() {
       items.forEach((el, k) => {
         const d = ecart(k), a = Math.abs(d);
+        // Un booster qui passe d'un bord à l'autre réapparaît sans traverser la scène.
+        const saut = Math.abs(d - precedents[k]) > 2;
+        el.classList.toggle("sans-transition", saut);
+        precedents[k] = d;
+        // Le booster qui quitte le centre revient doucement de face.
+        if (d !== 0) { const b = el.querySelector(".b3d"); b.style.removeProperty("--rx"); b.style.removeProperty("--ry"); }
         el.style.setProperty("--d", d); el.style.setProperty("--a", a);
         el.classList.toggle("centre", d === 0);
         el.setAttribute("aria-selected", d === 0 ? "true" : "false");
@@ -674,9 +681,12 @@
     car.addEventListener("pointermove", (e) => {
       const c = car.querySelector(".booster-c.centre .b3d");
       if (c && e.pointerType === "mouse") {
-        const r = c.getBoundingClientRect();
-        c.style.setProperty("--rx", (((e.clientY - r.top) / r.height - 0.5) * -14).toFixed(2) + "deg");
-        c.style.setProperty("--ry", (((e.clientX - r.left) / r.width - 0.5) * 22).toFixed(2) + "deg");
+        // Le booster du centre se tourne légèrement vers la souris, sans jamais pivoter sur lui-même.
+        const r = c.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (r.width * 1.6)));
+        const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (r.height * 1.2)));
+        c.style.setProperty("--rx", (ny * -7).toFixed(2) + "deg");
+        c.style.setProperty("--ry", (nx * 10).toFixed(2) + "deg");
       }
       if (!depart) return;
       const dx = e.clientX - depart.x;
