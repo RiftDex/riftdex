@@ -204,8 +204,8 @@
     const ordre = ["RAD", "VEN", "UNL", "SFD", "OGN", "OGS"];
     ext.sort((a, b) => (ordre.indexOf(a.id) + 99) % 99 - (ordre.indexOf(b.id) + 99) % 99);
     app.innerHTML = `<section class="ouverture conteneur">
-        <h1>Toutes les cartes Riftbound, extension par extension</h1>
-        <p>Parcourez les ${CARTES.length.toLocaleString("fr-FR")} cartes du jeu de cartes League of Legends, des Origines à Radiance, avec toutes les promos et cartes de coffrets.</p>
+        <h1>Bienvenue sur Riftdex</h1>
+        <p>Le Riftdex rassemble les ${CARTES.length.toLocaleString("fr-FR")} cartes de Riftbound, le jeu de cartes League of Legends, des Origines à Radiance, promos et coffrets compris. Consultez le prix Cardmarket de chaque carte, suivez votre collection, construisez vos decks et ouvrez des boosters virtuels dans le Pack Vault.</p>
         <div class="faille">${ext.map((s, i) => `<a class="portail" style="--i:${i}" href="${lienSet(s.id)}">
             <img src="${esc(taille(s.image, 1400))}" alt="" ${i > 2 ? 'loading="lazy"' : ""}>
             <span class="sigle">${esc(s.id)}</span>
