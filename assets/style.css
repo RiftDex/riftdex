@@ -985,3 +985,8 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
 /* Défilement sans barre visible (molette, doigt et clavier marchent toujours). */
 .revelation.multiple .rev-table, .revelation { scrollbar-width: none; -ms-overflow-style: none; }
 .revelation.multiple .rev-table::-webkit-scrollbar, .revelation::-webkit-scrollbar { display: none; }
+/* Plusieurs boosters : pas de cadre défilant à part, toute la révélation défile comme une page (rangées 1 et 2 toujours accessibles). */
+.revelation.multiple .rev-table, .revelation.multiple .rev-table { max-height: none; overflow: visible; }
+@media (max-width: 860px) { .revelation.multiple .rev-table { max-height: none; } }
+.revelation.multiple { justify-content: flex-start; }
+.revelation.multiple .rev-commandes { position: sticky; bottom: 0; z-index: 2; padding: 10px 14px; border-radius: 12px; background: rgba(13, 11, 28, .88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
