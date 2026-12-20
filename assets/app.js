@@ -1186,6 +1186,14 @@
         <span class="face recto"><img${tourne(x.c)} src="${esc(taille(x.c.image, 400))}" alt="${esc(x.c.nom)}">${x.nouvelle ? '<em class="nouveau">Nouveau</em>' : ""}${x.foil ? '<em class="tag-foil">Foil</em>' : ""}</span>
         <span class="legende-tirage">${esc(x.c.nom)}<b>${eur(prixTirage(x))}</b></span></button>`;
 
+  // Cartes d'un tirage ; avec plusieurs boosters, une rangée numérotée par booster.
+  function grilleTirage(ordre, nb, cls) {
+    if (nb === 1) return ordre.map((x, i) => carteTiree(x, i, cls)).join("");
+    const rangees = [];
+    ordre.forEach((x, i) => { (rangees[x.booster] = rangees[x.booster] || []).push(carteTiree(x, i, cls)); });
+    return rangees.map((r, k) => `<div class="rangee-booster"><span class="num-booster" aria-label="Booster ${k + 1}">${k + 1}</span><div class="cartes-rangee">${r.join("")}</div></div>`).join("");
+  }
+
   // Plusieurs boosters : ils arrivent côte à côte, un seul geste de déchirure les ouvre tous.
   function sceneMulti(s, nb, tirages) {
     const niveau = palierTirage(tirages);
@@ -1331,7 +1339,7 @@
       const st = document.createElement("div");
       st.className = "revelation" + (nb > 1 ? " multiple" : "");
       st.innerHTML = `<div class="rev-entete"><h2>${nb === 1 ? "Votre booster" : nb + " boosters"}</h2><p>Valeur révélée : <b id="revValeur">${eur(0)}</b> · <span id="revCompte">0 / ${ordre.length}</span></p></div>
-        <div class="rev-table${ordre.some((x) => x.c.orientation === "landscape") ? " avec-paysage" : ""}">${ordre.map((x, i) => carteTiree(x, i, "distribuee")).join("")}</div>
+        <div class="rev-table${ordre.some((x) => x.c.orientation === "landscape") ? " avec-paysage" : ""}">${grilleTirage(ordre, nb, "distribuee")}</div>
         <div class="rev-commandes">
           <div class="vue" role="group" aria-label="Mode de révélation"><button type="button" data-mode="manuel" aria-pressed="${mode === "manuel"}">Manuel</button><button type="button" data-mode="auto" aria-pressed="${mode === "auto"}">Automatique</button></div>
           <span class="rev-aide">${"Cliquez sur une carte ou appuyez sur Espace"}</span>
@@ -1505,9 +1513,9 @@
 
   function ouvrir(sid, nb) {
     const tirages = [];
-    for (let i = 0; i < nb; i++) { const b = booster(sid); enregistrerTirage(sid, b); tirages.push(...b); }
-    // Les meilleures cartes sont révélées en dernier.
-    const ordre = nb === 1 ? tirages : tirages.slice().sort((a, b) => prixTirage(a) - prixTirage(b));
+    for (let i = 0; i < nb; i++) { const b = booster(sid); enregistrerTirage(sid, b); b.forEach((x) => { x.booster = i; }); tirages.push(...b); }
+    // Booster par booster, chacun dans l'ordre d'un vrai paquet (une rangée par booster à l'écran).
+    const ordre = tirages;
     const total = tirages.reduce((t, x) => t + prixTirage(x), 0);
     const compteur = document.querySelector("#infosBooster .petit");
     if (compteur) compteur.textContent = `${GACHA.ouverts[sid].toLocaleString("fr-FR")} boosters ${SETS.get(sid).nom} ouverts.`;
@@ -1520,7 +1528,7 @@
     zone.innerHTML = `<div class="tirage-entete"><h2>${nb === 1 ? "Votre booster" : nb + " boosters"}</h2>
         <p>Valeur du tirage : <b>${eur(total)}</b>. Cliquez sur une carte pour la retourner.</p>
         <button type="button" class="bouton-second" id="toutReveler">Tout révéler</button></div>
-      <div class="table-tirage">${ordre.map((x, i) => carteTiree(x, i, revele ? "retournee" : "distribuee")).join("")}</div>`;
+      <div class="table-tirage${nb > 1 ? " par-booster" : ""}">${grilleTirage(ordre, nb, revele ? "retournee" : "distribuee")}</div>`;
     const cartes = [...zone.querySelectorAll(".carte-tiree")];
     if (revele) {
       zone.querySelector(".tirage-entete p").textContent = `Valeur du tirage : ${eur(total)}. Cliquez sur une carte pour voir sa fiche.`;
