@@ -2724,60 +2724,6 @@
   }
  },
  {
-  "id": "sfd-054-221",
-  "code": "SFD-054/221",
-  "set": "SFD",
-  "numero": 54,
-  "nom": "Jax",
-  "sous_titre": "Unmatched",
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Rare",
-  "rarete_id": "rare",
-  "domaines": [
-   "Calm"
-  ],
-  "domaines_id": [
-   "calm"
-  ],
-  "energie": 5,
-  "puissance": 5,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>[Deflect] (Opponents must pay :rb_rune_rainbow: to choose me with a spell or ability.)<br />Each Equipment in your hand has [Quick-Draw]. (It gains [Reaction]. When you play it, attach it to a unit you control.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Envar Studio"
-  ],
-  "tags": [
-   "Jax",
-   "Icathia"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3d425589c74dbff818fa09db134fdd8bb7136420-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "standard",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 866782,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=866782",
-   "tendance": 2.28,
-   "moyenne_30j": 2.08,
-   "prix_bas": 0.5,
-   "moyenne_7j": 2.08,
-   "moyenne_1j": 2.49,
-   "tendance_foil": 1.58,
-   "moyenne_30j_foil": 1.56,
-   "moyenne_7j_foil": 1.6,
-   "moyenne_1j_foil": 1.35,
-   "prix_bas_foil": 0.5,
-   "appariement": "approximatif"
-  }
- },
- {
   "id": "sfd-055-221",
   "code": "SFD-055/221",
   "set": "SFD",
@@ -12152,7 +12098,22 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1d2eae793e415c5f53d7b11c335b5f0ed08c2086-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "hors-série",
-  "source": "galerie officielle"
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 866782,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=866782",
+   "tendance": 2.28,
+   "moyenne_30j": 2.08,
+   "prix_bas": 0.5,
+   "moyenne_7j": 2.08,
+   "moyenne_1j": 2.49,
+   "tendance_foil": 1.58,
+   "moyenne_30j_foil": 1.56,
+   "moyenne_7j_foil": 1.6,
+   "moyenne_1j_foil": 1.35,
+   "prix_bas_foil": 0.5,
+   "appariement": "approximatif"
+  }
  },
  {
   "id": "sfd-057a-221",
@@ -12586,6 +12547,60 @@
    "moyenne_7j_foil": 2.84,
    "moyenne_1j_foil": 3,
    "prix_bas_foil": 1,
+   "appariement": "approximatif"
+  }
+ },
+ {
+  "id": "sfd-119a-221",
+  "code": "SFD-119a/221",
+  "set": "SFD",
+  "numero": 119,
+  "nom": "Jax",
+  "sous_titre": "Unrelenting",
+  "type": [
+   "Unité"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Body"
+  ],
+  "domaines_id": [
+   "body"
+  ],
+  "energie": 4,
+  "puissance": 3,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for :rb_rune_rainbow: less, even if it's already attached.)<br />When you attach an Equipment to me, you may pay :rb_energy_1: to draw 1.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "League Splash Team"
+  ],
+  "tags": [
+   "Jax",
+   "Icathia"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a5796125bdb0af8ceb60cd0c5c273c6417e0f7da-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 866857,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=866857",
+   "tendance": 1.73,
+   "moyenne_30j": 2.33,
+   "prix_bas": 0.75,
+   "moyenne_7j": 2.06,
+   "moyenne_1j": 1.94,
+   "tendance_foil": 1.21,
+   "moyenne_30j_foil": 1.41,
+   "moyenne_7j_foil": 1.45,
+   "moyenne_1j_foil": 0.95,
+   "prix_bas_foil": 0.75,
    "appariement": "approximatif"
   }
  },
@@ -15287,61 +15302,6 @@
    "moyenne_7j_foil": 65.16,
    "moyenne_1j_foil": 65,
    "prix_bas_foil": 39.98,
-   "appariement": "approximatif"
-  }
- },
- {
-  "id": "sfd-119a-221",
-  "code": "SFD-119A-221",
-  "set": "SFD",
-  "numero": 119,
-  "nom": "Jax - Unrelenting (Alternate Art)",
-  "sous_titre": null,
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Body"
-  ],
-  "domaines_id": [
-   "body"
-  ],
-  "energie": 4,
-  "puissance": 3,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for :rb_rune_rainbow: less, even if it's already attached.)<br />When you attach an Equipment to me, you may pay :rb_energy_1: to draw 1.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "League Splash Team"
-  ],
-  "tags": [
-   "Jax",
-   "Icathia"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a5796125bdb0af8ceb60cd0c5c273c6417e0f7da-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "alt-art",
-  "source": "riftcodex",
-  "tcgplayer_id": 665016,
-  "prix": {
-   "id_produit": 866857,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=866857",
-   "tendance": 1.73,
-   "moyenne_30j": 2.33,
-   "prix_bas": 0.75,
-   "moyenne_7j": 2.06,
-   "moyenne_1j": 1.94,
-   "tendance_foil": 1.21,
-   "moyenne_30j_foil": 1.41,
-   "moyenne_7j_foil": 1.45,
-   "moyenne_1j_foil": 0.95,
-   "prix_bas_foil": 0.75,
    "appariement": "approximatif"
   }
  },

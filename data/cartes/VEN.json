@@ -8698,6 +8698,57 @@
   }
  },
  {
+  "id": "cm-898178",
+  "code": "VEN-004",
+  "set": "VEN",
+  "numero": 4,
+  "nom": "Fury Rune",
+  "sous_titre": null,
+  "type": [
+   "Rune"
+  ],
+  "super_type": [
+   "Basic"
+  ],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Fury"
+  ],
+  "domaines_id": [
+   "fury"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>[NO TEXT]</p>",
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [],
+  "image": "https://tcgplayer-cdn.tcgplayer.com/product/709312_in_1000x1000.jpg",
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "cardmarket",
+  "tcgplayer_id": 662900,
+  "image_exacte": true,
+  "prix": {
+   "id_produit": 898178,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=898178",
+   "tendance": 7.28,
+   "moyenne_30j": 6.99,
+   "prix_bas": 2.9,
+   "moyenne_7j": 7.39,
+   "moyenne_1j": 6.73,
+   "tendance_foil": 5.88,
+   "moyenne_30j_foil": 6.02,
+   "moyenne_7j_foil": 5.83,
+   "moyenne_1j_foil": 4.5,
+   "prix_bas_foil": 2.9
+  },
+  "image_source": "tcgplayer"
+ },
+ {
   "id": "ven-r04",
   "code": "VEN-R04",
   "set": "VEN",
@@ -8851,6 +8902,57 @@
    "moyenne_1j_foil": null,
    "prix_bas_foil": null
   }
+ },
+ {
+  "id": "cm-898180",
+  "code": "VEN-005",
+  "set": "VEN",
+  "numero": 5,
+  "nom": "Calm Rune",
+  "sous_titre": null,
+  "type": [
+   "Rune"
+  ],
+  "super_type": [
+   "Basic"
+  ],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Calm"
+  ],
+  "domaines_id": [
+   "calm"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>[NO TEXT]</p>",
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [],
+  "image": "https://tcgplayer-cdn.tcgplayer.com/product/709310_in_1000x1000.jpg",
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "cardmarket",
+  "tcgplayer_id": 662902,
+  "image_exacte": true,
+  "prix": {
+   "id_produit": 898180,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=898180",
+   "tendance": 5.37,
+   "moyenne_30j": 6.79,
+   "prix_bas": 3.38,
+   "moyenne_7j": 6.47,
+   "moyenne_1j": 5,
+   "tendance_foil": 4.79,
+   "moyenne_30j_foil": 5.89,
+   "moyenne_7j_foil": 5.35,
+   "moyenne_1j_foil": 3,
+   "prix_bas_foil": 3.38
+  },
+  "image_source": "tcgplayer"
  },
  {
   "id": "ven-r05",
@@ -9058,6 +9160,108 @@
    "moyenne_1j_foil": 13.47,
    "prix_bas_foil": 10.43
   }
+ },
+ {
+  "id": "cm-898182",
+  "code": "VEN-007",
+  "set": "VEN",
+  "numero": 7,
+  "nom": "Body Rune",
+  "sous_titre": null,
+  "type": [
+   "Rune"
+  ],
+  "super_type": [
+   "Basic"
+  ],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Body"
+  ],
+  "domaines_id": [
+   "body"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>[NO TEXT]</p>",
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [],
+  "image": "https://tcgplayer-cdn.tcgplayer.com/product/709309_in_1000x1000.jpg",
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "cardmarket",
+  "tcgplayer_id": 662903,
+  "image_exacte": true,
+  "prix": {
+   "id_produit": 898182,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=898182",
+   "tendance": 5.97,
+   "moyenne_30j": 6.07,
+   "prix_bas": 3,
+   "moyenne_7j": 5.64,
+   "moyenne_1j": 4.5,
+   "tendance_foil": 5.5,
+   "moyenne_30j_foil": 5.6,
+   "moyenne_7j_foil": 5.63,
+   "moyenne_1j_foil": 4.99,
+   "prix_bas_foil": 3
+  },
+  "image_source": "tcgplayer"
+ },
+ {
+  "id": "cm-898183",
+  "code": "VEN-008",
+  "set": "VEN",
+  "numero": 8,
+  "nom": "Chaos Rune",
+  "sous_titre": null,
+  "type": [
+   "Rune"
+  ],
+  "super_type": [
+   "Basic"
+  ],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Chaos"
+  ],
+  "domaines_id": [
+   "chaos"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>[NO TEXT]</p>",
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [],
+  "image": "https://tcgplayer-cdn.tcgplayer.com/product/709311_in_1000x1000.jpg",
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "cardmarket",
+  "tcgplayer_id": 662904,
+  "image_exacte": true,
+  "prix": {
+   "id_produit": 898183,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=898183",
+   "tendance": 8.15,
+   "moyenne_30j": 8.14,
+   "prix_bas": 4.5,
+   "moyenne_7j": 7.45,
+   "moyenne_1j": 6,
+   "tendance_foil": 7.16,
+   "moyenne_30j_foil": 7.44,
+   "moyenne_7j_foil": 7.58,
+   "moyenne_1j_foil": 7.67,
+   "prix_bas_foil": 4.5
+  },
+  "image_source": "tcgplayer"
  },
  {
   "id": "ven-019a-166",
@@ -12267,108 +12471,6 @@
   "image_standard": null
  },
  {
-  "id": "cm-898178",
-  "code": "VEN-004",
-  "set": "VEN",
-  "numero": 4,
-  "nom": "Fury Rune",
-  "sous_titre": null,
-  "type": [
-   "Rune"
-  ],
-  "super_type": [
-   "Basic"
-  ],
-  "rarete": "Promo",
-  "rarete_id": "promo",
-  "domaines": [
-   "Fury"
-  ],
-  "domaines_id": [
-   "fury"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[NO TEXT]</p>",
-  "effet": null,
-  "illustrateurs": [],
-  "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/709312_in_1000x1000.jpg",
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "tcgplayer_id": 662900,
-  "image_exacte": true,
-  "prix": {
-   "id_produit": 898178,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=898178",
-   "tendance": 7.28,
-   "moyenne_30j": 6.99,
-   "prix_bas": 2.9,
-   "moyenne_7j": 7.39,
-   "moyenne_1j": 6.73,
-   "tendance_foil": 5.88,
-   "moyenne_30j_foil": 6.02,
-   "moyenne_7j_foil": 5.83,
-   "moyenne_1j_foil": 4.5,
-   "prix_bas_foil": 2.9
-  },
-  "image_source": "tcgplayer"
- },
- {
-  "id": "cm-898180",
-  "code": "VEN-005",
-  "set": "VEN",
-  "numero": 5,
-  "nom": "Calm Rune",
-  "sous_titre": null,
-  "type": [
-   "Rune"
-  ],
-  "super_type": [
-   "Basic"
-  ],
-  "rarete": "Promo",
-  "rarete_id": "promo",
-  "domaines": [
-   "Calm"
-  ],
-  "domaines_id": [
-   "calm"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[NO TEXT]</p>",
-  "effet": null,
-  "illustrateurs": [],
-  "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/709310_in_1000x1000.jpg",
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "tcgplayer_id": 662902,
-  "image_exacte": true,
-  "prix": {
-   "id_produit": 898180,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=898180",
-   "tendance": 5.37,
-   "moyenne_30j": 6.79,
-   "prix_bas": 3.38,
-   "moyenne_7j": 6.47,
-   "moyenne_1j": 5,
-   "tendance_foil": 4.79,
-   "moyenne_30j_foil": 5.89,
-   "moyenne_7j_foil": 5.35,
-   "moyenne_1j_foil": 3,
-   "prix_bas_foil": 3.38
-  },
-  "image_source": "tcgplayer"
- },
- {
   "id": "cm-898181",
   "code": "VEN-006",
   "set": "VEN",
@@ -12416,108 +12518,6 @@
    "moyenne_7j_foil": 5.23,
    "moyenne_1j_foil": 3.68,
    "prix_bas_foil": 3.45
-  },
-  "image_source": "tcgplayer"
- },
- {
-  "id": "cm-898182",
-  "code": "VEN-007",
-  "set": "VEN",
-  "numero": 7,
-  "nom": "Body Rune",
-  "sous_titre": null,
-  "type": [
-   "Rune"
-  ],
-  "super_type": [
-   "Basic"
-  ],
-  "rarete": "Promo",
-  "rarete_id": "promo",
-  "domaines": [
-   "Body"
-  ],
-  "domaines_id": [
-   "body"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[NO TEXT]</p>",
-  "effet": null,
-  "illustrateurs": [],
-  "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/709309_in_1000x1000.jpg",
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "tcgplayer_id": 662903,
-  "image_exacte": true,
-  "prix": {
-   "id_produit": 898182,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=898182",
-   "tendance": 5.97,
-   "moyenne_30j": 6.07,
-   "prix_bas": 3,
-   "moyenne_7j": 5.64,
-   "moyenne_1j": 4.5,
-   "tendance_foil": 5.5,
-   "moyenne_30j_foil": 5.6,
-   "moyenne_7j_foil": 5.63,
-   "moyenne_1j_foil": 4.99,
-   "prix_bas_foil": 3
-  },
-  "image_source": "tcgplayer"
- },
- {
-  "id": "cm-898183",
-  "code": "VEN-008",
-  "set": "VEN",
-  "numero": 8,
-  "nom": "Chaos Rune",
-  "sous_titre": null,
-  "type": [
-   "Rune"
-  ],
-  "super_type": [
-   "Basic"
-  ],
-  "rarete": "Promo",
-  "rarete_id": "promo",
-  "domaines": [
-   "Chaos"
-  ],
-  "domaines_id": [
-   "chaos"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[NO TEXT]</p>",
-  "effet": null,
-  "illustrateurs": [],
-  "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/709311_in_1000x1000.jpg",
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "tcgplayer_id": 662904,
-  "image_exacte": true,
-  "prix": {
-   "id_produit": 898183,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=898183",
-   "tendance": 8.15,
-   "moyenne_30j": 8.14,
-   "prix_bas": 4.5,
-   "moyenne_7j": 7.45,
-   "moyenne_1j": 6,
-   "tendance_foil": 7.16,
-   "moyenne_30j_foil": 7.44,
-   "moyenne_7j_foil": 7.58,
-   "moyenne_1j_foil": 7.67,
-   "prix_bas_foil": 4.5
   },
   "image_source": "tcgplayer"
  },

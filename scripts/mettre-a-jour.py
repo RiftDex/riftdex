@@ -295,8 +295,9 @@ def runes_tcgplayer(cartes, sets):
     ajoutees = 0
     for cm_id, sid in CM_SETS.items():
         runes = [c for c in cartes if c["set"] == sid and "Rune" in (c.get("type") or [])]
-        if any(c.get("rarete_id") == "common" for c in runes) or cm_id not in TCG_GROUPES:
+        if cm_id not in TCG_GROUPES or not runes:
             continue
+        deja_communes = any(c.get("rarete_id") == "common" for c in runes)
         rarete_tcg, communes = {}, []
         for g in TCG_GROUPES[cm_id]:
             for p in json.loads(get(TCGCSV.format("%d/products" % g)))["results"]:
@@ -313,7 +314,7 @@ def runes_tcgplayer(cartes, sets):
                 c["rarete"], c["rarete_id"], c["variante"] = "Showcase", "showcase", "hors-série"
         modeles = {c["nom"]: c for c in cartes if c["set"] == "OGN" and c.get("rarete_id") == "common"
                    and "Rune" in (c.get("type") or []) and c.get("variante") == "standard"}
-        for numero, p in sorted(communes, key=lambda x: x[0]):
+        for numero, p in ([] if deja_communes else sorted(communes, key=lambda x: x[0])):
             nom = p["name"].split(" (")[0]
             if nom not in modeles or not re.fullmatch(r"R\d+", numero):
                 continue
