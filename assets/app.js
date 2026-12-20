@@ -667,12 +667,21 @@
       alt: l.filter((c) => c.variante === "hors-série" && c.numero <= s.nb_officiel && !rune(c)),
       hors: l.filter((c) => c.variante === "hors-série" && c.numero > s.nb_officiel && !rune(c)),
       signature: l.filter((c) => c.variante === "signature"),
-      rune: l.filter((c) => rune(c) && c.variante === "standard"),
-      runeAlt: l.filter((c) => rune(c) && c.variante !== "standard"),
     };
-    if (!r.rune.length) r.rune = r.runeAlt.length ? r.runeAlt : l.filter(rune);
-    // Certains sets (Spiritforged, Unleashed) n'ont leurs runes que dans le catalogue Cardmarket : on les prend là.
-    if (!r.rune.length) r.rune = (PAR_SET.get(sid) || []).filter((c) => rune(c) && c.image);
+    // Runes : la version commune va dans l'emplacement rune, les showcases restent très rares (P_RUNE_ALT).
+    // On se fie à la rareté de la galerie ; pour les runes venues du catalogue Cardmarket (Spiritforged,
+    // Unleashed), la version la moins chère de chaque rune est la commune, les autres sont des showcases.
+    const runes = (PAR_SET.get(sid) || []).filter(rune);
+    const communes = new Set(runes.filter((c) => c.rarete_id === "common"));
+    for (const nom of new Set(runes.map((c) => c.nom))) {
+      const v = runes.filter((c) => c.nom === nom);
+      if (v.some((c) => communes.has(c))) continue;
+      const moinsChere = v.slice().sort((a, b) => (prixRef(a) ?? 1e9) - (prixRef(b) ?? 1e9))[0];
+      if (v.length > 1 || !moinsChere.prix) communes.add(moinsChere);
+    }
+    r.rune = runes.filter((c) => communes.has(c) && c.image);
+    r.runeAlt = runes.filter((c) => !communes.has(c) && c.image);
+    if (!r.rune.length) r.rune = r.runeAlt;
     return (reserves[sid] = r);
   }
   const NOM_GACHA = "Pack Vault";
