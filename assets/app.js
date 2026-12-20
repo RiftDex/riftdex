@@ -802,6 +802,13 @@
       afficherColGacha(sid);
       SON.jouer("froissement");
     }
+    // Safari iOS ne redessine pas toujours une image chargée dans une scène 3D : elle restait
+    // coupée à sa partie haute. On la montre seulement une fois entièrement chargée et décodée.
+    car.querySelectorAll(".booster-img").forEach((img) => {
+      const montrer = () => { (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => img.classList.add("chargee")); };
+      if (img.complete && img.naturalWidth) montrer();
+      else img.addEventListener("load", montrer, { once: true });
+    });
     placer(); infos(); afficherColGacha(sid);
     document.getElementById("cPrec").addEventListener("click", () => choisir(actif - 1));
     document.getElementById("cSuiv").addEventListener("click", () => choisir(actif + 1));

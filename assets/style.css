@@ -780,7 +780,8 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
 @keyframes flotte { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 .b-face { position: absolute; inset: 0; border-radius: 9px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .b-face.avant { transform: translateZ(7px); box-shadow: 0 0 0 1px rgba(255,255,255,.08); background: var(--encre); }
-.b-face.avant .booster-img { position: absolute; max-width: none; }
+.b-face.avant .booster-img { position: absolute; max-width: none; opacity: 0; transition: opacity .35s; }
+.b-face.avant .booster-img.chargee { opacity: 1; }
 .b-face.dos { transform: rotateY(180deg) translateZ(7px); background: radial-gradient(circle at 50% 45%, rgba(138,123,255,.45), transparent 55%), repeating-linear-gradient(45deg, #241f47 0 8px, #1b1738 8px 16px); display: grid; place-items: center; }
 .b-face.dos svg { width: 34%; }
 .b-tranche { position: absolute; top: 2%; bottom: 2%; width: 14px; background: linear-gradient(90deg, #3c3566, #1c1838 50%, #3c3566); border-radius: 3px; }
@@ -810,6 +811,15 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
   .carrousel { height: 340px; }
   .booster-c { width: 160px; transform: translate(-50%, -50%) translateX(calc(var(--d) * 150px)) translateZ(calc(var(--a) * -220px)) rotateY(calc(var(--d) * -9deg)); }
   .fleche { width: 38px; height: 38px; font-size: 1.4rem; }
+}
+/* Écrans tactiles : pas d'inclinaison à la souris, donc booster à plat (Safari iOS dessine mal les faces 3D imbriquées). */
+@media (hover: none) {
+  .booster-c, .b3d { transform-style: flat; -webkit-transform-style: flat; }
+  .b-face { backface-visibility: visible; -webkit-backface-visibility: visible; }
+  .b-face.avant { transform: none; }
+  .b-face.dos, .b-tranche { display: none; }
+  .reflet { mix-blend-mode: normal; opacity: .55; }
+  .ombre-b { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .booster-c, .b3d { transition: none; }
