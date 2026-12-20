@@ -679,7 +679,10 @@
     return (reserves[sid] = r);
   }
   const NOM_GACHA = "Pack Vault";
-  const SETS_GACHA = D.sets.filter((s) => s.categorie === "extension" && reserve(s.id).common.length && reserve(s.id).rare.length);
+  // Boosters dans l'ordre de sortie des extensions (une extension inconnue se range à la fin).
+  const ORDRE_SORTIE = ["OGN", "SFD", "UNL", "VEN", "RAD"];
+  const SETS_GACHA = D.sets.filter((s) => s.categorie === "extension" && reserve(s.id).common.length && reserve(s.id).rare.length)
+    .sort((a, b) => (ORDRE_SORTIE.indexOf(a.id) + 99) % 99 - (ORDRE_SORTIE.indexOf(b.id) + 99) % 99);
   const tirer = (l) => l[Math.floor(Math.random() * l.length)];
   function booster(sid) {
     const r = reserve(sid), cartes = [];
@@ -1364,6 +1367,8 @@
           b.classList.remove("suspense");
         }
         b.classList.add("retournee");
+        // Plusieurs boosters : le cadre suit la rangée en cours de révélation.
+        if (nb > 1 && mode === "auto") b.closest(".rangee-booster").scrollIntoView({ block: "nearest", behavior: "smooth" });
         b.setAttribute("aria-label", `${x.c.nom}${x.foil ? " foil" : ""}, ${eur(prixTirage(x))}`);
         if (!rapide || x.rang >= 2) SON.jouer("retourner", x.rang);
         valeur += prixTirage(x); revelees++; majCompteur();

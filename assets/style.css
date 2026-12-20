@@ -978,3 +978,10 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
 }
 .cartes-rangee .carte-tiree .nouveau, .cartes-rangee .carte-tiree .tag-foil { font-size: .56rem; padding: 0 5px; top: 3px; }
 .cartes-rangee .carte-tiree .nouveau { left: 3px; } .cartes-rangee .carte-tiree .tag-foil { right: 3px; }
+/* Rangées de boosters : jamais écrasées (le cadre défile), séparées par une ligne continue. */
+.rangee-booster { flex-shrink: 0; }
+.rangee-booster + .rangee-booster { border-top: 1px solid rgba(217, 180, 106, .45); padding-top: 10px; }
+.revelation.multiple .rev-table { gap: 10px; }
+/* Défilement sans barre visible (molette, doigt et clavier marchent toujours). */
+.revelation.multiple .rev-table, .revelation { scrollbar-width: none; -ms-overflow-style: none; }
+.revelation.multiple .rev-table::-webkit-scrollbar, .revelation::-webkit-scrollbar { display: none; }
