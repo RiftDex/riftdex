@@ -978,7 +978,11 @@
     const sons = {
       arrivee() { souffle({ duree: 1.2, de: 200, a: 2400, q: 0.8, vol: 0.35, attaque: 0.5 }); note(110, { duree: 1.4, vol: 0.1, glisse: 2, attaque: 0.4 }); },
       froissement() { for (let i = 0; i < 4; i++) souffle({ duree: 0.05 + Math.random() * 0.05, de: 3000, a: 5000, q: 2, vol: 0.08, attaque: 0.005, retard: i * 0.04 }); },
-      tension() { note(55, { duree: 0.7, vol: 0.25, type: "sawtooth", glisse: 2.2, attaque: 0.3 }); souffle({ duree: 0.7, de: 150, a: 900, q: 3, vol: 0.2, attaque: 0.4 }); },
+      // Montée douce avant l'ouverture : nappe qui enfle et souffle léger (sans bourdonnement).
+      tension() {
+        [220, 277.18, 329.63].forEach((f) => note(f, { duree: 0.8, vol: 0.05, attaque: 0.5, glisse: 1.5 }));
+        souffle({ duree: 0.8, de: 300, a: 1600, q: 0.7, vol: 0.1, attaque: 0.5 });
+      },
       dechirure() {
         for (let i = 0; i < 9; i++) souffle({ duree: 0.04 + Math.random() * 0.05, de: 1500 + Math.random() * 2500, a: 6000, q: 1.5, vol: 0.35, attaque: 0.003, retard: i * 0.025 + Math.random() * 0.01, type: "highpass" });
         souffle({ duree: 0.35, de: 800, a: 4000, q: 0.7, vol: 0.25, attaque: 0.01 });
@@ -990,12 +994,18 @@
         if (niveau === "signee") [2637, 3136, 3520, 4186].forEach((f, i) => note(f, { duree: 0.5, vol: 0.03, retard: 0.5 + i * 0.12 }));
         souffle({ duree: 1.6, de: 6000, a: 9000, q: 4, vol: niveau === "normal" ? 0.05 : 0.1, attaque: 0.2 });
       },
+      // Avant une grosse carte : nappe chaude qui enfle et carillon qui monte en accélérant.
       presage(niveau) {
-        const d = niveau === "signee" ? 1.9 : 1.4;
-        note(41.2, { duree: d, vol: 0.3, type: "sawtooth", glisse: 3, attaque: d * 0.8 });
-        note(82.4, { duree: d, vol: 0.12, type: "square", glisse: 3, attaque: d * 0.8 });
-        souffle({ duree: d, de: 100, a: 3000, q: 6, vol: 0.25, attaque: d * 0.85 });
-        if (niveau === "signee") for (let i = 0; i < 10; i++) note(880 * Math.pow(2, i / 6), { duree: 0.25, vol: 0.03, type: "triangle", retard: i * (d / 10) });
+        const d = niveau === "signee" ? 1.9 : niveau === "showcase" ? 1.4 : 0.9;
+        const nappe = niveau === "signee" ? [261.63, 329.63, 392, 493.88] : [293.66, 369.99, 440];
+        nappe.forEach((f) => { note(f, { duree: d, vol: 0.045, attaque: d * 0.85 }); note(f * 2.003, { duree: d, vol: 0.015, attaque: d * 0.85 }); });
+        const gamme = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2, 9 / 4, 5 / 2, 3, 10 / 3, 4];
+        const n = niveau === "signee" ? 11 : niveau === "showcase" ? 9 : 6;
+        for (let i = 0; i < n; i++) {
+          const k = i / n, retard = d * (1 - Math.pow(1 - k, 1.6)) * 0.95;
+          note(587.33 * gamme[i], { duree: 0.6, vol: 0.025 + 0.02 * k, type: "triangle", retard, attaque: 0.005 });
+        }
+        souffle({ duree: d, de: 500, a: 2200, q: 0.7, vol: 0.07, attaque: d * 0.8 });
       },
       vedette(niveau) {
         const accord = niveau === "signee" ? [261.63, 329.63, 392, 523.25, 659.25, 783.99, 1046.5] : [293.66, 369.99, 440, 587.33, 739.99];
