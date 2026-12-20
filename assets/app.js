@@ -655,7 +655,8 @@
   })();
   const sauverGacha = () => { localStorage.setItem(CLE_GACHA, JSON.stringify(GACHA)); sauvegardeAuto(); };
   const P_EPIQUE = 1 - Math.sqrt(0.75), P_ALT = 2 / 24, P_HORS = 1 / 72, P_SIGN = 0.1, P_RUNE_ALT = 1 / 36;
-  const FOIL_RARETE = [["common", 0.55], ["uncommon", 0.28], ["rare", 0.13], ["epic", 0.04]];
+  // Emplacement foil : toujours une commune ou une peu commune (Julien) ; rares et épiques ne sortent que des 2 emplacements rares.
+  const FOIL_RARETE = [["common", 0.66], ["uncommon", 0.34]];
   const reserves = {};
   function reserve(sid) {
     if (reserves[sid]) return reserves[sid];
