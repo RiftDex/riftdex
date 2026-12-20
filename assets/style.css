@@ -945,6 +945,15 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
   .rev-table .legende-tirage { white-space: nowrap; text-overflow: ellipsis; }
   .rev-table .carte-tiree .nouveau, .rev-table .carte-tiree .tag-foil { font-size: .55rem; padding: 0 5px; top: 4px; }
   .rev-table .carte-tiree .nouveau { left: 4px; } .rev-table .carte-tiree .tag-foil { right: 4px; }
+  /* Safari iOS calculait mal la hauteur des cartes (aspect-ratio dans une grille réduite) : les rangées
+     se chevauchaient. Hauteur fixée par le padding, grille jamais écrasée, et la page entière défile. */
+  .rev-table { flex-shrink: 0; }
+  .revelation.multiple .rev-table { max-height: none; overflow: visible; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 8px; padding: 0; }
+  .rev-table .carte-tiree { display: block; }
+  .rev-table .carte-tiree .face { aspect-ratio: auto; }
+  .rev-table .carte-tiree .dos { height: 0; padding-top: calc(100% * 1039 / 744); }
+  .rev-table .carte-tiree.paysage .dos { padding-top: calc(100% * 744 / 1039); }
+  .rev-table .carte-tiree .recto { inset: 0; }
 }
 .g-curseur[hidden] { display: none; }
 .prix-filtre input[type=number] { background: var(--encre); color: var(--parchemin); border: 1px solid var(--trait); border-radius: 6px; padding: 9px 10px; font: inherit; font-size: .95rem; }
