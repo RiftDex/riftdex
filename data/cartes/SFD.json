@@ -6015,6 +6015,60 @@
   }
  },
  {
+  "id": "sfd-119-221",
+  "code": "SFD-119/221",
+  "set": "SFD",
+  "numero": 119,
+  "nom": "Jax",
+  "sous_titre": "Unrelenting",
+  "type": [
+   "Unité"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Épique",
+  "rarete_id": "epic",
+  "domaines": [
+   "Body"
+  ],
+  "domaines_id": [
+   "body"
+  ],
+  "energie": 4,
+  "puissance": 3,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for :rb_rune_rainbow: less, even if it's already attached.)<br />When you attach an Equipment to me, you may pay :rb_energy_1: to draw 1.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Envar Studio"
+  ],
+  "tags": [
+   "Jax",
+   "Icathia"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e63ab3370a6e4ce4baddfba12ab92468f6cc9541-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "standard",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 866856,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=866856",
+   "tendance": 1.53,
+   "moyenne_30j": 1.31,
+   "prix_bas": 0.05,
+   "moyenne_7j": 1.27,
+   "moyenne_1j": 0.99,
+   "tendance_foil": 0.94,
+   "moyenne_30j_foil": 1.05,
+   "moyenne_7j_foil": 1.1,
+   "moyenne_1j_foil": 1.23,
+   "prix_bas_foil": 0.05,
+   "appariement": "approximatif"
+  }
+ },
+ {
   "id": "sfd-120-221",
   "code": "SFD-120/221",
   "set": "SFD",
@@ -11210,6 +11264,168 @@
   }
  },
  {
+  "id": "sfd-r01",
+  "code": "SFD-R01",
+  "set": "SFD",
+  "numero": 1,
+  "nom": "Fury Rune",
+  "sous_titre": null,
+  "type": [
+   "Rune"
+  ],
+  "super_type": [
+   "Basic"
+  ],
+  "rarete": "Commun",
+  "rarete_id": "common",
+  "domaines": [
+   "Fury"
+  ],
+  "domaines_id": [
+   "fury"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": null,
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [],
+  "image": null,
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "tcgplayer",
+  "tcgplayer_id": 678183,
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/12bcd0cde5d9ff4640e82945001e9fef863530f1-744x1039.png?accountingTag=RB",
+  "image_exacte": false
+ },
+ {
+  "id": "sfd-r02",
+  "code": "SFD-R02",
+  "set": "SFD",
+  "numero": 2,
+  "nom": "Calm Rune",
+  "sous_titre": null,
+  "type": [
+   "Rune"
+  ],
+  "super_type": [
+   "Basic"
+  ],
+  "rarete": "Commun",
+  "rarete_id": "common",
+  "domaines": [
+   "Calm"
+  ],
+  "domaines_id": [
+   "calm"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": null,
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [],
+  "image": null,
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "tcgplayer",
+  "tcgplayer_id": 678181,
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0a0e8c3d16c2595e2f8efcc2b1466226539b506c-744x1039.png?accountingTag=RB",
+  "image_exacte": false
+ },
+ {
+  "id": "cm-871893",
+  "code": "SFD-003",
+  "set": "SFD",
+  "numero": 3,
+  "nom": "Fury Rune",
+  "sous_titre": null,
+  "type": [
+   "Rune"
+  ],
+  "super_type": [
+   "Basic"
+  ],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Fury"
+  ],
+  "domaines_id": [
+   "fury"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>[NO TEXT]</p>",
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [],
+  "image": "https://tcgplayer-cdn.tcgplayer.com/product/678224_in_1000x1000.jpg",
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "cardmarket",
+  "tcgplayer_id": 662900,
+  "image_exacte": true,
+  "prix": {
+   "id_produit": 871893,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=871893",
+   "tendance": 2.82,
+   "moyenne_30j": 3.87,
+   "prix_bas": 1.2,
+   "moyenne_7j": 2.79,
+   "moyenne_1j": 2,
+   "tendance_foil": 2.52,
+   "moyenne_30j_foil": 2.54,
+   "moyenne_7j_foil": 2.81,
+   "moyenne_1j_foil": 4.07,
+   "prix_bas_foil": 1.2
+  },
+  "image_source": "tcgplayer"
+ },
+ {
+  "id": "sfd-r03",
+  "code": "SFD-R03",
+  "set": "SFD",
+  "numero": 3,
+  "nom": "Mind Rune",
+  "sous_titre": null,
+  "type": [
+   "Rune"
+  ],
+  "super_type": [
+   "Basic"
+  ],
+  "rarete": "Commun",
+  "rarete_id": "common",
+  "domaines": [
+   "Mind"
+  ],
+  "domaines_id": [
+   "mind"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": null,
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [],
+  "image": null,
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "tcgplayer",
+  "tcgplayer_id": 678185,
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f99aa4874baaebd2e81798c8a3aa01c5900f6d30-744x1039.png?accountingTag=RB",
+  "image_exacte": false
+ },
+ {
   "id": "sfd-t03",
   "code": "SFD-T03",
   "set": "SFD",
@@ -11258,6 +11474,372 @@
    "moyenne_1j_foil": null,
    "prix_bas_foil": null
   }
+ },
+ {
+  "id": "sfd-r04",
+  "code": "SFD-R04",
+  "set": "SFD",
+  "numero": 4,
+  "nom": "Body Rune",
+  "sous_titre": null,
+  "type": [
+   "Rune"
+  ],
+  "super_type": [
+   "Basic"
+  ],
+  "rarete": "Commun",
+  "rarete_id": "common",
+  "domaines": [
+   "Body"
+  ],
+  "domaines_id": [
+   "body"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": null,
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [],
+  "image": "https://tcgplayer-cdn.tcgplayer.com/product/678180_in_1000x1000.jpg",
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "tcgplayer",
+  "tcgplayer_id": 678180,
+  "image_exacte": true,
+  "image_source": "tcgplayer"
+ },
+ {
+  "id": "cm-871894",
+  "code": "SFD-005",
+  "set": "SFD",
+  "numero": 5,
+  "nom": "Calm Rune",
+  "sous_titre": null,
+  "type": [
+   "Rune"
+  ],
+  "super_type": [
+   "Basic"
+  ],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Calm"
+  ],
+  "domaines_id": [
+   "calm"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>[NO TEXT]</p>",
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [],
+  "image": "https://tcgplayer-cdn.tcgplayer.com/product/678227_in_1000x1000.jpg",
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "cardmarket",
+  "tcgplayer_id": 662902,
+  "image_exacte": true,
+  "prix": {
+   "id_produit": 871894,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=871894",
+   "tendance": 6.36,
+   "moyenne_30j": 5.94,
+   "prix_bas": 2,
+   "moyenne_7j": 6.05,
+   "moyenne_1j": 6,
+   "tendance_foil": 3.67,
+   "moyenne_30j_foil": 4.2,
+   "moyenne_7j_foil": 3.86,
+   "moyenne_1j_foil": 2.73,
+   "prix_bas_foil": 2
+  },
+  "image_source": "tcgplayer"
+ },
+ {
+  "id": "sfd-r05",
+  "code": "SFD-R05",
+  "set": "SFD",
+  "numero": 5,
+  "nom": "Chaos Rune",
+  "sous_titre": null,
+  "type": [
+   "Rune"
+  ],
+  "super_type": [
+   "Basic"
+  ],
+  "rarete": "Commun",
+  "rarete_id": "common",
+  "domaines": [
+   "Chaos"
+  ],
+  "domaines_id": [
+   "chaos"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": null,
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [],
+  "image": null,
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "tcgplayer",
+  "tcgplayer_id": 678182,
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/daf23b0deaa5e1a5a5d310b59e9ad25d1bd70363-744x1039.png?accountingTag=RB",
+  "image_exacte": false
+ },
+ {
+  "id": "sfd-r06",
+  "code": "SFD-R06",
+  "set": "SFD",
+  "numero": 6,
+  "nom": "Order Rune",
+  "sous_titre": null,
+  "type": [
+   "Rune"
+  ],
+  "super_type": [
+   "Basic"
+  ],
+  "rarete": "Commun",
+  "rarete_id": "common",
+  "domaines": [
+   "Order"
+  ],
+  "domaines_id": [
+   "order"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": null,
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [],
+  "image": null,
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "tcgplayer",
+  "tcgplayer_id": 678184,
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/35ec6fdd2124324bb7052cba31c8c44f2e98f3ae-744x1039.png?accountingTag=RB",
+  "image_exacte": false
+ },
+ {
+  "id": "cm-871895",
+  "code": "SFD-007",
+  "set": "SFD",
+  "numero": 7,
+  "nom": "Mind Rune",
+  "sous_titre": null,
+  "type": [
+   "Rune"
+  ],
+  "super_type": [
+   "Basic"
+  ],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Mind"
+  ],
+  "domaines_id": [
+   "mind"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>[NO TEXT]</p>",
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [],
+  "image": "https://tcgplayer-cdn.tcgplayer.com/product/678229_in_1000x1000.jpg",
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "cardmarket",
+  "tcgplayer_id": 662899,
+  "image_exacte": true,
+  "prix": {
+   "id_produit": 871895,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=871895",
+   "tendance": 4.75,
+   "moyenne_30j": 4.92,
+   "prix_bas": 2,
+   "moyenne_7j": 4.92,
+   "moyenne_1j": 4,
+   "tendance_foil": 3.12,
+   "moyenne_30j_foil": 3.64,
+   "moyenne_7j_foil": 3.23,
+   "moyenne_1j_foil": 2.44,
+   "prix_bas_foil": 2
+  },
+  "image_source": "tcgplayer"
+ },
+ {
+  "id": "cm-871896",
+  "code": "SFD-009",
+  "set": "SFD",
+  "numero": 9,
+  "nom": "Body Rune",
+  "sous_titre": null,
+  "type": [
+   "Rune"
+  ],
+  "super_type": [
+   "Basic"
+  ],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Body"
+  ],
+  "domaines_id": [
+   "body"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>[NO TEXT]</p>",
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [],
+  "image": "https://tcgplayer-cdn.tcgplayer.com/product/678231_in_1000x1000.jpg",
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "cardmarket",
+  "tcgplayer_id": 662903,
+  "image_exacte": true,
+  "prix": {
+   "id_produit": 871896,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=871896",
+   "tendance": 4.09,
+   "moyenne_30j": 4.2,
+   "prix_bas": 1.25,
+   "moyenne_7j": 4.36,
+   "moyenne_1j": 3,
+   "tendance_foil": 2.52,
+   "moyenne_30j_foil": 2.83,
+   "moyenne_7j_foil": 2.74,
+   "moyenne_1j_foil": 2.36,
+   "prix_bas_foil": 1.25
+  },
+  "image_source": "tcgplayer"
+ },
+ {
+  "id": "cm-871897",
+  "code": "SFD-011",
+  "set": "SFD",
+  "numero": 11,
+  "nom": "Chaos Rune",
+  "sous_titre": null,
+  "type": [
+   "Rune"
+  ],
+  "super_type": [
+   "Basic"
+  ],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Chaos"
+  ],
+  "domaines_id": [
+   "chaos"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>[NO TEXT]</p>",
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [],
+  "image": "https://tcgplayer-cdn.tcgplayer.com/product/678232_in_1000x1000.jpg",
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "cardmarket",
+  "tcgplayer_id": 662904,
+  "image_exacte": true,
+  "prix": {
+   "id_produit": 871897,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=871897",
+   "tendance": 5.76,
+   "moyenne_30j": 5.76,
+   "prix_bas": 1.56,
+   "moyenne_7j": 5.69,
+   "moyenne_1j": 5.5,
+   "tendance_foil": 3.13,
+   "moyenne_30j_foil": 3.97,
+   "moyenne_7j_foil": 3.45,
+   "moyenne_1j_foil": 2.44,
+   "prix_bas_foil": 1.56
+  },
+  "image_source": "tcgplayer"
+ },
+ {
+  "id": "cm-871898",
+  "code": "SFD-013",
+  "set": "SFD",
+  "numero": 13,
+  "nom": "Order Rune",
+  "sous_titre": null,
+  "type": [
+   "Rune"
+  ],
+  "super_type": [
+   "Basic"
+  ],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Order"
+  ],
+  "domaines_id": [
+   "order"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>[NO TEXT]</p>",
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [],
+  "image": "https://tcgplayer-cdn.tcgplayer.com/product/678233_in_1000x1000.jpg",
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "cardmarket",
+  "tcgplayer_id": 662901,
+  "image_exacte": true,
+  "prix": {
+   "id_produit": 871898,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=871898",
+   "tendance": 4.35,
+   "moyenne_30j": 4.53,
+   "prix_bas": 1.85,
+   "moyenne_7j": 4.58,
+   "moyenne_1j": 4.86,
+   "tendance_foil": 2.88,
+   "moyenne_30j_foil": 3.42,
+   "moyenne_7j_foil": 2.92,
+   "moyenne_1j_foil": 2.08,
+   "prix_bas_foil": 1.85
+  },
+  "image_source": "tcgplayer"
  },
  {
   "id": "sfd-020a-221",
@@ -12004,115 +12586,6 @@
    "moyenne_7j_foil": 2.84,
    "moyenne_1j_foil": 3,
    "prix_bas_foil": 1,
-   "appariement": "approximatif"
-  }
- },
- {
-  "id": "sfd-119-221",
-  "code": "SFD-119-221",
-  "set": "SFD",
-  "numero": 119,
-  "nom": "Jax - Unrelenting",
-  "sous_titre": null,
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Épique",
-  "rarete_id": "epic",
-  "domaines": [
-   "Body"
-  ],
-  "domaines_id": [
-   "body"
-  ],
-  "energie": 4,
-  "puissance": 3,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for :rb_rune_rainbow: less, even if it's already attached.)<br />When you attach an Equipment to me, you may pay :rb_energy_1: to draw 1.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Envar Studio"
-  ],
-  "tags": [
-   "Jax",
-   "Icathia"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e63ab3370a6e4ce4baddfba12ab92468f6cc9541-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "riftcodex",
-  "tcgplayer_id": 665011,
-  "prix": {
-   "id_produit": 866856,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=866856",
-   "tendance": 1.53,
-   "moyenne_30j": 1.31,
-   "prix_bas": 0.05,
-   "moyenne_7j": 1.27,
-   "moyenne_1j": 0.99,
-   "tendance_foil": 0.94,
-   "moyenne_30j_foil": 1.05,
-   "moyenne_7j_foil": 1.1,
-   "moyenne_1j_foil": 1.23,
-   "prix_bas_foil": 0.05,
-   "appariement": "approximatif"
-  }
- },
- {
-  "id": "sfd-119a-221",
-  "code": "SFD-119a/221",
-  "set": "SFD",
-  "numero": 119,
-  "nom": "Jax",
-  "sous_titre": "Unrelenting",
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Body"
-  ],
-  "domaines_id": [
-   "body"
-  ],
-  "energie": 4,
-  "puissance": 3,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for :rb_rune_rainbow: less, even if it's already attached.)<br />When you attach an Equipment to me, you may pay :rb_energy_1: to draw 1.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "League Splash Team"
-  ],
-  "tags": [
-   "Jax",
-   "Icathia"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a5796125bdb0af8ceb60cd0c5c273c6417e0f7da-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 866857,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=866857",
-   "tendance": 1.73,
-   "moyenne_30j": 2.33,
-   "prix_bas": 0.75,
-   "moyenne_7j": 2.06,
-   "moyenne_1j": 1.94,
-   "tendance_foil": 1.21,
-   "moyenne_30j_foil": 1.41,
-   "moyenne_7j_foil": 1.45,
-   "moyenne_1j_foil": 0.95,
-   "prix_bas_foil": 0.75,
    "appariement": "approximatif"
   }
  },
@@ -14818,6 +15291,61 @@
   }
  },
  {
+  "id": "sfd-119a-221",
+  "code": "SFD-119A-221",
+  "set": "SFD",
+  "numero": 119,
+  "nom": "Jax - Unrelenting (Alternate Art)",
+  "sous_titre": null,
+  "type": [
+   "Unité"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Body"
+  ],
+  "domaines_id": [
+   "body"
+  ],
+  "energie": 4,
+  "puissance": 3,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for :rb_rune_rainbow: less, even if it's already attached.)<br />When you attach an Equipment to me, you may pay :rb_energy_1: to draw 1.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "League Splash Team"
+  ],
+  "tags": [
+   "Jax",
+   "Icathia"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a5796125bdb0af8ceb60cd0c5c273c6417e0f7da-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "alt-art",
+  "source": "riftcodex",
+  "tcgplayer_id": 665016,
+  "prix": {
+   "id_produit": 866857,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=866857",
+   "tendance": 1.73,
+   "moyenne_30j": 2.33,
+   "prix_bas": 0.75,
+   "moyenne_7j": 2.06,
+   "moyenne_1j": 1.94,
+   "tendance_foil": 1.21,
+   "moyenne_30j_foil": 1.41,
+   "moyenne_7j_foil": 1.45,
+   "moyenne_1j_foil": 0.95,
+   "prix_bas_foil": 0.75,
+   "appariement": "approximatif"
+  }
+ },
+ {
   "id": "sfd-223*-221",
   "code": "SFD-223*-221",
   "set": "SFD",
@@ -15379,57 +15907,6 @@
   "image_standard": null
  },
  {
-  "id": "cm-871893",
-  "code": "SFD-003",
-  "set": "SFD",
-  "numero": 3,
-  "nom": "Fury Rune",
-  "sous_titre": null,
-  "type": [
-   "Rune"
-  ],
-  "super_type": [
-   "Basic"
-  ],
-  "rarete": "Promo",
-  "rarete_id": "promo",
-  "domaines": [
-   "Fury"
-  ],
-  "domaines_id": [
-   "fury"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[NO TEXT]</p>",
-  "effet": null,
-  "illustrateurs": [],
-  "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/678224_in_1000x1000.jpg",
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "tcgplayer_id": 662900,
-  "image_exacte": true,
-  "prix": {
-   "id_produit": 871893,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=871893",
-   "tendance": 2.82,
-   "moyenne_30j": 3.87,
-   "prix_bas": 1.2,
-   "moyenne_7j": 2.79,
-   "moyenne_1j": 2,
-   "tendance_foil": 2.52,
-   "moyenne_30j_foil": 2.54,
-   "moyenne_7j_foil": 2.81,
-   "moyenne_1j_foil": 4.07,
-   "prix_bas_foil": 1.2
-  },
-  "image_source": "tcgplayer"
- },
- {
   "id": "cm-872478",
   "code": "SFD-004",
   "set": "SFD",
@@ -15477,57 +15954,6 @@
    "moyenne_7j_foil": null,
    "moyenne_1j_foil": null,
    "prix_bas_foil": null
-  },
-  "image_source": "tcgplayer"
- },
- {
-  "id": "cm-871894",
-  "code": "SFD-005",
-  "set": "SFD",
-  "numero": 5,
-  "nom": "Calm Rune",
-  "sous_titre": null,
-  "type": [
-   "Rune"
-  ],
-  "super_type": [
-   "Basic"
-  ],
-  "rarete": "Promo",
-  "rarete_id": "promo",
-  "domaines": [
-   "Calm"
-  ],
-  "domaines_id": [
-   "calm"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[NO TEXT]</p>",
-  "effet": null,
-  "illustrateurs": [],
-  "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/678227_in_1000x1000.jpg",
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "tcgplayer_id": 662902,
-  "image_exacte": true,
-  "prix": {
-   "id_produit": 871894,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=871894",
-   "tendance": 6.36,
-   "moyenne_30j": 5.94,
-   "prix_bas": 2,
-   "moyenne_7j": 6.05,
-   "moyenne_1j": 6,
-   "tendance_foil": 3.67,
-   "moyenne_30j_foil": 4.2,
-   "moyenne_7j_foil": 3.86,
-   "moyenne_1j_foil": 2.73,
-   "prix_bas_foil": 2
   },
   "image_source": "tcgplayer"
  },
@@ -15583,57 +16009,6 @@
   "image_source": "tcgplayer"
  },
  {
-  "id": "cm-871895",
-  "code": "SFD-007",
-  "set": "SFD",
-  "numero": 7,
-  "nom": "Mind Rune",
-  "sous_titre": null,
-  "type": [
-   "Rune"
-  ],
-  "super_type": [
-   "Basic"
-  ],
-  "rarete": "Promo",
-  "rarete_id": "promo",
-  "domaines": [
-   "Mind"
-  ],
-  "domaines_id": [
-   "mind"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[NO TEXT]</p>",
-  "effet": null,
-  "illustrateurs": [],
-  "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/678229_in_1000x1000.jpg",
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "tcgplayer_id": 662899,
-  "image_exacte": true,
-  "prix": {
-   "id_produit": 871895,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=871895",
-   "tendance": 4.75,
-   "moyenne_30j": 4.92,
-   "prix_bas": 2,
-   "moyenne_7j": 4.92,
-   "moyenne_1j": 4,
-   "tendance_foil": 3.12,
-   "moyenne_30j_foil": 3.64,
-   "moyenne_7j_foil": 3.23,
-   "moyenne_1j_foil": 2.44,
-   "prix_bas_foil": 2
-  },
-  "image_source": "tcgplayer"
- },
- {
   "id": "cm-872480",
   "code": "SFD-008",
   "set": "SFD",
@@ -15681,57 +16056,6 @@
    "moyenne_7j_foil": null,
    "moyenne_1j_foil": null,
    "prix_bas_foil": null
-  },
-  "image_source": "tcgplayer"
- },
- {
-  "id": "cm-871896",
-  "code": "SFD-009",
-  "set": "SFD",
-  "numero": 9,
-  "nom": "Body Rune",
-  "sous_titre": null,
-  "type": [
-   "Rune"
-  ],
-  "super_type": [
-   "Basic"
-  ],
-  "rarete": "Promo",
-  "rarete_id": "promo",
-  "domaines": [
-   "Body"
-  ],
-  "domaines_id": [
-   "body"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[NO TEXT]</p>",
-  "effet": null,
-  "illustrateurs": [],
-  "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/678231_in_1000x1000.jpg",
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "tcgplayer_id": 662903,
-  "image_exacte": true,
-  "prix": {
-   "id_produit": 871896,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=871896",
-   "tendance": 4.09,
-   "moyenne_30j": 4.2,
-   "prix_bas": 1.25,
-   "moyenne_7j": 4.36,
-   "moyenne_1j": 3,
-   "tendance_foil": 2.52,
-   "moyenne_30j_foil": 2.83,
-   "moyenne_7j_foil": 2.74,
-   "moyenne_1j_foil": 2.36,
-   "prix_bas_foil": 1.25
   },
   "image_source": "tcgplayer"
  },
@@ -15787,57 +16111,6 @@
   "image_source": "tcgplayer"
  },
  {
-  "id": "cm-871897",
-  "code": "SFD-011",
-  "set": "SFD",
-  "numero": 11,
-  "nom": "Chaos Rune",
-  "sous_titre": null,
-  "type": [
-   "Rune"
-  ],
-  "super_type": [
-   "Basic"
-  ],
-  "rarete": "Promo",
-  "rarete_id": "promo",
-  "domaines": [
-   "Chaos"
-  ],
-  "domaines_id": [
-   "chaos"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[NO TEXT]</p>",
-  "effet": null,
-  "illustrateurs": [],
-  "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/678232_in_1000x1000.jpg",
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "tcgplayer_id": 662904,
-  "image_exacte": true,
-  "prix": {
-   "id_produit": 871897,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=871897",
-   "tendance": 5.76,
-   "moyenne_30j": 5.76,
-   "prix_bas": 1.56,
-   "moyenne_7j": 5.69,
-   "moyenne_1j": 5.5,
-   "tendance_foil": 3.13,
-   "moyenne_30j_foil": 3.97,
-   "moyenne_7j_foil": 3.45,
-   "moyenne_1j_foil": 2.44,
-   "prix_bas_foil": 1.56
-  },
-  "image_source": "tcgplayer"
- },
- {
   "id": "cm-872482",
   "code": "SFD-012",
   "set": "SFD",
@@ -15885,57 +16158,6 @@
    "moyenne_7j_foil": null,
    "moyenne_1j_foil": null,
    "prix_bas_foil": null
-  },
-  "image_source": "tcgplayer"
- },
- {
-  "id": "cm-871898",
-  "code": "SFD-013",
-  "set": "SFD",
-  "numero": 13,
-  "nom": "Order Rune",
-  "sous_titre": null,
-  "type": [
-   "Rune"
-  ],
-  "super_type": [
-   "Basic"
-  ],
-  "rarete": "Promo",
-  "rarete_id": "promo",
-  "domaines": [
-   "Order"
-  ],
-  "domaines_id": [
-   "order"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[NO TEXT]</p>",
-  "effet": null,
-  "illustrateurs": [],
-  "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/678233_in_1000x1000.jpg",
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "tcgplayer_id": 662901,
-  "image_exacte": true,
-  "prix": {
-   "id_produit": 871898,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=871898",
-   "tendance": 4.35,
-   "moyenne_30j": 4.53,
-   "prix_bas": 1.85,
-   "moyenne_7j": 4.58,
-   "moyenne_1j": 4.86,
-   "tendance_foil": 2.88,
-   "moyenne_30j_foil": 3.42,
-   "moyenne_7j_foil": 2.92,
-   "moyenne_1j_foil": 2.08,
-   "prix_bas_foil": 1.85
   },
   "image_source": "tcgplayer"
  },

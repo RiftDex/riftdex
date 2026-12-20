@@ -287,6 +287,50 @@ def images_tcgplayer(cartes, deja_utilises):
     return trouvees
 
 
+def runes_tcgplayer(cartes, sets):
+    """Runes des extensions dont la galerie ne publie pas les runes (Spiritforged, Unleashed…).
+    Le catalogue TCGplayer donne la rareté de chaque version : R01 commune (celle des boosters),
+    R01a showcase, R01b/R01c promo (Nexus Night…). On corrige la rareté des runes venues de Cardmarket
+    et on ajoute les runes communes absentes, pour la liste du set et l'emplacement rune du Pack Vault."""
+    ajoutees = 0
+    for cm_id, sid in CM_SETS.items():
+        runes = [c for c in cartes if c["set"] == sid and "Rune" in (c.get("type") or [])]
+        if any(c.get("rarete_id") == "common" for c in runes) or cm_id not in TCG_GROUPES:
+            continue
+        rarete_tcg, communes = {}, []
+        for g in TCG_GROUPES[cm_id]:
+            for p in json.loads(get(TCGCSV.format("%d/products" % g)))["results"]:
+                ext = {e["name"]: e["value"] for e in p.get("extendedData") or []}
+                if not p["name"].split(" (")[0].endswith(" Rune"):
+                    continue
+                rarete_tcg[p["productId"]] = ext.get("Rarity")
+                if ext.get("Rarity") == "Common":
+                    communes.append((ext.get("Number") or "", p))
+        for c in runes:
+            m = re.search(r"/product/(\d+)_", c.get("image") or "")
+            r = m and rarete_tcg.get(int(m.group(1)))
+            if r == "Showcase":
+                c["rarete"], c["rarete_id"], c["variante"] = "Showcase", "showcase", "hors-série"
+        modeles = {c["nom"]: c for c in cartes if c["set"] == "OGN" and c.get("rarete_id") == "common"
+                   and "Rune" in (c.get("type") or []) and c.get("variante") == "standard"}
+        for numero, p in sorted(communes, key=lambda x: x[0]):
+            nom = p["name"].split(" (")[0]
+            if nom not in modeles or not re.fullmatch(r"R\d+", numero):
+                continue
+            c = dict(modeles[nom])
+            c.update({"id": f"{sid.lower()}-{numero.lower()}", "code": f"{sid}-{numero}", "set": sid,
+                      "numero": int(numero[1:]), "illustrateurs": [], "variante": "hors-série",
+                      "source": "tcgplayer", "tcgplayer_id": p["productId"]})
+            if p.get("imageCount"):
+                c.update({"image": p["imageUrl"].replace("_200w", "_in_1000x1000"), "image_exacte": True, "image_source": "tcgplayer"})
+            else:  # visuel pas encore publié : on montre celui d'Origines, étiqueté « Visuel standard »
+                c.update({"image": None, "image_standard": modeles[nom]["image"], "image_exacte": False})
+            c.pop("prix", None)
+            cartes.append(c)
+            ajoutees += 1
+    return ajoutees
+
+
 # Recadrage (% gauche, haut, droite, bas) des photos de boosters TCGplayer posées sur fond blanc.
 BOOSTER_CADRE = {635366: [24.3, 6.5, 75.8, 93.5], 693377: [19.2, 0, 80.7, 100], 711362: [19.4, 0.2, 80.5, 100]}
 
@@ -580,6 +624,7 @@ def main():
         c.pop("_exp", None)
         (promos if sets[c["set"]]["categorie"] == "promo" else cartes).append(c)
 
+    print(f"  {runes_tcgplayer(cartes, sets)} runes communes ajoutées depuis TCGplayer")
     cle = lambda c: (c["set"], ORDRE_VARIANTE.get(c["variante"], 9) if c["variante"] != "promo" else 0,
                      c["numero"], c["id"])
     cartes.sort(key=cle)
