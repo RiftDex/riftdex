@@ -1442,7 +1442,7 @@
   window.RIFTDEX_DOS = DOS_BASE + "classique.webp";
   const carteTiree = (x, i, cls) => `<button type="button" class="carte-tiree ${cls || ""} t-${palierCarte(x)} rang-${x.rang}${x.foil ? " foil" : ""}${x.c.orientation === "landscape" ? " paysage" : ""}" data-i="${i}" style="--i:${Math.min(i, 40)}" aria-label="Carte face cachée ${i + 1}">
         <span class="face dos"><img src="${esc(dosCarte(x.c))}" alt="" draggable="false"></span>
-        <span class="face recto"><img${tourne(x.c)} src="${esc(taille(x.c.image, 400))}" alt="${esc(x.c.nom)}"${cls === "retournee" ? ' loading="lazy"' : ""}>${x.nouvelle ? '<em class="nouveau">Nouveau</em>' : ""}${x.foil ? '<em class="tag-foil">Foil</em>' : ""}</span>
+        <span class="face recto"><img${tourne(x.c)} src="${esc(taille(x.c.image, 400))}" alt="${esc(x.c.nom)}"${i >= 140 ? ' loading="lazy"' : ""}>${x.nouvelle ? '<em class="nouveau">Nouveau</em>' : ""}${x.foil ? '<em class="tag-foil">Foil</em>' : ""}</span>
         <span class="legende-tirage">${esc(x.c.nom)}<b>${eur(prixTirage(x))}</b></span></button>`;
 
   // Cartes d'un tirage ; avec plusieurs boosters, une rangée numérotée par booster.
@@ -1589,21 +1589,18 @@
   const plusBelles = (l, n) => l.slice().sort((a, b) => PALIERS.indexOf(palierCarte(b)) - PALIERS.indexOf(palierCarte(a)) || prixTirage(b) - prixTirage(a)).slice(0, n);
 
   // Révélation dans la scène : manuelle (clic ou espace) ou automatique, avec suspense pour les grandes cartes.
-  function revelation(el, tout, nb) {
-    // Une boîte : on ne retourne que les plus belles cartes, le reste se consulte ensuite booster par booster.
-    const boite = nb > 10, total = tout.reduce((t, x) => t + prixTirage(x), 0);
-    const ordre = boite ? plusBelles(tout, 14).reverse() : tout;
-    const rangees = nb > 1 && !boite;
+  function revelation(el, ordre, nb) {
+    const boite = nb > 10, rangees = nb > 1;
     return new Promise((fini) => {
       let mode = localStorage.getItem("riftdex-revelation") || "auto";
       const st = document.createElement("div");
       st.className = "revelation" + (rangees ? " multiple" : "");
-      st.innerHTML = `<div class="rev-entete"><h2>${nb === 1 ? "Votre booster" : boite ? "Le meilleur de votre boîte" : nb + " boosters"}</h2><p>${boite ? "Valeur de la boîte" : "Valeur révélée"} : <b id="revValeur"></b> · <span id="revCompte"></span></p></div>
-        <div class="rev-table${ordre.some((x) => x.c.orientation === "landscape") ? " avec-paysage" : ""}">${grilleTirage(ordre, rangees ? nb : 1, "distribuee")}</div>
+      st.innerHTML = `<div class="rev-entete"><h2>${nb === 1 ? "Votre booster" : boite ? "Votre boîte de 24" : nb + " boosters"}</h2><p>Valeur révélée : <b id="revValeur"></b> · <span id="revCompte"></span></p></div>
+        <div class="rev-table${ordre.some((x) => x.c.orientation === "landscape") ? " avec-paysage" : ""}">${grilleTirage(ordre, nb, "distribuee")}</div>
         <div class="rev-commandes">
           <span class="rev-aide">${matchMedia("(hover: none)").matches ? "Touchez une carte pour la retourner" : "Cliquez sur une carte ou appuyez sur Espace"}</span>
           <button type="button" class="bouton-second" id="revTout">Tout révéler</button>
-          ${boite ? '<button type="button" class="bouton-second" id="revBoite" hidden>Voir les 24 boosters</button>' : ""}
+          ${boite ? '<button type="button" class="bouton-second" id="revBoite" hidden>Voir les meilleures cartes</button>' : ""}
           <button type="button" class="bouton-second" id="revFin">Terminer</button>
           <button type="button" class="bouton-principal" id="revEncore" hidden>${nb === 1 ? "Ouvrir un autre booster" : boite ? "Ouvrir une autre boîte" : `Ouvrir ${nb} autres`}</button>
         </div>`;
@@ -1615,7 +1612,7 @@
       requestAnimationFrame(() => el.classList.add("en-revelation"));
       SON.jouer("distribution", ordre.length);
       const cartes = [...st.querySelectorAll(".carte-tiree")];
-      let valeur = boite ? total - ordre.reduce((t, x) => t + prixTirage(x), 0) : 0, revelees = 0, enCours = false, ferme = false, minuteur = null;
+      let valeur = 0, revelees = 0, enCours = false, ferme = false, minuteur = null;
       const majCompteur = () => {
         st.querySelector("#revValeur").textContent = eur(valeur);
         st.querySelector("#revCompte").textContent = `${revelees} / ${ordre.length}`;
@@ -1675,16 +1672,7 @@
       st.querySelector("#revTout").addEventListener("click", () => {
         cartes.filter((b) => !b.classList.contains("retournee")).forEach((b, i) => setTimeout(() => { b.classList.remove("suspense"); retourner(b, true); }, i * (rangees ? 15 : 60)));
       });
-      const voirBoite = st.querySelector("#revBoite");
-      if (voirBoite) voirBoite.addEventListener("click", () => {
-        voirBoite.remove();
-        st.classList.add("multiple"); st.scrollTop = 0;
-        st.querySelector("h2").textContent = "Votre boîte de 24";
-        st.querySelector("#revCompte").textContent = `${tout.length} cartes`;
-        const table = st.querySelector(".rev-table");
-        table.className = "rev-table"; table.innerHTML = grilleTirage(tout, nb, "retournee");
-        table.querySelectorAll(".carte-tiree").forEach((b) => { const x = tout[+b.dataset.i]; b.setAttribute("aria-label", `${x.c.nom}${x.foil ? " foil" : ""}, ${eur(prixTirage(x))}`); b.addEventListener("click", () => loupe(tout, +b.dataset.i)); });
-      });
+      if (boite) st.querySelector("#revBoite").addEventListener("click", () => loupe(plusBelles(ordre, 14), 0));
       function terminer(suite) {
         if (ferme) return; ferme = true; clearTimeout(minuteur);
         document.removeEventListener("keydown", clavier);
