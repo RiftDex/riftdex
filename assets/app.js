@@ -792,16 +792,19 @@
   // Composition officielle (galerie Riot, « Collectability in Riftbound: Origins ») :
   // 7 communes, 3 peu communes, 2 rares ou mieux, 1 foil, 1 rune. Épique : 1 booster sur 4 environ ;
   // alt-art : 2 par boîte de 24 ; hors-série : 1 pour 3 boîtes ; signature : 1 hors-série sur 10.
+  // Les cartes « SP » (K/DA, Crystal Rose) sortent aussi souvent que les alt-arts (annonces Riot de Vendetta et Radiance).
   const CLE_GACHA = "riftdex-gacha-v1";
   const GACHA = (() => {
     try {
       const d = JSON.parse(localStorage.getItem(CLE_GACHA));
-      if (d && d.cartes) return Object.assign({ ouverts: {}, meilleure: null }, d);
+      if (d && d.cartes) return Object.assign({ ouverts: {}, meilleure: null, histo: [], chance: null }, d);
     } catch (e) { /* rien d'enregistré */ }
-    return { cartes: {}, ouverts: {}, meilleure: null };
+    return { cartes: {}, ouverts: {}, meilleure: null, histo: [], chance: null };
   })();
   const sauverGacha = () => { localStorage.setItem(CLE_GACHA, JSON.stringify(GACHA)); sauvegardeAuto(); };
   const P_EPIQUE = 1 - Math.sqrt(0.75), P_ALT = 2 / 24, P_HORS = 1 / 72, P_SIGN = 0.1, P_RUNE_ALT = 1 / 36;
+  // Carte « Ultimate » de Radiance : 0,025 % des boosters, chiffre donné par Riot.
+  const ULTIME = "rad-184-167", P_ULTIME = 0.00025;
   // Emplacement foil : toujours une commune ou une peu commune (Julien) ; rares et épiques ne sortent que des 2 emplacements rares.
   const FOIL_RARETE = [["common", 0.66], ["uncommon", 0.34]];
   const reserves = {};
@@ -809,11 +812,12 @@
     if (reserves[sid]) return reserves[sid];
     const s = SETS.get(sid), l = (PAR_SET.get(sid) || []).filter((c) => c.source !== "cardmarket" && c.image);
     const rune = (c) => c.type.includes("Rune");
+    const jeton = (c) => /-t\d+/.test(c.id); // jetons numérotés à part (Bird, Buff, Gold…) : jamais une carte spéciale
     const std = (r) => l.filter((c) => c.variante === "standard" && c.rarete_id === r && !rune(c));
     const r = {
       common: std("common"), uncommon: std("uncommon"), rare: std("rare"), epic: std("epic"),
-      alt: l.filter((c) => c.variante === "hors-série" && c.numero <= s.nb_officiel && !rune(c)),
-      hors: l.filter((c) => c.variante === "hors-série" && c.numero > s.nb_officiel && !rune(c)),
+      alt: l.filter((c) => c.variante === "hors-série" && c.numero <= s.nb_officiel && !rune(c) && !jeton(c)),
+      hors: l.filter((c) => c.variante === "hors-série" && c.numero > s.nb_officiel && !rune(c) && !jeton(c) && c.id !== ULTIME),
       signature: l.filter((c) => c.variante === "signature"),
     };
     // Runes : la version commune va dans l'emplacement rune, les showcases restent très rares (P_RUNE_ALT).
@@ -823,6 +827,7 @@
     const ogn = (PAR_SET.get("OGN") || []).filter((c) => rune(c) && c.rarete_id === "common");
     r.rune = ogn.map((o) => runes.find((c) => c.rarete_id === "common" && c.nom === o.nom) || o);
     r.runeAlt = runes.filter((c) => c.rarete_id === "showcase");
+    r.ultime = l.filter((c) => c.id === ULTIME);
     return (reserves[sid] = r);
   }
   const NOM_GACHA = "Pack Vault";
@@ -830,29 +835,35 @@
   const ORDRE_SORTIE = ["OGN", "SFD", "UNL", "VEN", "RAD"];
   const SETS_GACHA = D.sets.filter((s) => s.categorie === "extension" && reserve(s.id).common.length && reserve(s.id).rare.length)
     .sort((a, b) => (ORDRE_SORTIE.indexOf(a.id) + 99) % 99 - (ORDRE_SORTIE.indexOf(b.id) + 99) % 99);
-  const tirer = (l) => l[Math.floor(Math.random() * l.length)];
+  // Tire une carte au hasard ; « pris » retient les cartes déjà sorties du booster pour ne jamais donner deux fois la même.
+  function tirer(l, pris) {
+    const reste = l.filter((c) => !pris.has(c.id)), choix = reste.length ? reste : l;
+    const c = choix[Math.floor(Math.random() * choix.length)];
+    if (c) pris.add(c.id);
+    return c;
+  }
   function booster(sid) {
-    const r = reserve(sid), cartes = [];
-    const pousser = (c, foil, rang) => c && cartes.push({ c, foil, rang });
-    for (let i = 0; i < 7; i++) pousser(tirer(r.common), false, 0);
-    for (let i = 0; i < 3; i++) pousser(tirer(r.uncommon), false, 1);
-    for (let i = 0; i < 2; i++) pousser(Math.random() < P_EPIQUE && r.epic.length ? tirer(r.epic) : tirer(r.rare), false, 2);
+    const r = reserve(sid), cartes = [], pris = new Set();
     // Une carte spéciale remplace parfois le second emplacement rare.
     const x = Math.random();
     let speciale = null;
-    if (x < P_HORS) speciale = Math.random() < P_SIGN && r.signature.length ? tirer(r.signature) : tirer(r.hors);
-    else if (x < P_HORS + P_ALT) speciale = tirer(r.alt);
-    if (speciale) cartes[11] = { c: speciale, foil: false, rang: 4 };
+    if (x < P_ULTIME && r.ultime.length) speciale = tirer(r.ultime, pris);
+    else if (x < P_HORS) speciale = Math.random() < P_SIGN && r.signature.length ? tirer(r.signature, pris) : tirer(r.hors, pris);
+    else if (x < P_HORS + P_ALT) speciale = tirer(r.alt, pris);
+    for (let i = 0; i < 7; i++) cartes.push({ c: tirer(r.common, pris), foil: false, rang: 0 });
+    for (let i = 0; i < 3; i++) cartes.push({ c: tirer(r.uncommon, pris), foil: false, rang: 1 });
+    for (let i = speciale ? 1 : 0; i < 2; i++) cartes.push({ c: tirer(Math.random() < P_EPIQUE && r.epic.length ? r.epic : r.rare, pris), foil: false, rang: 2 });
+    if (speciale) cartes.push({ c: speciale, foil: false, rang: 4 });
     let t = Math.random(), rar = "common";
     for (const [k, p] of FOIL_RARETE) { if (t < p) { rar = k; break; } t -= p; }
     // Ordre d'un vrai booster (Julien) : communes, peu communes, puis la foil (commune ou peu commune),
-    // puis rares, épiques et au-dessus ; une foil rare ou mieux se range avec sa rareté. Cartes spéciales, puis la rune.
-    const foil = { c: tirer(r[rar].length ? r[rar] : r.common), foil: true, rang: 3 };
-    const runeTiree = { c: Math.random() < P_RUNE_ALT && r.runeAlt.length ? tirer(r.runeAlt) : tirer(r.rune), foil: false, rang: 0 };
-    const rg = (x) => { const k = ORDRE_RARETE.indexOf(x.c.rarete_id), v = k < 0 ? ORDRE_RARETE.length : k; return x.foil ? Math.max(v, 1) : v; };
-    const tri = [...cartes, foil].filter((x) => x && x.c).map((x, i) => [x, i])
-      .sort(([a, i], [b, j]) => (a.rang === 4) - (b.rang === 4) || rg(a) - rg(b) || a.foil - b.foil || i - j).map(([x]) => x);
-    return [...tri, runeTiree].filter((x) => x && x.c);
+    // puis rares, épiques et au-dessus. Cartes spéciales, puis la rune.
+    const foil = { c: tirer(r[rar].length ? r[rar] : r.common, pris), foil: true, rang: 3 };
+    const runeTiree = { c: tirer(Math.random() < P_RUNE_ALT && r.runeAlt.length ? r.runeAlt : r.rune, pris), foil: false, rang: 0 };
+    const rg = (y) => { const k = ORDRE_RARETE.indexOf(y.c.rarete_id), v = k < 0 ? ORDRE_RARETE.length : k; return y.foil ? Math.max(v, 1) : v; };
+    const tri = [...cartes, foil].filter((y) => y.c).map((y, i) => [y, i])
+      .sort(([a, i], [b, j]) => (a.rang === 4) - (b.rang === 4) || rg(a) - rg(b) || a.foil - b.foil || i - j).map(([y]) => y);
+    return [...tri, runeTiree].filter((y) => y.c);
   }
   const prixTirage = (x) => prixUnitaire(x.c, x.foil ? "f" : "n", "tendance") || prixUnitaire(x.c, x.foil ? "n" : "f", "tendance");
   function enregistrerTirage(sid, cartes) {
@@ -864,7 +875,35 @@
       const v = prixTirage(x);
       if (!GACHA.meilleure || v > GACHA.meilleure.valeur) GACHA.meilleure = { id: x.c.id, foil: x.foil, valeur: v };
     }
-    sauverGacha();
+    // Compteurs de chance : depuis leur mise en place seulement, les anciens tirages suivaient d'autres règles.
+    const ch = GACHA.chance || (GACHA.chance = { depuis: new Date().toISOString().slice(0, 10), b: {}, epique: 0, alt: 0, hors: 0, signee: 0, rune: 0, valeur: 0 });
+    ch.b[sid] = (ch.b[sid] || 0) + 1;
+    for (const x of cartes) {
+      ch.valeur += prixTirage(x);
+      if (x.rang === 4) ch[x.c.variante === "signature" ? "signee" : reserve(sid).alt.includes(x.c) ? "alt" : "hors"]++;
+      else if (x.c.rarete_id === "epic") ch.epique++;
+      else if (x.c.rarete_id === "showcase") ch.rune++;
+    }
+  }
+  // Ce qu'un booster de l'extension donne en moyenne : nombre de grosses cartes et valeur.
+  const attendus = {};
+  function attendu(sid) {
+    if (attendus[sid]) return attendus[sid];
+    const r = reserve(sid), moy = (l, foil) => l.length ? l.reduce((t, c) => t + prixTirage({ c, foil }), 0) / l.length : 0;
+    const sign = r.signature.length ? P_SIGN : 0, rune = r.runeAlt.length ? P_RUNE_ALT : 0, rares = 2 - P_ALT - P_HORS;
+    return (attendus[sid] = {
+      epique: P_EPIQUE * rares, alt: P_ALT, hors: P_HORS * (1 - sign), signee: P_HORS * sign, rune,
+      valeur: 7 * moy(r.common) + 3 * moy(r.uncommon) + rares * (P_EPIQUE * moy(r.epic) + (1 - P_EPIQUE) * moy(r.rare)) +
+        P_ALT * moy(r.alt) + P_HORS * ((1 - sign) * moy(r.hors) + sign * moy(r.signature)) +
+        FOIL_RARETE.reduce((t, [k, p]) => t + p * moy(r[k], true), 0) + (1 - rune) * moy(r.rune) + rune * moy(r.runeAlt),
+    });
+  }
+  // Part des tirages possibles que l'on dépasse avec k grosses cartes quand on en attend m (loi de Poisson).
+  function mieuxQue(k, m) {
+    if (m > 200) { const z = (k - m) / Math.sqrt(m); return 1 / (1 + Math.exp(-1.7 * z)); }
+    let p = Math.exp(-m), somme = 0;
+    for (let i = 0; i < k; i++) { somme += p; p *= m / (i + 1); }
+    return Math.min(1, somme + p / 2);
   }
   function totauxGacha(ids) {
     let v = 0, n = 0, f = 0, k = 0;
@@ -877,56 +916,58 @@
     return { valeur: v, cartes: n + f, foils: f, differentes: k };
   }
 
+  let majVault = null, finGlisse = null;
   function pageGacha(params) {
     menuActif("gacha");
     let sid = SETS.has(params.get("set")) && SETS_GACHA.some((s) => s.id === params.get("set")) ? params.get("set") : SETS_GACHA[0].id;
     let actif = SETS_GACHA.findIndex((x) => x.id === sid);
+    GFILTRE.tout = false;
     app.innerHTML = `<section class="vitrine" aria-label="Choisir un booster">
         <div class="vitrine-fond" id="vitrineFond"></div>
-        <div class="conteneur vitrine-tete"><h1>${NOM_GACHA}</h1><p>Ouvrez des boosters virtuels de chaque extension. Les cartes obtenues rejoignent une collection à part, séparée de votre vraie collection.</p></div>
-        <div class="carrousel" id="carrousel" role="listbox" aria-label="Boosters" tabindex="0">
-          ${SETS_GACHA.map((x, k) => `<div class="booster-c" role="option" data-i="${k}" aria-label="Booster ${esc(x.nom)}">
-            <div class="b3d"><div class="b-face avant">${visuelBooster(x, 500)}<i class="reflet"></i><i class="serti haut"></i><i class="serti bas"></i></div>
-              <div class="b-face dos"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 16 16 30 3 16Z" fill="none" stroke="#d9b46a" stroke-width="1.2"/><path d="M16 8 23 16 16 24 9 16Z" fill="#8a7bff"/></svg></div>
-              <div class="b-tranche gauche"></div><div class="b-tranche droite"></div></div>
-            <div class="ombre-b"></div></div>`).join("")}
+        <h1>${NOM_GACHA}</h1>
+        <div class="scene-carrousel">
+          <div class="carrousel" id="carrousel" role="listbox" aria-label="Boosters" tabindex="0">
+            ${SETS_GACHA.map((x, k) => `<div class="booster-c" role="option" data-i="${k}" aria-label="Booster ${esc(x.nom)}">
+              <div class="b3d"><div class="b-face avant">${visuelBooster(x, 700)}<i class="reflet"></i><i class="serti haut"></i><i class="serti bas"></i></div>
+                <div class="b-face dos"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 16 16 30 3 16Z" fill="none" stroke="#d9b46a" stroke-width="1.2"/><path d="M16 8 23 16 16 24 9 16Z" fill="#8a7bff"/></svg></div>
+                <div class="b-tranche gauche"></div><div class="b-tranche droite"></div></div>
+              <div class="ombre-b"></div></div>`).join("")}
+          </div>
           <button type="button" class="fleche prec" id="cPrec" aria-label="Booster précédent">‹</button>
           <button type="button" class="fleche suiv" id="cSuiv" aria-label="Booster suivant">›</button>
         </div>
-        <div class="conteneur infos-booster" id="infosBooster" aria-live="polite"></div>
-        <p class="aide-ouvrir" id="aideOuvrir" aria-live="polite"></p>
         <div class="points-c" role="tablist" aria-label="Extensions">${SETS_GACHA.map((x, k) => `<button type="button" role="tab" data-point="${k}" aria-label="${esc(x.nom)}"></button>`).join("")}</div>
+        <div class="conteneur infos-booster">
+          <h2 id="nomBooster" aria-live="polite"></h2>
+          <div class="boutons-gacha">
+            <button type="button" class="bouton-principal" data-ouvrir="1">Ouvrir un booster</button>
+            <button type="button" class="bouton-second" data-ouvrir="10">10 boosters</button>
+            <button type="button" class="bouton-second" data-ouvrir="24">Boîte de 24</button>
+          </div>
+          <p class="liens-vitrine"><button type="button" class="bouton-son" id="voirChances">Chances de tirage</button>${boutonSon()}</p>
+        </div>
       </section>
       <div class="conteneur">
         <div id="tirage"></div>
-        <h2 id="col">Ma collection ${NOM_GACHA}</h2>
-        <div id="statsGacha"></div>
+        <section id="mesTirages"></section>
+        <h2 id="col">Classeur</h2>
+        <p class="chapeau">Les cartes de vos boosters virtuels, à part de votre vraie collection. Celles qui vous manquent sont en gris.</p>
+        <div class="completion" id="completion"></div>
         <div id="colGacha"></div>
         <p class="sauvegarde"><button type="button" id="resetGacha" class="danger">Réinitialiser cette collection</button></p>
-      </div>`;
+      </div>
+      <dialog class="chances" id="chances" aria-labelledby="titreChances"></dialog>`;
     const car = document.getElementById("carrousel");
     const items = [...car.querySelectorAll(".booster-c")];
     const n = items.length;
     const ecart = (k) => { let d = k - actif; if (d > n / 2) d -= n; if (d < -n / 2) d += n; return d; };
     function infos() {
       const s = SETS.get(sid);
-      document.getElementById("infosBooster").innerHTML = `<h2>Booster ${esc(s.nom)}</h2>
-        <p>14 cartes : 7 communes, 3 peu communes, 2 rares ou mieux, 1 foil et 1 rune. Une épique tous les 4 boosters environ, une illustration alternative tous les 12, une hors-série tous les 72.</p>
-        <div class="boutons-gacha">
-          <button type="button" class="bouton-principal" id="ouvrir1">Ouvrir un booster</button>
-          <button type="button" class="bouton-second" id="ouvrir10">Ouvrir 10 boosters</button>
-          ${boutonSon()}
-        </div>
-        <p class="petit">${(GACHA.ouverts[sid] || 0).toLocaleString("fr-FR")} boosters ${esc(s.nom)} ouverts.</p>`;
-      document.getElementById("ouvrir1").addEventListener("click", () => ouvrir(sid, 1));
-      document.getElementById("ouvrir10").addEventListener("click", () => ouvrir(sid, 10));
+      document.getElementById("nomBooster").textContent = s.nom;
       document.getElementById("vitrineFond").style.backgroundImage = `url('${taille(s.image, 1600)}')`;
-      // Aide : ce qu'il faut faire pour ouvrir le booster choisi (rejouée à chaque changement).
-      const tactile = matchMedia("(hover: none)").matches;
-      const aide = document.getElementById("aideOuvrir");
-      aide.innerHTML = `<span class="etape-aide"><b>1</b>${tactile ? "Touchez" : "Cliquez sur"} le booster ${esc(s.nom)}</span><span class="fleche-aide" aria-hidden="true">→</span><span class="etape-aide"><b>2</b>Glissez le long du haut du booster, d’un bord à l’autre, pour le déchirer</span>`;
-      aide.classList.remove("visible"); void aide.offsetWidth; aide.classList.add("visible");
     }
+    app.querySelectorAll("[data-ouvrir]").forEach((b) => b.addEventListener("click", () => ouvrir(sid, +b.dataset.ouvrir)));
+    document.getElementById("voirChances").addEventListener("click", () => montrerChances(sid));
     let precedents = items.map((_, k) => ecart(k));
     function placer() {
       items.forEach((el, k) => {
@@ -948,8 +989,9 @@
       actif = ((k % n) + n) % n;
       const nouveau = SETS_GACHA[actif].id;
       placer();
-      if (nouveau === sid) return;
+      if (nouveau === sid && !GFILTRE.tout) return;
       sid = nouveau;
+      GFILTRE.tout = false;
       history.replaceState(null, "", "#/gacha?set=" + sid);
       infos();
       afficherColGacha(sid);
@@ -962,7 +1004,16 @@
       if (img.complete && img.naturalWidth) montrer();
       else img.addEventListener("load", montrer, { once: true });
     });
-    placer(); infos(); afficherColGacha(sid);
+    // Après une ouverture, les chiffres, l'historique et le classeur se remettent à jour sans recharger la page.
+    majVault = () => { mesTirages(); afficherColGacha(sid); };
+    placer(); infos(); majVault();
+    document.getElementById("completion").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-serie]");
+      if (!b) return;
+      if (b.dataset.serie) choisir(SETS_GACHA.findIndex((x) => x.id === b.dataset.serie));
+      else { GFILTRE.tout = true; afficherColGacha(sid); }
+      document.querySelector(`#completion [data-serie="${b.dataset.serie}"]`).focus({ preventScroll: true });
+    });
     document.getElementById("cPrec").addEventListener("click", () => choisir(actif - 1));
     document.getElementById("cSuiv").addEventListener("click", () => choisir(actif + 1));
     document.querySelectorAll("[data-point]").forEach((b) => b.addEventListener("click", () => choisir(+b.dataset.point)));
@@ -973,7 +1024,7 @@
     });
     // Glisser pour faire tourner ; clic sur un booster de côté pour l'amener au centre, sur celui du centre pour l'ouvrir.
     let depart = null, glisse = false;
-    car.addEventListener("pointerdown", (e) => { if (e.target.closest(".fleche")) return; depart = { x: e.clientX, k: actif }; glisse = false; });
+    car.addEventListener("pointerdown", (e) => { depart = { x: e.clientX, k: actif }; glisse = false; });
     car.addEventListener("pointermove", (e) => {
       const c = car.querySelector(".booster-c.centre .b3d");
       if (c && e.pointerType === "mouse") {
@@ -989,7 +1040,10 @@
       if (Math.abs(dx) > 50) { glisse = true; choisir(depart.k - Math.round(dx / 140) || depart.k - Math.sign(dx)); }
     });
     car.addEventListener("pointerleave", () => { const c = car.querySelector(".booster-c.centre .b3d"); if (c) { c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); } });
-    addEventListener("pointerup", () => { depart = null; }, { once: false });
+    // Un seul écouteur sur la fenêtre, remplacé à chaque visite de la page.
+    if (finGlisse) finGlisse.abort();
+    finGlisse = new AbortController();
+    addEventListener("pointerup", () => { depart = null; }, { signal: finGlisse.signal });
     car.addEventListener("click", (e) => {
       if (glisse) { glisse = false; return; }
       const it = e.target.closest(".booster-c");
@@ -1000,36 +1054,109 @@
     const r = document.getElementById("resetGacha");
     r.addEventListener("click", () => {
       if (!r.dataset.confirme) { r.dataset.confirme = "1"; r.textContent = "Confirmer : effacer toutes les cartes de cette collection"; return; }
-      GACHA.cartes = {}; GACHA.ouverts = {}; GACHA.meilleure = null; sauverGacha(); route();
+      GACHA.cartes = {}; GACHA.ouverts = {}; GACHA.meilleure = null; GACHA.histo = []; GACHA.chance = null; sauverGacha(); route();
     });
   }
 
-  function statsGacha(sid) {
+  // Chances de tirage, dans une fenêtre à part pour garder la page légère.
+  function montrerChances(sid) {
+    const r = reserve(sid), sur = (p) => `1 sur ${Math.round(1 / p).toLocaleString("fr-FR")}`;
+    const lignes = [
+      ["Épique", "1 sur 4", r.epic], ["Illustration alternative", sur(P_ALT), r.alt], ["Hors-série", sur(P_HORS), r.hors],
+      ["Hors-série signée", sur(P_HORS * P_SIGN), r.signature], ["Rune Showcase", sur(P_RUNE_ALT), r.runeAlt], ["Ultimate", sur(P_ULTIME), r.ultime],
+    ].filter((x) => x[2].length);
+    const d = document.getElementById("chances");
+    d.innerHTML = `<h2 id="titreChances">Booster ${esc(SETS.get(sid).nom)}</h2>
+      <p>14 cartes, jamais deux fois la même : 7 communes, 3 peu communes, 1 foil commune ou peu commune, 2 rares ou mieux, 1 rune.</p>
+      <table><thead><tr><th scope="col">Carte</th><th scope="col">Boosters</th></tr></thead><tbody>${lignes.map(([nom, p]) => `<tr><th scope="row">${nom}</th><td>${p}</td></tr>`).join("")}</tbody></table>
+      <p class="petit">Moyennes d'après les chiffres publiés par Riot, sauf la rune Showcase, estimée. Chaque booster est tiré au sort : une boîte de 24 ne garantit rien.</p>
+      <button type="button" class="bouton-principal">Fermer</button>`;
+    d.querySelector("button").addEventListener("click", () => d.close());
+    d.onclick = (e) => { if (e.target === d) d.close(); };
+    d.showModal();
+  }
+
+  // Une carte de l'historique ou du palmarès, à agrandir d'un clic.
+  const mini = (x, k) => `<button type="button" class="mini-carte${x.foil ? " foil" : ""}" data-k="${k}" aria-label="${esc(x.c.nom)}, ${eur(prixTirage(x))}, agrandir"><span class="cadre"><img${tourne(x.c)} src="${esc(taille(x.c.image, 240))}" alt="" loading="lazy"></span><b>${eur(prixTirage(x))}</b></button>`;
+  function mesTirages() {
+    const zone = document.getElementById("mesTirages");
+    const nb = Object.values(GACHA.ouverts).reduce((a, b) => a + b, 0);
+    zone.hidden = !nb;
+    if (!nb) return;
     const t = totauxGacha(Object.keys(GACHA.cartes));
-    const nbBoosters = Object.values(GACHA.ouverts).reduce((a, b) => a + b, 0);
-    const meilleure = GACHA.meilleure && PAR_ID.get(GACHA.meilleure.id);
-    document.getElementById("statsGacha").innerHTML = `<dl class="chiffres-col">
-          <div><dt>Valeur virtuelle</dt><dd>${eur(t.valeur)}</dd></div>
-          <div><dt>Boosters ouverts</dt><dd>${nbBoosters.toLocaleString("fr-FR")}</dd></div>
-          <div><dt>Cartes</dt><dd>${t.cartes.toLocaleString("fr-FR")}</dd></div>
-          <div><dt>Dont foil</dt><dd>${t.foils.toLocaleString("fr-FR")}</dd></div>
-          ${meilleure ? `<div><dt>Meilleur tirage</dt><dd><a href="${lienCarte(meilleure)}">${esc(meilleure.nom)}</a>${GACHA.meilleure.foil ? " foil" : ""}, ${eur(GACHA.meilleure.valeur)}</dd></div>` : ""}
-        </dl>
-        <div class="completion">${SETS_GACHA.map((x) => {
-          const base = (PAR_SET.get(x.id) || []).filter((c) => c.variante === "standard" && c.source !== "cardmarket");
-          const eu = base.filter((c) => GACHA.cartes[c.id]).length;
-          const pct = base.length ? Math.round((eu / base.length) * 100) : 0;
-          return `<a href="#/gacha?set=${x.id}#col" class="barre-set ${x.id === sid ? "active" : ""}"><span>${esc(x.nom)}</span><span class="jauge"><i style="width:${pct}%"></i></span><span>${eu} / ${base.length}</span></a>`;
-        }).join("")}</div>`;
+    const belles = Object.entries(GACHA.cartes).map(([id, e]) => ({ c: PAR_ID.get(id), foil: !!e.f && !e.n })).filter((x) => x.c && x.c.image)
+      .sort((a, b) => prixTirage(b) - prixTirage(a)).slice(0, 8);
+    const ch = GACHA.chance, nbCh = ch ? Object.values(ch.b).reduce((a, b) => a + b, 0) : 0;
+    let blocChance = '<p class="chapeau">Ouvrez un booster pour commencer le compte.</p>';
+    if (nbCh) {
+      const att = {};
+      for (const [sid, n] of Object.entries(ch.b)) if (SETS.has(sid)) for (const [k, v] of Object.entries(attendu(sid))) att[k] = (att[k] || 0) + n * v;
+      const cles = ["epique", "alt", "hors", "signee", "rune"], somme = (o) => cles.reduce((a, k) => a + (o[k] || 0), 0);
+      const pct = Math.max(1, Math.min(99, Math.round(mieuxQue(somme(ch), somme(att)) * 100)));
+      const nombre = (v) => v.toLocaleString("fr-FR", { maximumFractionDigits: v < 0.1 ? 2 : 1 });
+      const verdict = nbCh < 10 ? `Encore ${10 - nbCh} booster${nbCh < 9 ? "s" : ""} à ouvrir pour juger votre chance.`
+        : `Vos grosses cartes font mieux que <b>${pct} %</b> des tirages possibles sur ${nbCh.toLocaleString("fr-FR")} boosters.`;
+      const ligne = (nom, a, b, f) => `<tr class="${a > b ? "dessus" : ""}"><th scope="row">${nom}</th><td>${f(a)}</td><td>${f(b)}</td></tr>`;
+      blocChance = `<p class="verdict">${verdict}</p>
+        <table><thead><tr><th scope="col">Depuis le ${new Date(ch.depuis + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}</th><th scope="col">Obtenu</th><th scope="col">En moyenne</th></tr></thead><tbody>
+        ${[["Épiques", "epique"], ["Illustrations alternatives", "alt"], ["Hors-série", "hors"], ["Signées", "signee"], ["Runes Showcase", "rune"]].filter(([, k]) => att[k]).map(([nom, k]) => ligne(nom, ch[k], att[k], nombre)).join("")}
+        ${ligne("Valeur par booster", ch.valeur / nbCh, att.valeur / nbCh, eur)}</tbody></table>`;
+    }
+    const histo = GACHA.histo.slice(0, 40);
+    const date = (ms) => new Date(ms).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + ", " + new Date(ms).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    const titreNb = (n) => n === 1 ? "1 booster" : n === 24 ? "Boîte de 24" : n + " boosters";
+    const ligneHisto = (h, i) => `<details data-h="${i}"><summary><span><b>${titreNb(h.nb)} ${esc(SETS.get(h.s)?.nom || h.s)}</b><small>${date(h.t)}</small></span><span class="valeur">${eur(h.v)}</span></summary><div class="minis"></div></details>`;
+    zone.innerHTML = `<h2>Mes tirages</h2>
+      <dl class="chiffres-col">
+        <div><dt>Valeur virtuelle</dt><dd>${eur(t.valeur)}</dd></div>
+        <div><dt>Boosters ouverts</dt><dd>${nb.toLocaleString("fr-FR")}</dd></div>
+        <div><dt>Cartes</dt><dd>${t.cartes.toLocaleString("fr-FR")}</dd></div>
+        <div><dt>Dont foil</dt><dd>${t.foils.toLocaleString("fr-FR")}</dd></div>
+      </dl>
+      <h3>Vos plus belles cartes</h3>
+      <div class="minis belles" id="belles">${belles.map(mini).join("")}</div>
+      <div class="bilan-tirages">
+        <div class="bloc-chance"><h3>Votre chance</h3>${blocChance}</div>
+        <div class="bloc-histo"><h3>Dernières ouvertures</h3>${histo.length ? histo.slice(0, 6).map(ligneHisto).join("") + (histo.length > 6 ? `<button type="button" class="tout-effacer" id="plusHisto">Voir les ${histo.length} dernières</button>` : "") : '<p class="chapeau">Vos prochaines ouvertures apparaîtront ici.</p>'}</div>
+      </div>`;
+    document.getElementById("belles").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) loupe(belles, +b.dataset.k); });
+    const bloc = zone.querySelector(".bloc-histo");
+    const cartesDe = (h) => h.c.map((id) => ({ c: PAR_ID.get(id.replace("*", "")), foil: id.endsWith("*") })).filter((x) => x.c);
+    // Les vignettes d'une ouverture ne se chargent qu'au moment où on la déplie.
+    bloc.addEventListener("toggle", (e) => {
+      const m = e.target.querySelector(".minis"), h = histo[+e.target.dataset.h];
+      if (e.target.open && !m.children.length) m.innerHTML = cartesDe(h).map(mini).join("") + (h.nb > 1 ? `<p class="petit">Les ${h.c.length} plus belles cartes de cette ouverture.</p>` : "");
+    }, true);
+    bloc.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-k]");
+      if (b) loupe(cartesDe(histo[+b.closest("[data-h]").dataset.h]), +b.dataset.k);
+      if (e.target.id === "plusHisto") e.target.outerHTML = histo.slice(6).map((h, i) => ligneHisto(h, i + 6)).join("");
+    });
+  }
+  // Avancement par extension ; sert aussi à choisir la série affichée dans le classeur.
+  function completionGacha(sid) {
+    const etat = (id) => { const base = (PAR_SET.get(id) || []).filter((c) => c.variante === "standard" && c.source !== "cardmarket"); return [base.filter((c) => GACHA.cartes[c.id]).length, base.length]; };
+    const lignes = SETS_GACHA.map((x) => [x.id, x.nom, ...etat(x.id)]);
+    lignes.push(["", "Toutes les extensions", lignes.reduce((t, l) => t + l[2], 0), lignes.reduce((t, l) => t + l[3], 0)]);
+    document.getElementById("completion").innerHTML = lignes.map(([id, nom, eu, total]) => {
+      const choisi = GFILTRE.tout ? !id : id === sid;
+      return `<button type="button" data-serie="${id}" class="barre-set${choisi ? " active" : ""}" aria-pressed="${choisi}"><span>${esc(nom)}</span><span class="jauge"><i style="width:${total ? (eu / total) * 100 : 0}%"></i></span><span>${eu} / ${total}</span></button>`;
+    }).join("");
+  }
+  // Toutes les cartes que l'on peut sortir d'un booster de l'extension, plus celles déjà obtenues.
+  function classeur(sid) {
+    const ids = new Set(Object.values(reserve(sid)).flat().map((c) => c.id));
+    return (PAR_SET.get(sid) || []).filter((c) => ids.has(c.id) || GACHA.cartes[c.id]);
   }
 
   // Filtres de la collection Gacha (gardés pendant la visite).
-  const GFILTRE = { q: "", dom: [], type: "", rar: "", var: "", fin: "", tri: "", tout: false };
+  const GFILTRE = { q: "", dom: [], type: "", rar: "", var: "", fin: "", tri: "", poss: "", tout: false };
   function afficherColGacha(sid) {
-    statsGacha(sid);
+    completionGacha(sid);
     const zone = document.getElementById("colGacha");
-    const base = (GFILTRE.tout ? CARTES.filter((c) => SETS_GACHA.some((x) => x.id === c.set)) : (PAR_SET.get(sid) || [])).filter((c) => GACHA.cartes[c.id]);
-    if (!base.length && !GFILTRE.tout) { zone.innerHTML = `<p class="vide">Aucune carte ${esc(SETS.get(sid).nom)} pour l'instant. Ouvrez un booster pour commencer.</p>`; return; }
+    const base = GFILTRE.tout ? SETS_GACHA.flatMap((x) => classeur(x.id)) : classeur(sid);
+    const eu = (c) => GACHA.cartes[c.id] || { n: 0, f: 0 };
+    let montrees = PAGE;
     const types = [...new Set(base.flatMap((c) => c.type))].sort();
     const rars = [...new Map(base.filter((c) => c.rarete_id).map((c) => [c.rarete_id, c.rarete])).entries()].sort((x, y) => ORDRE_RARETE.indexOf(x[0]) - ORDRE_RARETE.indexOf(y[0]));
     const vars = [...new Set(base.map((c) => c.variante))];
@@ -1038,21 +1165,22 @@
     if (innerWidth <= 860 && !zone.querySelector(".zone-filtres")) FILTRES_OUVERTS = false;
     zone.innerHTML = `<div class="zone-filtres">${barreFiltres({
         nom: "Filtrer ma collection Pack Vault", idQ: "gQ", q: GFILTRE.q, attrDom: "gdom", doms, dom: GFILTRE.dom,
-        tri: `<select id="gTri"><option value="">Par numéro</option><option value="prix" ${sel("prix", GFILTRE.tri)}>Valeur décroissante</option><option value="qte" ${sel("qte", GFILTRE.tri)}>Quantité</option><option value="nom" ${sel("nom", GFILTRE.tri)}>Nom</option></select>`,
+        tri: `<select id="gTri"><option value="">Par numéro</option><option value="prix" ${sel("prix", GFILTRE.tri)}>Prix décroissant</option><option value="qte" ${sel("qte", GFILTRE.tri)}>Quantité</option><option value="nom" ${sel("nom", GFILTRE.tri)}>Nom</option></select>`,
         champs: champ("Type", "gType", `<option value="">Tous</option>${types.map((t) => `<option ${sel(t, GFILTRE.type)}>${esc(t)}</option>`).join("")}`) +
           champ("Rareté", "gRar", `<option value="">Toutes</option>${rars.map(([id, l]) => `<option value="${id}" ${sel(id, GFILTRE.rar)}>${esc(l)}</option>`).join("")}`) +
           (vars.length > 1 ? champ("Version", "gVar", `<option value="">Toutes</option>${vars.map((v) => `<option value="${v}" ${sel(v, GFILTRE.var)}>${esc(LIBELLE_VARIANTE[v] || "Standard")}</option>`).join("")}`) : "") +
           champ("Finition", "gFin", `<option value="">Toutes</option><option value="f" ${sel("f", GFILTRE.fin)}>Foil</option><option value="n" ${sel("n", GFILTRE.fin)}>Normale</option><option value="d" ${sel("d", GFILTRE.fin)}>Doublons</option>`),
-        actions: `<label class="case"><input type="checkbox" id="gTout" ${GFILTRE.tout ? "checked" : ""}> Toutes les extensions</label>`,
+        actions: `<div class="vue segments" role="group" aria-label="Cartes affichées">${[["", "Toutes"], ["oui", "Obtenues"], ["non", "Manquantes"]].map(([v, t]) => `<button type="button" data-poss="${v}" aria-pressed="${GFILTRE.poss === v}">${t}</button>`).join("")}</div>`,
       })}</div>
       <div id="gGrille"></div>`;
-    const valeurG = (c) => { const e = GACHA.cartes[c.id]; return e.n * prixUnitaire(c, "n", "tendance") + e.f * prixUnitaire(c, "f", "tendance"); };
+    const valeurG = (c) => { const e = eu(c); return e.n * prixUnitaire(c, "n", "tendance") + e.f * prixUnitaire(c, "f", "tendance"); };
     const majNbFiltres = brancherFiltres(zone.querySelector(".zone-filtres"));
     function rendu() {
       majNbFiltres();
       const q = norm(GFILTRE.q);
       let l = base.filter((c) => {
-        const e = GACHA.cartes[c.id];
+        const e = eu(c);
+        if (GFILTRE.poss && (GFILTRE.poss === "oui") !== e.n + e.f > 0) return false;
         if (q && !INDEX.get(c.id).includes(q)) return false;
         if (GFILTRE.dom.length && !GFILTRE.dom.some((d) => c.domaines_id.includes(d))) return false;
         if (GFILTRE.type && !c.type.includes(GFILTRE.type)) return false;
@@ -1063,20 +1191,27 @@
         if (GFILTRE.fin === "d" && e.n + e.f < 2) return false;
         return true;
       });
-      if (GFILTRE.tri === "prix") l = l.slice().sort((x, y) => valeurG(y) - valeurG(x));
-      else if (GFILTRE.tri === "qte") l = l.slice().sort((x, y) => (GACHA.cartes[y.id].n + GACHA.cartes[y.id].f) - (GACHA.cartes[x.id].n + GACHA.cartes[x.id].f));
+      if (GFILTRE.tri === "prix") l = l.slice().sort((x, y) => (prixRef(y) || 0) - (prixRef(x) || 0));
+      else if (GFILTRE.tri === "qte") l = l.slice().sort((x, y) => eu(y).n + eu(y).f - eu(x).n - eu(x).f);
       else if (GFILTRE.tri === "nom") l = l.slice().sort((x, y) => x.nom.localeCompare(y.nom));
-      const total = l.reduce((t, c) => t + valeurG(c), 0);
-      zone.querySelector(".compteur").textContent = `${l.length} carte${l.length > 1 ? "s" : ""} différente${l.length > 1 ? "s" : ""}, valeur ${eur(total)}`;
-      document.getElementById("gGrille").innerHTML = l.length ? `<div class="grille">${l.map((c) => {
-        const e = GACHA.cartes[c.id];
-        return `<div class="bloc-carte hors-rapide"><a class="vignette${c.orientation === "landscape" ? " paysage" : ""}" href="${lienCarte(c)}"><div class="img"><span class="possede-badge">×${e.n + e.f}${e.f ? " · " + e.f + " foil" : ""}</span><img${tourne(c)} src="${esc(taille(c.image, 360))}" alt="${esc(c.nom)}" loading="lazy"></div>
+      const total = l.reduce((t, c) => t + valeurG(c), 0), obtenues = l.filter((c) => GACHA.cartes[c.id]).length;
+      zone.querySelector(".compteur").textContent = GFILTRE.poss === "non" ? `${l.length.toLocaleString("fr-FR")} cartes manquantes, environ ${eur(l.reduce((t, c) => t + (prixRef(c) || 0), 0))}` : `${obtenues.toLocaleString("fr-FR")} sur ${l.length.toLocaleString("fr-FR")} cartes, valeur ${eur(total)}`;
+      const reste = l.length - montrees;
+      document.getElementById("gGrille").innerHTML = l.length ? `<div class="grille">${l.slice(0, montrees).map((c) => {
+        const e = eu(c), n = e.n + e.f;
+        return `<div class="bloc-carte hors-rapide"><a class="vignette${c.orientation === "landscape" ? " paysage" : ""}${n ? "" : " manque"}" href="${lienCarte(c)}"><div class="img">${n ? `<span class="possede-badge">×${n}${e.f ? " · " + e.f + " foil" : ""}</span>` : ""}<img${tourne(c)} src="${esc(taille(c.image, 360))}" alt="${esc(c.nom)}${n ? "" : ", manquante"}" loading="lazy"></div>
           <div class="legende"><span class="num">${esc(String(c.numero).padStart(3, "0"))}</span><span class="nom">${esc(c.nom)}</span>${prixRef(c) !== null ? `<span class="prix-mini">${eur(prixRef(c))}</span>` : ""}</div></a></div>`;
-      }).join("")}</div>` : '<p class="vide">Aucune carte de votre collection Pack Vault ne correspond à ces filtres.</p>';
+      }).join("")}</div>${reste > 0 ? `<button type="button" class="plus" id="gPlus">Afficher plus (${reste.toLocaleString("fr-FR")} restantes)</button>` : ""}` : '<p class="vide">Aucune carte du classeur ne correspond à ces filtres.</p>';
+      const plus = document.getElementById("gPlus");
+      if (plus) plus.onclick = () => { montrees += PAGE; rendu(); };
     }
     const brancher = (id, cle, ev = "change") => { const x = document.getElementById(id); if (x) x.addEventListener(ev, (e) => { GFILTRE[cle] = e.target.value; rendu(); }); };
     brancher("gQ", "q", "input"); brancher("gType", "type"); brancher("gRar", "rar"); brancher("gVar", "var"); brancher("gFin", "fin"); brancher("gTri", "tri");
-    document.getElementById("gTout").addEventListener("change", (e) => { GFILTRE.tout = e.target.checked; afficherColGacha(sid); });
+    zone.querySelectorAll("[data-poss]").forEach((b) => b.addEventListener("click", () => {
+      GFILTRE.poss = b.dataset.poss;
+      zone.querySelectorAll("[data-poss]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      rendu();
+    }));
     zone.querySelectorAll("[data-gdom]").forEach((b) => b.addEventListener("click", () => {
       const d = b.dataset.gdom;
       GFILTRE.dom = GFILTRE.dom.includes(d) ? GFILTRE.dom.filter((x) => x !== d) : [...GFILTRE.dom, d];
@@ -1206,21 +1341,15 @@
   const PALIERS = ["normal", "epique", "showcase", "signee"];
   const NOM_PALIER = { epique: "Épique", showcase: "Showcase", signee: "Showcase signée" };
   const palierCarte = (x) => x.c.variante === "signature" ? "signee" : (x.rang === 4 || x.c.rarete_id === "showcase") ? "showcase" : x.c.rarete_id === "epic" ? "epique" : "normal";
-  const palierTirage = (l) => l.reduce((m, x) => PALIERS.indexOf(palierCarte(x)) > PALIERS.indexOf(m) ? palierCarte(x) : m, "normal");
 
-  function sceneBooster(s, nb, tirages) {
+  function sceneBooster(s) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return Promise.resolve();
-    const niveau = palierTirage(tirages);
-    const CONSIGNE = { normal: "Cliquez sur le booster pour le déchirer", epique: "Ce booster brille d'une lueur dorée… Cliquez pour le déchirer",
-      showcase: "Une énergie étrange émane de ce booster… Cliquez pour le déchirer", signee: "La Faille elle-même tremble… Cliquez pour le déchirer" };
-    const NB_ETINCELLES = { normal: 40, epique: 60, showcase: 90, signee: 130 }[niveau];
     const el = document.createElement("div");
-    el.className = "scene-booster niveau-" + niveau;
+    el.className = "scene-booster niveau-normal";
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-label", "Ouverture du booster " + s.nom);
     const piece = (cls, clip) => `<span class="${cls}" style="clip-path:${clip}">${visuelBooster(s, 900)}<i class="reflet"></i><i class="holo"></i></span>`;
     el.innerHTML = `<div class="soleil"></div><div class="halo"></div>
-      ${niveau === "signee" ? `<div class="paillettes">${Array.from({ length: 60 }, () => `<i style="left:${(Math.random() * 100).toFixed(1)}%;--d:${(2 + Math.random() * 3).toFixed(2)}s;--r:${(Math.random() * 3).toFixed(2)}s;--h:${Math.floor(Math.random() * 360)}"></i>`).join("")}</div>` : ""}
       <div class="flash"></div>
       <div class="pack-sol"><div class="ombre"></div>
         <div class="pack3d"><div class="pack-flotte"><button type="button" class="pack-incl" aria-label="Déchirer le booster">
@@ -1229,13 +1358,12 @@
           <span class="cartes-sortantes">${Array.from({ length: 7 }, (_, i) => `<i style="--i:${i}"></i>`).join("")}</span>
           ${piece("pack-bas", CLIP_BAS)}${piece("pack-haut", CLIP_HAUT)}
           <span class="pack-dos"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 16 16 30 3 16Z" fill="none" stroke="#d9b46a" stroke-width="1.2"/><path d="M16 8 23 16 16 24 9 16Z" fill="#8a7bff"/></svg></span>
-          <span class="etincelles">${Array.from({ length: NB_ETINCELLES }, () => {
-            const a = niveau === "normal" ? Math.random() * Math.PI - Math.PI : Math.random() * Math.PI * 2, d = (120 + Math.random() * 260) * (niveau === "signee" ? 1.8 : niveau === "showcase" ? 1.4 : 1);
+          <span class="etincelles">${Array.from({ length: 40 }, () => {
+            const a = Math.random() * Math.PI - Math.PI, d = 120 + Math.random() * 260;
             return `<i style="--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d).toFixed(0)}px;--t:${(500 + Math.random() * 700).toFixed(0)}ms;--z:${(Math.random() * 1.4 + .4).toFixed(2)}"></i>`;
           }).join("")}</span>
-          ${nb > 1 ? `<span class="pack-nb">×${nb}</span>` : ""}
         </button></div></div></div>
-      <p class="consigne">${CONSIGNE[niveau]}</p>
+      <p class="consigne">Cliquez sur le booster pour le déchirer</p>
       <div class="commandes-scene">${boutonSon()}<button type="button" class="passer">Passer l'animation</button></div>`;
     document.body.appendChild(el);
     document.body.classList.add("scene-ouverte");
@@ -1248,7 +1376,7 @@
         if (termine) return; termine = true;
         el.classList.add("sortie");
         document.removeEventListener("keydown", clavier);
-        setTimeout(() => { el.remove(); document.body.classList.remove("scene-ouverte"); }, 450);
+        retirerScene(el);
         fini();
       };
       const clavier = (e) => { if (e.key === "Escape") fermer(); };
@@ -1285,31 +1413,17 @@
         el.classList.remove("pret");
         incl.style.setProperty("--rx", 0); incl.style.setProperty("--ry", 0);
         el.classList.add("tension");
-        if (niveau === "showcase" || niveau === "signee") {
-          // Présage : le booster lévite, un soleil de lumière tourne derrière lui.
-          el.classList.add("presage");
-          SON.jouer("presage", niveau);
-          const duree = niveau === "signee" ? 1900 : 1400;
-          el.querySelector(".pack-flotte").animate([
-            { transform: "translateY(0) rotateY(0)" },
-            { transform: "translateY(-30px) rotateY(" + (niveau === "signee" ? 1080 : 360) + "deg) scale(1.08)", offset: .85 },
-            { transform: "translateY(-20px) rotateY(" + (niveau === "signee" ? 1080 : 360) + "deg) scale(1.05)" },
-          ], { duration: duree, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" });
-          await attendre(duree - 650);
-        } else SON.jouer("tension");
-        await attendre(niveau === "epique" ? 900 : 650);
+        SON.jouer("tension");
+        await attendre(650);
         el.classList.add("dechire");
         SON.jouer("dechirure");
-        if (niveau !== "normal") el.animate([{ transform: "translate(0,0)" }, { transform: "translate(-9px,5px)" }, { transform: "translate(8px,-6px)" }, { transform: "translate(-5px,-3px)" }, { transform: "translate(0,0)" }],
-          { duration: niveau === "epique" ? 300 : 550, iterations: niveau === "signee" ? 2 : 1 });
-        setTimeout(() => SON.jouer("lumiere", niveau), 120);
+        setTimeout(() => SON.jouer("lumiere", "normal"), 120);
         haut.animate([
           { transform: "translate3d(0,0,0) rotateZ(0) rotateX(0)", opacity: 1 },
           { transform: "translate3d(46%, -150%, 140px) rotateZ(28deg) rotateX(50deg)", opacity: 1, offset: .55 },
           { transform: "translate3d(120%, -40%, 60px) rotateZ(70deg) rotateX(160deg)", opacity: 0 },
         ], { duration: 1100, easing: "cubic-bezier(.15,.7,.3,1)", fill: "forwards" });
         await attendre(900);
-        await attendre({ normal: 0, epique: 300, showcase: 700, signee: 1200 }[niveau]);
         el.classList.add("cartes-dehors");
         SON.jouer("sortie");
         await attendre(1100);
@@ -1328,7 +1442,7 @@
   window.RIFTDEX_DOS = DOS_BASE + "classique.webp";
   const carteTiree = (x, i, cls) => `<button type="button" class="carte-tiree ${cls || ""} t-${palierCarte(x)} rang-${x.rang}${x.foil ? " foil" : ""}${x.c.orientation === "landscape" ? " paysage" : ""}" data-i="${i}" style="--i:${Math.min(i, 40)}" aria-label="Carte face cachée ${i + 1}">
         <span class="face dos"><img src="${esc(dosCarte(x.c))}" alt="" draggable="false"></span>
-        <span class="face recto"><img${tourne(x.c)} src="${esc(taille(x.c.image, 400))}" alt="${esc(x.c.nom)}">${x.nouvelle ? '<em class="nouveau">Nouveau</em>' : ""}${x.foil ? '<em class="tag-foil">Foil</em>' : ""}</span>
+        <span class="face recto"><img${tourne(x.c)} src="${esc(taille(x.c.image, 400))}" alt="${esc(x.c.nom)}"${cls === "retournee" ? ' loading="lazy"' : ""}>${x.nouvelle ? '<em class="nouveau">Nouveau</em>' : ""}${x.foil ? '<em class="tag-foil">Foil</em>' : ""}</span>
         <span class="legende-tirage">${esc(x.c.nom)}<b>${eur(prixTirage(x))}</b></span></button>`;
 
   // Cartes d'un tirage ; avec plusieurs boosters, une rangée numérotée par booster.
@@ -1340,15 +1454,14 @@
   }
 
   // Plusieurs boosters : ils arrivent côte à côte, un seul geste de déchirure les ouvre tous.
-  function sceneMulti(s, nb, tirages) {
-    const niveau = palierTirage(tirages);
+  function sceneMulti(s, nb) {
     const el = document.createElement("div");
-    el.className = "scene-booster mode-multi niveau-" + niveau;
+    el.className = "scene-booster mode-multi niveau-normal" + (nb > 10 ? " boite" : "");
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-label", `Ouverture de ${nb} boosters ${s.nom}`);
     const piece = (cls, clip) => `<span class="${cls}" style="clip-path:${clip};-webkit-clip-path:${clip}">${visuelBooster(s, 400)}<i class="reflet"></i></span>`;
     el.innerHTML = `<div class="soleil"></div><div class="flash"></div>
-      <span class="pack-nb-3d">${nb} boosters</span>
+      <span class="pack-nb-3d">${nb === 24 ? "Boîte de 24" : nb + " boosters"}</span>
       <div class="rangee" style="--n:${nb}">${Array.from({ length: nb }, (_, i) => `<div class="mini-pack" style="--i:${i}"><div class="mini-flotte">
         ${piece("pack-bas", CLIP_BAS)}${piece("pack-haut", CLIP_HAUT)}<i class="coupe"></i></div></div>`).join("")}</div>
       <p class="consigne">Glissez le long du haut d’un seul booster pour les ouvrir tous</p>
@@ -1368,12 +1481,13 @@
         if (fait) return; fait = true;
         el.classList.remove("pret"); el.classList.add("ouverture");
         // La déchirure part du booster choisi et se propage à ses voisins.
+        const pas = nb > 10 ? 45 : 90;
         packs.forEach((p, i) => {
           const d = Math.abs(i - depart);
-          setTimeout(() => { p.style.setProperty("--sens", sens); p.classList.add("ouvert"); if (d % 3 === 0) SON.jouer("dechirure"); }, d * 90);
+          setTimeout(() => { p.style.setProperty("--sens", sens); p.classList.add("ouvert"); if (d % 3 === 0) SON.jouer("dechirure"); }, d * pas);
         });
-        const duree = (Math.max(depart, nb - 1 - depart)) * 90;
-        setTimeout(() => { el.classList.add("dechire"); SON.jouer("lumiere", niveau); }, duree + 250);
+        const duree = (Math.max(depart, nb - 1 - depart)) * pas;
+        setTimeout(() => { el.classList.add("dechire"); SON.jouer("lumiere", "normal"); }, duree + 250);
         await attendre(duree + 1300);
         if (fait !== "fini") { fait = "fini"; finir(); }
       };
@@ -1383,7 +1497,7 @@
       };
       document.addEventListener("keydown", clavier);
       el.querySelector(".passer").addEventListener("click", () => { if (fait === "fini") return; fait = "fini"; finir(); });
-      setTimeout(() => { if (!fait) el.classList.add("pret"); }, 500 + nb * 70);
+      setTimeout(() => { if (!fait) el.classList.add("pret"); }, 500 + nb * (nb > 10 ? 35 : 70));
       packs.forEach((p, i) => {
         const coupe = p.querySelector(".coupe");
         p.addEventListener("pointerdown", (e) => {
@@ -1416,36 +1530,28 @@
   }
 
   // Ouverture complète : booster 3D (ou version CSS), puis révélation des cartes dans la même scène.
-  async function ouvrirAnime(s, nb, tirages, ordre) {
+  // La scène reste la même quel que soit le contenu : aucune lueur ni phrase n'annonce une grosse carte.
+  // Renvoie "encore" si l'on demande un autre booster, false quand les animations sont coupées.
+  async function ouvrirAnime(s, nb, ordre) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-    if (nb > 1) {
-      const el = await sceneMulti(s, nb, tirages);
-      await revelation(el, ordre, nb);
-      return true;
-    }
-    if (!(window.Booster3D && Booster3D.supporte() && s.booster)) {
-      await sceneBooster(s, nb, tirages);
+    if (nb > 1) return revelation(await sceneMulti(s, nb), ordre, nb);
+    const nouvelleScene = (cls, html) => {
       const el = document.createElement("div");
-      el.className = "scene-booster niveau-" + palierTirage(tirages);
-      el.innerHTML = `<div class="soleil"></div><div class="commandes-scene">${boutonSon()}</div>`;
-      document.body.appendChild(el); document.body.classList.add("scene-ouverte");
-      await revelation(el, ordre, nb);
-      return true;
+      el.className = "scene-booster niveau-normal" + cls;
+      el.innerHTML = html;
+      document.body.appendChild(el);
+      document.body.classList.add("scene-ouverte");
+      return el;
+    };
+    if (!(window.Booster3D && Booster3D.supporte() && s.booster)) {
+      await sceneBooster(s);
+      return revelation(nouvelleScene("", `<div class="soleil"></div><div class="commandes-scene">${boutonSon()}</div>`), ordre, nb);
     }
-    const niveau = palierTirage(tirages);
-    const CONSIGNE = { normal: "Déchirez le haut du booster : glissez de gauche à droite ou de droite à gauche", epique: "Ce booster brille d'une lueur dorée… Glissez le long du haut pour le déchirer",
-      showcase: "Une énergie étrange émane de ce booster… Glissez le long du haut pour le déchirer", signee: "La Faille elle-même tremble… Glissez le long du haut pour le déchirer" };
-    const el = document.createElement("div");
-    el.className = "scene-booster mode-3d niveau-" + niveau;
+    const el = nouvelleScene(" mode-3d", `<div class="scene-3d"></div><div class="flash"></div>
+      <p class="consigne">Déchirez le haut du booster : glissez de gauche à droite ou de droite à gauche</p>
+      <div class="commandes-scene">${boutonSon()}<button type="button" class="passer">Passer l'animation</button></div>`);
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-label", "Ouverture du booster " + s.nom);
-    el.innerHTML = `${niveau === "signee" ? `<div class="paillettes">${Array.from({ length: 60 }, () => `<i style="left:${(Math.random() * 100).toFixed(1)}%;--d:${(2 + Math.random() * 3).toFixed(2)}s;--r:${(Math.random() * 3).toFixed(2)}s;--h:${Math.floor(Math.random() * 360)}"></i>`).join("")}</div>` : ""}
-      <div class="scene-3d"></div><div class="flash"></div>
-      ${nb > 1 ? `<span class="pack-nb-3d">${nb} boosters</span>` : ""}
-      <p class="consigne">${CONSIGNE[niveau]}</p>
-      <div class="commandes-scene">${boutonSon()}<button type="button" class="passer">Passer l'animation</button></div>`;
-    document.body.appendChild(el);
-    document.body.classList.add("scene-ouverte");
     let clic = null, abandon = false;
     const controle = {};
     const passer = el.querySelector(".passer");
@@ -1459,13 +1565,12 @@
     let scene3d = null;
     try {
       scene3d = await Promise.race([abandonne, Booster3D.ouvrir({
-        conteneur: el.querySelector(".scene-3d"), image: s.booster.image, cadre: s.booster.cadre, niveau, controle,
+        conteneur: el.querySelector(".scene-3d"), image: s.booster.image, cadre: s.booster.cadre, niveau: "normal", controle,
         son: (n, a) => SON.jouer(n, a),
         pret: () => el.classList.add("pret"),
         attendreClic: (ok) => { clic = ok; if (!ok) el.classList.remove("pret"); },
         horsLigne: () => { const c = el.querySelector(".consigne"); if (c) { c.classList.remove("rappel"); void c.offsetWidth; c.classList.add("rappel"); } },
         progres: (p) => el.style.setProperty("--progres", p.toFixed(3)),
-        presage: () => el.classList.add("presage"),
         dechirure: () => el.classList.add("dechire"),
       })]);
     } catch (e) { /* WebGL indisponible : on passe directement à la révélation */ }
@@ -1473,30 +1578,55 @@
     passer.remove(); el.querySelector(".consigne").remove();
     const fin = revelation(el, ordre, nb);
     if (scene3d && !abandon) scene3d.fermer();
-    await fin;
-    return true;
+    return fin;
   }
 
+  // Ferme une scène en fondu ; la page ne redevient défilable que si aucune autre scène n'a pris la suite.
+  function retirerScene(el) {
+    setTimeout(() => { el.remove(); if (!document.querySelector(".scene-booster")) document.body.classList.remove("scene-ouverte"); }, 450);
+  }
+  // Les n cartes les plus marquantes d'un tirage : d'abord le palier, puis le prix.
+  const plusBelles = (l, n) => l.slice().sort((a, b) => PALIERS.indexOf(palierCarte(b)) - PALIERS.indexOf(palierCarte(a)) || prixTirage(b) - prixTirage(a)).slice(0, n);
+
   // Révélation dans la scène : manuelle (clic ou espace) ou automatique, avec suspense pour les grandes cartes.
-  function revelation(el, ordre, nb) {
+  function revelation(el, tout, nb) {
+    // Une boîte : on ne retourne que les plus belles cartes, le reste se consulte ensuite booster par booster.
+    const boite = nb > 10, total = tout.reduce((t, x) => t + prixTirage(x), 0);
+    const ordre = boite ? plusBelles(tout, 14).reverse() : tout;
+    const rangees = nb > 1 && !boite;
     return new Promise((fini) => {
       let mode = localStorage.getItem("riftdex-revelation") || "auto";
       const st = document.createElement("div");
-      st.className = "revelation" + (nb > 1 ? " multiple" : "");
-      st.innerHTML = `<div class="rev-entete"><h2>${nb === 1 ? "Votre booster" : nb + " boosters"}</h2><p>Valeur révélée : <b id="revValeur">${eur(0)}</b> · <span id="revCompte">0 / ${ordre.length}</span></p></div>
-        <div class="rev-table${ordre.some((x) => x.c.orientation === "landscape") ? " avec-paysage" : ""}">${grilleTirage(ordre, nb, "distribuee")}</div>
+      st.className = "revelation" + (rangees ? " multiple" : "");
+      st.innerHTML = `<div class="rev-entete"><h2>${nb === 1 ? "Votre booster" : boite ? "Le meilleur de votre boîte" : nb + " boosters"}</h2><p>${boite ? "Valeur de la boîte" : "Valeur révélée"} : <b id="revValeur"></b> · <span id="revCompte"></span></p></div>
+        <div class="rev-table${ordre.some((x) => x.c.orientation === "landscape") ? " avec-paysage" : ""}">${grilleTirage(ordre, rangees ? nb : 1, "distribuee")}</div>
         <div class="rev-commandes">
-          <div class="vue" role="group" aria-label="Mode de révélation"><button type="button" data-mode="manuel" aria-pressed="${mode === "manuel"}">Manuel</button><button type="button" data-mode="auto" aria-pressed="${mode === "auto"}">Automatique</button></div>
-          <span class="rev-aide">${"Cliquez sur une carte ou appuyez sur Espace"}</span>
+          <span class="rev-aide">${matchMedia("(hover: none)").matches ? "Touchez une carte pour la retourner" : "Cliquez sur une carte ou appuyez sur Espace"}</span>
           <button type="button" class="bouton-second" id="revTout">Tout révéler</button>
-          <button type="button" class="bouton-principal" id="revFin">Terminer</button>
+          ${boite ? '<button type="button" class="bouton-second" id="revBoite" hidden>Voir les 24 boosters</button>' : ""}
+          <button type="button" class="bouton-second" id="revFin">Terminer</button>
+          <button type="button" class="bouton-principal" id="revEncore" hidden>${nb === 1 ? "Ouvrir un autre booster" : boite ? "Ouvrir une autre boîte" : `Ouvrir ${nb} autres`}</button>
         </div>`;
+      const choixMode = document.createElement("div");
+      choixMode.className = "vue"; choixMode.setAttribute("role", "group"); choixMode.setAttribute("aria-label", "Mode de révélation");
+      choixMode.innerHTML = `<button type="button" data-mode="manuel" aria-pressed="${mode === "manuel"}">Manuel</button><button type="button" data-mode="auto" aria-pressed="${mode === "auto"}">Automatique</button>`;
+      el.querySelector(".commandes-scene").prepend(choixMode);
       el.appendChild(st);
       requestAnimationFrame(() => el.classList.add("en-revelation"));
       SON.jouer("distribution", ordre.length);
       const cartes = [...st.querySelectorAll(".carte-tiree")];
-      let valeur = 0, revelees = 0, enCours = false, ferme = false, minuteur = null;
-      const majCompteur = () => { st.querySelector("#revValeur").textContent = eur(valeur); st.querySelector("#revCompte").textContent = `${revelees} / ${ordre.length}`; if (revelees === ordre.length) { st.querySelector("#revFin").classList.add("pulse"); st.querySelector(".rev-aide").textContent = "Cliquez sur une carte pour l'afficher en grand"; } };
+      let valeur = boite ? total - ordre.reduce((t, x) => t + prixTirage(x), 0) : 0, revelees = 0, enCours = false, ferme = false, minuteur = null;
+      const majCompteur = () => {
+        st.querySelector("#revValeur").textContent = eur(valeur);
+        st.querySelector("#revCompte").textContent = `${revelees} / ${ordre.length}`;
+        if (revelees < ordre.length) return;
+        // Tout est retourné : place à la suite.
+        choixMode.hidden = st.querySelector("#revTout").hidden = true;
+        st.querySelector("#revEncore").hidden = false;
+        if (boite) st.querySelector("#revBoite").hidden = false;
+        st.querySelector(".rev-aide").textContent = matchMedia("(hover: none)").matches ? "Touchez une carte pour l'agrandir" : "Cliquez sur une carte pour l'afficher en grand";
+      };
+      majCompteur();
       // Suspense : une grande carte tremble et s'illumine avant de se retourner.
       const SUSPENSE = { normal: 0, epique: 650, showcase: 1300, signee: 1900 };
       async function retourner(b, rapide) {
@@ -1507,10 +1637,11 @@
           SON.jouer("presage", p === "epique" ? "showcase" : p);
           await attendre(SUSPENSE[p]);
           b.classList.remove("suspense");
+          if (b.classList.contains("retournee")) return; // « Tout révéler » l'a retournée entre-temps
         }
         b.classList.add("retournee");
-        // Plusieurs boosters : le cadre suit la rangée en cours de révélation.
-        if (nb > 1 && mode === "auto") b.closest(".rangee-booster").scrollIntoView({ block: "nearest", behavior: "smooth" });
+        // La page suit la carte (ou la rangée) en cours de révélation.
+        if (mode === "auto") (b.closest(".rangee-booster") || b).scrollIntoView({ block: "nearest", behavior: "smooth" });
         b.setAttribute("aria-label", `${x.c.nom}${x.foil ? " foil" : ""}, ${eur(prixTirage(x))}`);
         if (!rapide || x.rang >= 2) SON.jouer("retourner", x.rang);
         valeur += prixTirage(x); revelees++; majCompteur();
@@ -1519,12 +1650,12 @@
       const suivante = () => cartes.find((b) => !b.classList.contains("retournee") && !b.classList.contains("suspense"));
       async function auto() {
         if (enCours || ferme) return; enCours = true;
-        await attendre(nb > 1 ? 500 : 900);
+        await attendre(rangees ? 500 : 900);
         while (mode === "auto" && !ferme) {
           const b = suivante(); if (!b) break;
           const p = palierCarte(ordre[+b.dataset.i]);
-          await retourner(b, nb > 1 && p === "normal");
-          await attendre(nb > 1 ? (p === "normal" ? 70 : 400) : (p === "normal" ? 420 : 900));
+          await retourner(b, rangees && p === "normal");
+          await attendre(rangees ? (p === "normal" ? 70 : 400) : (p === "normal" ? 420 : 900));
         }
         enCours = false;
       }
@@ -1533,25 +1664,36 @@
       const clavier = (e) => {
         if (vedetteOuverte || loupeOuverte) return;
         if (e.key === " " && mode === "manuel") { e.preventDefault(); const b = suivante(); if (b) retourner(b); }
-        if (e.key === "Escape") terminer();
+        if (e.key === "Escape") terminer("fin");
       };
       document.addEventListener("keydown", clavier);
-      st.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+      choixMode.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
         mode = b.dataset.mode; localStorage.setItem("riftdex-revelation", mode);
-        st.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.mode === mode));
+        choixMode.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.mode === mode));
         if (mode === "auto") auto();
       }));
       st.querySelector("#revTout").addEventListener("click", () => {
-        cartes.filter((b) => !b.classList.contains("retournee")).forEach((b, i) => setTimeout(() => { b.classList.remove("suspense"); retourner(b, true); }, i * (nb > 1 ? 15 : 60)));
+        cartes.filter((b) => !b.classList.contains("retournee")).forEach((b, i) => setTimeout(() => { b.classList.remove("suspense"); retourner(b, true); }, i * (rangees ? 15 : 60)));
       });
-      function terminer() {
+      const voirBoite = st.querySelector("#revBoite");
+      if (voirBoite) voirBoite.addEventListener("click", () => {
+        voirBoite.remove();
+        st.classList.add("multiple"); st.scrollTop = 0;
+        st.querySelector("h2").textContent = "Votre boîte de 24";
+        st.querySelector("#revCompte").textContent = `${tout.length} cartes`;
+        const table = st.querySelector(".rev-table");
+        table.className = "rev-table"; table.innerHTML = grilleTirage(tout, nb, "retournee");
+        table.querySelectorAll(".carte-tiree").forEach((b) => { const x = tout[+b.dataset.i]; b.setAttribute("aria-label", `${x.c.nom}${x.foil ? " foil" : ""}, ${eur(prixTirage(x))}`); b.addEventListener("click", () => loupe(tout, +b.dataset.i)); });
+      });
+      function terminer(suite) {
         if (ferme) return; ferme = true; clearTimeout(minuteur);
         document.removeEventListener("keydown", clavier);
         el.classList.add("sortie");
-        setTimeout(() => { el.remove(); document.body.classList.remove("scene-ouverte"); }, 450);
-        fini();
+        retirerScene(el);
+        fini(suite);
       }
-      st.querySelector("#revFin").addEventListener("click", terminer);
+      st.querySelector("#revFin").addEventListener("click", () => terminer("fin"));
+      st.querySelector("#revEncore").addEventListener("click", () => terminer("encore"));
       if (mode === "auto") auto();
     });
   }
@@ -1658,33 +1800,36 @@
     montrer();
   }
 
-  function ouvrir(sid, nb) {
-    const tirages = [];
-    for (let i = 0; i < nb; i++) { const b = booster(sid); enregistrerTirage(sid, b); b.forEach((x) => { x.booster = i; }); tirages.push(...b); }
-    // Booster par booster, chacun dans l'ordre d'un vrai paquet (une rangée par booster à l'écran).
-    const ordre = tirages;
-    const total = tirages.reduce((t, x) => t + prixTirage(x), 0);
-    const compteur = document.querySelector("#infosBooster .petit");
-    if (compteur) compteur.textContent = `${GACHA.ouverts[sid].toLocaleString("fr-FR")} boosters ${SETS.get(sid).nom} ouverts.`;
-    ouvrirAnime(SETS.get(sid), nb, tirages, ordre).then((revele) => afficherTirage(ordre, nb, total, revele));
+  let ouvertureEnCours = false;
+  async function ouvrir(sid, nb) {
+    if (ouvertureEnCours) return;
+    ouvertureEnCours = true;
+    let suite;
+    try {
+      do {
+        const tirages = [];
+        // Booster par booster, chacun dans l'ordre d'un vrai paquet (une rangée par booster à l'écran).
+        for (let i = 0; i < nb; i++) { const b = booster(sid); enregistrerTirage(sid, b); b.forEach((x) => { x.booster = i; }); tirages.push(...b); }
+        const total = tirages.reduce((t, x) => t + prixTirage(x), 0);
+        GACHA.histo.unshift({ t: Date.now(), s: sid, nb, v: Math.round(total * 100) / 100, c: plusBelles(tirages, 14).map((x) => x.c.id + (x.foil ? "*" : "")) });
+        GACHA.histo.length = Math.min(GACHA.histo.length, 40);
+        sauverGacha();
+        suite = await ouvrirAnime(SETS.get(sid), nb, tirages);
+        if (suite === false) afficherTirage(tirages, nb, total);
+      } while (suite === "encore");
+    } finally { ouvertureEnCours = false; }
+    if (suite !== false && document.getElementById("mesTirages")) majVault();
   }
 
-  function afficherTirage(ordre, nb, total, revele) {
+  // Animations coupées : les cartes se retournent directement dans la page.
+  function afficherTirage(ordre, nb, total) {
     const zone = document.getElementById("tirage");
     if (!zone) return;
     zone.innerHTML = `<div class="tirage-entete"><h2>${nb === 1 ? "Votre booster" : nb + " boosters"}</h2>
         <p>Valeur du tirage : <b>${eur(total)}</b>. Cliquez sur une carte pour la retourner.</p>
         <button type="button" class="bouton-second" id="toutReveler">Tout révéler</button></div>
-      <div class="table-tirage${nb > 1 ? " par-booster" : ""}">${grilleTirage(ordre, nb, revele ? "retournee" : "distribuee")}</div>`;
+      <div class="table-tirage${nb > 1 ? " par-booster" : ""}">${grilleTirage(ordre, nb, "distribuee")}</div>`;
     const cartes = [...zone.querySelectorAll(".carte-tiree")];
-    if (revele) {
-      zone.querySelector(".tirage-entete p").textContent = `Valeur du tirage : ${eur(total)}. Cliquez sur une carte pour voir sa fiche.`;
-      zone.querySelector("#toutReveler").remove();
-      cartes.forEach((b) => { const x = ordre[+b.dataset.i]; b.setAttribute("aria-label", `${x.c.nom}${x.foil ? " foil" : ""}, ${eur(prixTirage(x))}`); b.addEventListener("click", () => loupe(ordre, +b.dataset.i)); });
-      afficherColGacha(ordre[0].c.set);
-      zone.scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
-    }
     SON.jouer("distribution", cartes.length);
     const retourner = (b, discret) => {
       if (b.classList.contains("retournee")) { const l = cartes.filter((k) => k.classList.contains("retournee")).map((k) => ordre[+k.dataset.i]); loupe(l, l.indexOf(ordre[+b.dataset.i])); return; }
@@ -1694,7 +1839,7 @@
       if (!discret || x.rang >= 2) SON.jouer("retourner", x.rang);
       if (palier === "showcase" || palier === "signee") setTimeout(() => vedette(x), 450);
       b.setAttribute("aria-label", `${x.c.nom}${x.foil ? " foil" : ""}, ${eur(prixTirage(x))}`);
-      if (cartes.every((k) => k.classList.contains("retournee"))) { afficherColGacha(SETS.get(x.c.set).id); }
+      if (cartes.every((k) => k.classList.contains("retournee"))) majVault();
     };
     cartes.forEach((b) => b.addEventListener("click", () => retourner(b)));
     document.getElementById("toutReveler").addEventListener("click", () => {
