@@ -45,7 +45,7 @@ jobs:
         with:
           ref: main
       - name: Forcer le rechargement du code (téléphones et navigateurs gardant une ancienne version)
-        run: sed -i "s/?v=[0-9a-z]*/?v=${GITHUB_SHA::10}/g" index.html
+        run: sed -i "s/?v=[0-9a-z]*/?v=$(git rev-parse HEAD | cut -c1-10)/g" index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

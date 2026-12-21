@@ -775,7 +775,7 @@
     if (window.RIFTBOUND_HISTO !== undefined) return Promise.resolve(window.RIFTBOUND_HISTO);
     if (!promesseHisto) promesseHisto = new Promise((ok) => {
       const s = document.createElement("script");
-      s.src = "data/historique.js";
+      s.src = "data/historique.js?v=" + encodeURIComponent(D.genere_le || "");
       s.onload = () => { if (window.RIFTBOUND_HISTO === undefined) window.RIFTBOUND_HISTO = null; ok(window.RIFTBOUND_HISTO); };
       s.onerror = () => { window.RIFTBOUND_HISTO = null; ok(null); };
       document.head.appendChild(s);
@@ -2721,7 +2721,20 @@
     else introuvable();
     window.scrollTo(0, 0);
   }
-  window.addEventListener("hashchange", route);
+  // Onglet resté ouvert pendant une mise à jour du site : au retour sur l'onglet, on compare les versions,
+  // et le changement de page suivant recharge tout (prix compris). Jamais au milieu d'une action.
+  const VERSION_PAGE = (document.querySelector('script[src*="assets/app.js"]')?.src.match(/v=(\w+)/) || [])[1];
+  let versionPerimee = false, derniereVerif = Date.now();
+  document.addEventListener("visibilitychange", async () => {
+    if (document.hidden || versionPerimee || !location.protocol.startsWith("http") || Date.now() - derniereVerif < 60000) return;
+    derniereVerif = Date.now();
+    try {
+      const page = await (await fetch("index.html", { cache: "no-store" })).text();
+      const v = (page.match(/app\.js\?v=(\w+)/) || [])[1];
+      versionPerimee = !!v && v !== VERSION_PAGE;
+    } catch (e) { /* hors ligne */ }
+  });
+  window.addEventListener("hashchange", () => { if (versionPerimee) location.reload(); else route(); });
   // Fiche carte : flèches du clavier et glissé du doigt pour passer à la carte voisine.
   const carteVoisine = (sens) => {
     const a = location.hash.startsWith("#/carte/") && document.querySelector(`.voisines a[data-sens="${sens}"]`);
