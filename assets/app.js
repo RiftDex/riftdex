@@ -166,7 +166,7 @@
   const lienCarte = (c) => "#/carte/" + encodeURIComponent(c.id);
   const lienSet = (id) => "#/set/" + encodeURIComponent(id);
   // Certains champs de bataille sont publiés en image verticale : on la tourne pour les montrer à l'horizontale.
-  const tourne = (c, url) => (c.orientation === "landscape" && /744x10(39|40)/.test(url || c.image || "") ? ' class="tourne"' : "");
+  const tourne = (c, url) => (c.orientation === "landscape" && /744x10(39|40)|static\.dotgg\.gg\//.test(url || c.image || "") ? ' class="tourne"' : "");
   // Promos sans visuel publié : on montre l'illustration de la version standard, toujours étiquetée comme telle.
   const IMAGE_PAR_NOM = new Map();
   for (const c of CARTES) if (c.image && c.source === "galerie officielle" && !IMAGE_PAR_NOM.has(norm(c.nom))) IMAGE_PAR_NOM.set(norm(c.nom), c.image);
