@@ -13640,7 +13640,22 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7c3362dc6e6e6fb724ef31b061a44d2976f5b01f-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "standard",
-  "source": "galerie officielle"
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847471,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847471",
+   "tendance": 0.05,
+   "moyenne_30j": 0.06,
+   "prix_bas": 0.02,
+   "moyenne_7j": 0.06,
+   "moyenne_1j": 0.11,
+   "tendance_foil": 0.08,
+   "moyenne_30j_foil": 0.27,
+   "moyenne_7j_foil": 0.27,
+   "moyenne_1j_foil": 0.02,
+   "prix_bas_foil": null,
+   "appariement": "approximatif"
+  }
  },
  {
   "id": "ogn-272-298",
@@ -13678,7 +13693,22 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c168ca334739090a060710dfc440982c3462ac8c-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "standard",
-  "source": "galerie officielle"
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847472,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847472",
+   "tendance": 0.1,
+   "moyenne_30j": 0.08,
+   "prix_bas": 0.02,
+   "moyenne_7j": 0.09,
+   "moyenne_1j": 0.2,
+   "tendance_foil": 0.25,
+   "moyenne_30j_foil": 0.23,
+   "moyenne_7j_foil": 0.23,
+   "moyenne_1j_foil": 0.25,
+   "prix_bas_foil": null,
+   "appariement": "approximatif"
+  }
  },
  {
   "id": "ogn-273-298",
@@ -13716,7 +13746,22 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d93ec9a524a2989b9d7ef23c6fc02e8ce39959c2-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "standard",
-  "source": "galerie officielle"
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847473,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847473",
+   "tendance": 0.08,
+   "moyenne_30j": 0.07,
+   "prix_bas": 0.02,
+   "moyenne_7j": 0.07,
+   "moyenne_1j": 0.2,
+   "tendance_foil": 0.25,
+   "moyenne_30j_foil": 0.2,
+   "moyenne_7j_foil": 0.2,
+   "moyenne_1j_foil": 0.25,
+   "prix_bas_foil": null,
+   "appariement": "approximatif"
+  }
  },
  {
   "id": "ogn-274-298",
@@ -16623,59 +16668,6 @@
   }
  },
  {
-  "id": "ogn-299-star-298",
-  "code": "OGN-299*/298",
-  "set": "OGN",
-  "numero": 299,
-  "nom": "Daughter of the Void",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Fury",
-   "Mind"
-  ],
-  "domaines_id": [
-   "fury",
-   "mind"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>:rb_exhaust:: [Reaction] — [Add] :rb_rune_rainbow:. Use only to play spells. (Abilities that add resources can't be reacted to.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Jason Chan"
-  ],
-  "tags": [
-   "Kai'Sa"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7f1a3d58b29fbe64e6749cb434b27f1683af44c9-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 847500,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847500",
-   "tendance": 1100,
-   "moyenne_30j": 1100,
-   "prix_bas": 750,
-   "moyenne_7j": 1100,
-   "moyenne_1j": 1100,
-   "tendance_foil": 2899.67,
-   "moyenne_30j_foil": 2120.36,
-   "moyenne_7j_foil": 1933.26,
-   "moyenne_1j_foil": 3800,
-   "prix_bas_foil": 750,
-   "appariement": "approximatif"
-  }
- },
- {
   "id": "ogn-300-298",
   "code": "OGN-300/298",
   "set": "OGN",
@@ -16725,59 +16717,6 @@
    "moyenne_7j_foil": 48.51,
    "moyenne_1j_foil": 41.6,
    "prix_bas_foil": 22.5,
-   "appariement": "approximatif"
-  }
- },
- {
-  "id": "ogn-300-star-298",
-  "code": "OGN-300*/298",
-  "set": "OGN",
-  "numero": 300,
-  "nom": "Relentless Storm",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Fury",
-   "Body"
-  ],
-  "domaines_id": [
-   "fury",
-   "body"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>When you play a [Mighty] unit, you may exhaust me to channel 1 rune exhausted. (A unit is Mighty while it has 5+ :rb_might:.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Alex Flores"
-  ],
-  "tags": [
-   "Volibear"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8375b4e6a06cb631411f2483b8f327a5c399531e-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 847502,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847502",
-   "tendance": 549.99,
-   "moyenne_30j": 549.99,
-   "prix_bas": 264.99,
-   "moyenne_7j": 549.99,
-   "moyenne_1j": 549.99,
-   "tendance_foil": 729.58,
-   "moyenne_30j_foil": 566.69,
-   "moyenne_7j_foil": 643.75,
-   "moyenne_1j_foil": 615,
-   "prix_bas_foil": 264.99,
    "appariement": "approximatif"
   }
  },
@@ -16835,59 +16774,6 @@
   }
  },
  {
-  "id": "ogn-301-star-298",
-  "code": "OGN-301*/298",
-  "set": "OGN",
-  "numero": 301,
-  "nom": "Loose Cannon",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Fury",
-   "Chaos"
-  ],
-  "domaines_id": [
-   "fury",
-   "chaos"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>At start of your Beginning Phase, draw 1 if you have one or fewer cards in your hand.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Sean Yang"
-  ],
-  "tags": [
-   "Jinx"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f59922f26e859d4d55665cdea31dc4486a51f8f9-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 847504,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847504",
-   "tendance": 564.01,
-   "moyenne_30j": 630.83,
-   "prix_bas": 300,
-   "moyenne_7j": 630.83,
-   "moyenne_1j": 575,
-   "tendance_foil": 1909.19,
-   "moyenne_30j_foil": 1460.54,
-   "moyenne_7j_foil": 1982,
-   "moyenne_1j_foil": 1300,
-   "prix_bas_foil": 300,
-   "appariement": "approximatif"
-  }
- },
- {
   "id": "ogn-302-298",
   "code": "OGN-302/298",
   "set": "OGN",
@@ -16937,59 +16823,6 @@
    "moyenne_7j_foil": 31.26,
    "moyenne_1j_foil": 36,
    "prix_bas_foil": 19,
-   "appariement": "approximatif"
-  }
- },
- {
-  "id": "ogn-302-star-298",
-  "code": "OGN-302*/298",
-  "set": "OGN",
-  "numero": 302,
-  "nom": "Hand of Noxus",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Fury",
-   "Order"
-  ],
-  "domaines_id": [
-   "fury",
-   "order"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>:rb_exhaust:: [Reaction], [Legion] — [Add] :rb_energy_1:. (Abilities that add resources can't be reacted to. Get the effect if you've played a card this turn.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Peter Kim"
-  ],
-  "tags": [
-   "Darius"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/31f3c975c6f5693f6567b0ebdb66bd4dd92d730b-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 847506,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847506",
-   "tendance": 325,
-   "moyenne_30j": 318,
-   "prix_bas": 170,
-   "moyenne_7j": 318,
-   "moyenne_1j": 325,
-   "tendance_foil": 431.91,
-   "moyenne_30j_foil": 412.5,
-   "moyenne_7j_foil": 418.14,
-   "moyenne_1j_foil": 360,
-   "prix_bas_foil": 170,
    "appariement": "approximatif"
   }
  },
@@ -17047,59 +16880,6 @@
   }
  },
  {
-  "id": "ogn-303-star-298",
-  "code": "OGN-303*/298",
-  "set": "OGN",
-  "numero": 303,
-  "nom": "Nine-Tailed Fox",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Calm",
-   "Mind"
-  ],
-  "domaines_id": [
-   "calm",
-   "mind"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>When an enemy unit attacks a battlefield you control, give it -1 :rb_might: this turn, to a minimum of 1 :rb_might:.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Airi Pan"
-  ],
-  "tags": [
-   "Ahri"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d86f84496bd22127c2a27cafed1cdd43a33e426a-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 847508,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847508",
-   "tendance": null,
-   "moyenne_30j": null,
-   "prix_bas": 980,
-   "moyenne_7j": null,
-   "moyenne_1j": null,
-   "tendance_foil": 2572.24,
-   "moyenne_30j_foil": 2548.67,
-   "moyenne_7j_foil": 2958,
-   "moyenne_1j_foil": 1250,
-   "prix_bas_foil": 980,
-   "appariement": "approximatif"
-  }
- },
- {
   "id": "ogn-304-298",
   "code": "OGN-304/298",
   "set": "OGN",
@@ -17149,59 +16929,6 @@
    "moyenne_7j_foil": 56.77,
    "moyenne_1j_foil": 64.71,
    "prix_bas_foil": 27.95,
-   "appariement": "approximatif"
-  }
- },
- {
-  "id": "ogn-304-star-298",
-  "code": "OGN-304*/298",
-  "set": "OGN",
-  "numero": 304,
-  "nom": "Blind Monk",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Calm",
-   "Body"
-  ],
-  "domaines_id": [
-   "calm",
-   "body"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>:rb_energy_1:, :rb_exhaust:: Buff a friendly unit. (If it doesn't have a buff, it gets a +1 :rb_might: buff.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Loiza Chen"
-  ],
-  "tags": [
-   "Lee Sin"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8f4aece187415c84b23481fde374e8f62bee9d5a-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 847510,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847510",
-   "tendance": 454.62,
-   "moyenne_30j": 436.67,
-   "prix_bas": 450,
-   "moyenne_7j": 436.67,
-   "moyenne_1j": 450,
-   "tendance_foil": 1419.69,
-   "moyenne_30j_foil": 1013.83,
-   "moyenne_7j_foil": 1436.57,
-   "moyenne_1j_foil": 1500,
-   "prix_bas_foil": 450,
    "appariement": "approximatif"
   }
  },
@@ -17259,59 +16986,6 @@
   }
  },
  {
-  "id": "ogn-305-star-298",
-  "code": "OGN-305*/298",
-  "set": "OGN",
-  "numero": 305,
-  "nom": "Unforgiven",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Calm",
-   "Chaos"
-  ],
-  "domaines_id": [
-   "calm",
-   "chaos"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>:rb_energy_2:, :rb_exhaust:: Move a friendly unit to or from its base.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Quy Ho"
-  ],
-  "tags": [
-   "Yasuo"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9f4a6e3376aa46927c9b5f3542897f64813f87ef-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 847512,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847512",
-   "tendance": null,
-   "moyenne_30j": null,
-   "prix_bas": 270,
-   "moyenne_7j": null,
-   "moyenne_1j": null,
-   "tendance_foil": 883.12,
-   "moyenne_30j_foil": 802.45,
-   "moyenne_7j_foil": 853.43,
-   "moyenne_1j_foil": 849,
-   "prix_bas_foil": 270,
-   "appariement": "approximatif"
-  }
- },
- {
   "id": "ogn-306-298",
   "code": "OGN-306/298",
   "set": "OGN",
@@ -17361,59 +17035,6 @@
    "moyenne_7j_foil": 57.51,
    "moyenne_1j_foil": 24.95,
    "prix_bas_foil": 24.7,
-   "appariement": "approximatif"
-  }
- },
- {
-  "id": "ogn-306-star-298",
-  "code": "OGN-306*/298",
-  "set": "OGN",
-  "numero": 306,
-  "nom": "Radiant Dawn",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Calm",
-   "Order"
-  ],
-  "domaines_id": [
-   "calm",
-   "order"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>When you stun one or more enemy units, buff a friendly unit. (If it doesn't have a buff, it gets a +1 :rb_might: buff.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Su Ke"
-  ],
-  "tags": [
-   "Leona"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bd526a0f9177aaa9ec575add7d02e72b46520070-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 847514,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847514",
-   "tendance": 349.8,
-   "moyenne_30j": 397.6,
-   "prix_bas": 300,
-   "moyenne_7j": 397.6,
-   "moyenne_1j": 350,
-   "tendance_foil": 691.8,
-   "moyenne_30j_foil": 532.71,
-   "moyenne_7j_foil": 583.75,
-   "moyenne_1j_foil": 920,
-   "prix_bas_foil": 300,
    "appariement": "approximatif"
   }
  },
@@ -17471,59 +17092,6 @@
   }
  },
  {
-  "id": "ogn-307-star-298",
-  "code": "OGN-307*/298",
-  "set": "OGN",
-  "numero": 307,
-  "nom": "Swift Scout",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Mind",
-   "Chaos"
-  ],
-  "domaines_id": [
-   "mind",
-   "chaos"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>You may pay :rb_energy_1: to hide a card with [Hidden] instead of :rb_rune_rainbow:.<br />:rb_energy_1:, :rb_exhaust:: Put a Teemo unit you own into your hand from your Champion Zone or the board.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Jordan Yoon"
-  ],
-  "tags": [
-   "Teemo"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f19125ee6e636db4430c632315241d17cdb9d232-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 847516,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847516",
-   "tendance": 375.32,
-   "moyenne_30j": 405,
-   "prix_bas": 450,
-   "moyenne_7j": 405,
-   "moyenne_1j": 420,
-   "tendance_foil": 1919.47,
-   "moyenne_30j_foil": 1118.96,
-   "moyenne_7j_foil": 1912.85,
-   "moyenne_1j_foil": 1250,
-   "prix_bas_foil": 450,
-   "appariement": "approximatif"
-  }
- },
- {
   "id": "ogn-308-298",
   "code": "OGN-308/298",
   "set": "OGN",
@@ -17573,59 +17141,6 @@
    "moyenne_7j_foil": 67.97,
    "moyenne_1j_foil": 64.96,
    "prix_bas_foil": 38.99,
-   "appariement": "approximatif"
-  }
- },
- {
-  "id": "ogn-308-star-298",
-  "code": "OGN-308*/298",
-  "set": "OGN",
-  "numero": 308,
-  "nom": "Herald of the Arcane",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Mind",
-   "Order"
-  ],
-  "domaines_id": [
-   "mind",
-   "order"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>:rb_energy_1:, :rb_exhaust:: Play a 1 :rb_might: Recruit unit token.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Rudy Siswanto"
-  ],
-  "tags": [
-   "Viktor"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e345a5fc347e6a5835f2afa33492058fdbfcb169-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 847518,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847518",
-   "tendance": null,
-   "moyenne_30j": null,
-   "prix_bas": 300,
-   "moyenne_7j": null,
-   "moyenne_1j": null,
-   "tendance_foil": 542.64,
-   "moyenne_30j_foil": 653.77,
-   "moyenne_7j_foil": 551.41,
-   "moyenne_1j_foil": 850,
-   "prix_bas_foil": 300,
    "appariement": "approximatif"
   }
  },
@@ -17683,59 +17198,6 @@
   }
  },
  {
-  "id": "ogn-309-star-298",
-  "code": "OGN-309*/298",
-  "set": "OGN",
-  "numero": 309,
-  "nom": "Bounty Hunter",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Body",
-   "Chaos"
-  ],
-  "domaines_id": [
-   "body",
-   "chaos"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>:rb_exhaust:: Give a unit [Ganking] this turn. (It can move from battlefield to battlefield.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Mindy Kang"
-  ],
-  "tags": [
-   "Miss Fortune"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2079fc05334384c1263864cc4143220dd6caa3e6-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 847520,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847520",
-   "tendance": 495.83,
-   "moyenne_30j": 485,
-   "prix_bas": 350,
-   "moyenne_7j": 485,
-   "moyenne_1j": 490,
-   "tendance_foil": 1432.14,
-   "moyenne_30j_foil": 1375.93,
-   "moyenne_7j_foil": 1678.78,
-   "moyenne_1j_foil": 424,
-   "prix_bas_foil": 350,
-   "appariement": "approximatif"
-  }
- },
- {
   "id": "ogn-310-298",
   "code": "OGN-310/298",
   "set": "OGN",
@@ -17789,6 +17251,589 @@
   }
  },
  {
+  "id": "ogn-299-star-298",
+  "code": "OGN-299*/298",
+  "set": "OGN",
+  "numero": 299,
+  "nom": "Daughter of the Void",
+  "sous_titre": null,
+  "type": [
+   "Légende"
+  ],
+  "super_type": [],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Fury",
+   "Mind"
+  ],
+  "domaines_id": [
+   "fury",
+   "mind"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>:rb_exhaust:: [Reaction] — [Add] :rb_rune_rainbow:. Use only to play spells. (Abilities that add resources can't be reacted to.)</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Jason Chan"
+  ],
+  "tags": [
+   "Kai'Sa"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7f1a3d58b29fbe64e6749cb434b27f1683af44c9-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "signature",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847500,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847500",
+   "tendance": 1100,
+   "moyenne_30j": 1100,
+   "prix_bas": 750,
+   "moyenne_7j": 1100,
+   "moyenne_1j": 1100,
+   "tendance_foil": 2899.67,
+   "moyenne_30j_foil": 2120.36,
+   "moyenne_7j_foil": 1933.26,
+   "moyenne_1j_foil": 3800,
+   "prix_bas_foil": 750,
+   "appariement": "approximatif"
+  }
+ },
+ {
+  "id": "ogn-300-star-298",
+  "code": "OGN-300*/298",
+  "set": "OGN",
+  "numero": 300,
+  "nom": "Relentless Storm",
+  "sous_titre": null,
+  "type": [
+   "Légende"
+  ],
+  "super_type": [],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Fury",
+   "Body"
+  ],
+  "domaines_id": [
+   "fury",
+   "body"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>When you play a [Mighty] unit, you may exhaust me to channel 1 rune exhausted. (A unit is Mighty while it has 5+ :rb_might:.)</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Alex Flores"
+  ],
+  "tags": [
+   "Volibear"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8375b4e6a06cb631411f2483b8f327a5c399531e-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "signature",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847502,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847502",
+   "tendance": 549.99,
+   "moyenne_30j": 549.99,
+   "prix_bas": 264.99,
+   "moyenne_7j": 549.99,
+   "moyenne_1j": 549.99,
+   "tendance_foil": 729.58,
+   "moyenne_30j_foil": 566.69,
+   "moyenne_7j_foil": 643.75,
+   "moyenne_1j_foil": 615,
+   "prix_bas_foil": 264.99,
+   "appariement": "approximatif"
+  }
+ },
+ {
+  "id": "ogn-301-star-298",
+  "code": "OGN-301*/298",
+  "set": "OGN",
+  "numero": 301,
+  "nom": "Loose Cannon",
+  "sous_titre": null,
+  "type": [
+   "Légende"
+  ],
+  "super_type": [],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Fury",
+   "Chaos"
+  ],
+  "domaines_id": [
+   "fury",
+   "chaos"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>At start of your Beginning Phase, draw 1 if you have one or fewer cards in your hand.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Sean Yang"
+  ],
+  "tags": [
+   "Jinx"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f59922f26e859d4d55665cdea31dc4486a51f8f9-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "signature",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847504,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847504",
+   "tendance": 564.01,
+   "moyenne_30j": 630.83,
+   "prix_bas": 300,
+   "moyenne_7j": 630.83,
+   "moyenne_1j": 575,
+   "tendance_foil": 1909.19,
+   "moyenne_30j_foil": 1460.54,
+   "moyenne_7j_foil": 1982,
+   "moyenne_1j_foil": 1300,
+   "prix_bas_foil": 300,
+   "appariement": "approximatif"
+  }
+ },
+ {
+  "id": "ogn-302-star-298",
+  "code": "OGN-302*/298",
+  "set": "OGN",
+  "numero": 302,
+  "nom": "Hand of Noxus",
+  "sous_titre": null,
+  "type": [
+   "Légende"
+  ],
+  "super_type": [],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Fury",
+   "Order"
+  ],
+  "domaines_id": [
+   "fury",
+   "order"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>:rb_exhaust:: [Reaction], [Legion] — [Add] :rb_energy_1:. (Abilities that add resources can't be reacted to. Get the effect if you've played a card this turn.)</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Peter Kim"
+  ],
+  "tags": [
+   "Darius"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/31f3c975c6f5693f6567b0ebdb66bd4dd92d730b-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "signature",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847506,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847506",
+   "tendance": 325,
+   "moyenne_30j": 318,
+   "prix_bas": 170,
+   "moyenne_7j": 318,
+   "moyenne_1j": 325,
+   "tendance_foil": 431.91,
+   "moyenne_30j_foil": 412.5,
+   "moyenne_7j_foil": 418.14,
+   "moyenne_1j_foil": 360,
+   "prix_bas_foil": 170,
+   "appariement": "approximatif"
+  }
+ },
+ {
+  "id": "ogn-303-star-298",
+  "code": "OGN-303*/298",
+  "set": "OGN",
+  "numero": 303,
+  "nom": "Nine-Tailed Fox",
+  "sous_titre": null,
+  "type": [
+   "Légende"
+  ],
+  "super_type": [],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Calm",
+   "Mind"
+  ],
+  "domaines_id": [
+   "calm",
+   "mind"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>When an enemy unit attacks a battlefield you control, give it -1 :rb_might: this turn, to a minimum of 1 :rb_might:.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Airi Pan"
+  ],
+  "tags": [
+   "Ahri"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d86f84496bd22127c2a27cafed1cdd43a33e426a-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "signature",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847508,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847508",
+   "tendance": null,
+   "moyenne_30j": null,
+   "prix_bas": 980,
+   "moyenne_7j": null,
+   "moyenne_1j": null,
+   "tendance_foil": 2572.24,
+   "moyenne_30j_foil": 2548.67,
+   "moyenne_7j_foil": 2958,
+   "moyenne_1j_foil": 1250,
+   "prix_bas_foil": 980,
+   "appariement": "approximatif"
+  }
+ },
+ {
+  "id": "ogn-304-star-298",
+  "code": "OGN-304*/298",
+  "set": "OGN",
+  "numero": 304,
+  "nom": "Blind Monk",
+  "sous_titre": null,
+  "type": [
+   "Légende"
+  ],
+  "super_type": [],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Calm",
+   "Body"
+  ],
+  "domaines_id": [
+   "calm",
+   "body"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>:rb_energy_1:, :rb_exhaust:: Buff a friendly unit. (If it doesn't have a buff, it gets a +1 :rb_might: buff.)</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Loiza Chen"
+  ],
+  "tags": [
+   "Lee Sin"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8f4aece187415c84b23481fde374e8f62bee9d5a-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "signature",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847510,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847510",
+   "tendance": 454.62,
+   "moyenne_30j": 436.67,
+   "prix_bas": 450,
+   "moyenne_7j": 436.67,
+   "moyenne_1j": 450,
+   "tendance_foil": 1419.69,
+   "moyenne_30j_foil": 1013.83,
+   "moyenne_7j_foil": 1436.57,
+   "moyenne_1j_foil": 1500,
+   "prix_bas_foil": 450,
+   "appariement": "approximatif"
+  }
+ },
+ {
+  "id": "ogn-305-star-298",
+  "code": "OGN-305*/298",
+  "set": "OGN",
+  "numero": 305,
+  "nom": "Unforgiven",
+  "sous_titre": null,
+  "type": [
+   "Légende"
+  ],
+  "super_type": [],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Calm",
+   "Chaos"
+  ],
+  "domaines_id": [
+   "calm",
+   "chaos"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>:rb_energy_2:, :rb_exhaust:: Move a friendly unit to or from its base.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Quy Ho"
+  ],
+  "tags": [
+   "Yasuo"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9f4a6e3376aa46927c9b5f3542897f64813f87ef-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "signature",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847512,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847512",
+   "tendance": null,
+   "moyenne_30j": null,
+   "prix_bas": 270,
+   "moyenne_7j": null,
+   "moyenne_1j": null,
+   "tendance_foil": 883.12,
+   "moyenne_30j_foil": 802.45,
+   "moyenne_7j_foil": 853.43,
+   "moyenne_1j_foil": 849,
+   "prix_bas_foil": 270,
+   "appariement": "approximatif"
+  }
+ },
+ {
+  "id": "ogn-306-star-298",
+  "code": "OGN-306*/298",
+  "set": "OGN",
+  "numero": 306,
+  "nom": "Radiant Dawn",
+  "sous_titre": null,
+  "type": [
+   "Légende"
+  ],
+  "super_type": [],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Calm",
+   "Order"
+  ],
+  "domaines_id": [
+   "calm",
+   "order"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>When you stun one or more enemy units, buff a friendly unit. (If it doesn't have a buff, it gets a +1 :rb_might: buff.)</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Su Ke"
+  ],
+  "tags": [
+   "Leona"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bd526a0f9177aaa9ec575add7d02e72b46520070-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "signature",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847514,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847514",
+   "tendance": 349.8,
+   "moyenne_30j": 397.6,
+   "prix_bas": 300,
+   "moyenne_7j": 397.6,
+   "moyenne_1j": 350,
+   "tendance_foil": 691.8,
+   "moyenne_30j_foil": 532.71,
+   "moyenne_7j_foil": 583.75,
+   "moyenne_1j_foil": 920,
+   "prix_bas_foil": 300,
+   "appariement": "approximatif"
+  }
+ },
+ {
+  "id": "ogn-307-star-298",
+  "code": "OGN-307*/298",
+  "set": "OGN",
+  "numero": 307,
+  "nom": "Swift Scout",
+  "sous_titre": null,
+  "type": [
+   "Légende"
+  ],
+  "super_type": [],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Mind",
+   "Chaos"
+  ],
+  "domaines_id": [
+   "mind",
+   "chaos"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>You may pay :rb_energy_1: to hide a card with [Hidden] instead of :rb_rune_rainbow:.<br />:rb_energy_1:, :rb_exhaust:: Put a Teemo unit you own into your hand from your Champion Zone or the board.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Jordan Yoon"
+  ],
+  "tags": [
+   "Teemo"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f19125ee6e636db4430c632315241d17cdb9d232-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "signature",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847516,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847516",
+   "tendance": 375.32,
+   "moyenne_30j": 405,
+   "prix_bas": 450,
+   "moyenne_7j": 405,
+   "moyenne_1j": 420,
+   "tendance_foil": 1919.47,
+   "moyenne_30j_foil": 1118.96,
+   "moyenne_7j_foil": 1912.85,
+   "moyenne_1j_foil": 1250,
+   "prix_bas_foil": 450,
+   "appariement": "approximatif"
+  }
+ },
+ {
+  "id": "ogn-308-star-298",
+  "code": "OGN-308*/298",
+  "set": "OGN",
+  "numero": 308,
+  "nom": "Herald of the Arcane",
+  "sous_titre": null,
+  "type": [
+   "Légende"
+  ],
+  "super_type": [],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Mind",
+   "Order"
+  ],
+  "domaines_id": [
+   "mind",
+   "order"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>:rb_energy_1:, :rb_exhaust:: Play a 1 :rb_might: Recruit unit token.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Rudy Siswanto"
+  ],
+  "tags": [
+   "Viktor"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e345a5fc347e6a5835f2afa33492058fdbfcb169-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "signature",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847518,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847518",
+   "tendance": null,
+   "moyenne_30j": null,
+   "prix_bas": 300,
+   "moyenne_7j": null,
+   "moyenne_1j": null,
+   "tendance_foil": 542.64,
+   "moyenne_30j_foil": 653.77,
+   "moyenne_7j_foil": 551.41,
+   "moyenne_1j_foil": 850,
+   "prix_bas_foil": 300,
+   "appariement": "approximatif"
+  }
+ },
+ {
+  "id": "ogn-309-star-298",
+  "code": "OGN-309*/298",
+  "set": "OGN",
+  "numero": 309,
+  "nom": "Bounty Hunter",
+  "sous_titre": null,
+  "type": [
+   "Légende"
+  ],
+  "super_type": [],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Body",
+   "Chaos"
+  ],
+  "domaines_id": [
+   "body",
+   "chaos"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>:rb_exhaust:: Give a unit [Ganking] this turn. (It can move from battlefield to battlefield.)</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Mindy Kang"
+  ],
+  "tags": [
+   "Miss Fortune"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2079fc05334384c1263864cc4143220dd6caa3e6-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "signature",
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 847520,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847520",
+   "tendance": 495.83,
+   "moyenne_30j": 485,
+   "prix_bas": 350,
+   "moyenne_7j": 485,
+   "moyenne_1j": 490,
+   "tendance_foil": 1432.14,
+   "moyenne_30j_foil": 1375.93,
+   "moyenne_7j_foil": 1678.78,
+   "moyenne_1j_foil": 424,
+   "prix_bas_foil": 350,
+   "appariement": "approximatif"
+  }
+ },
+ {
   "id": "ogn-310-star-298",
   "code": "OGN-310*/298",
   "set": "OGN",
@@ -17823,7 +17868,7 @@
   ],
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6e8efcd343dfd37d9d108243a86c2a5a6412f698-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
-  "variante": "hors-série",
+  "variante": "signature",
   "source": "galerie officielle",
   "prix": {
    "id_produit": 847522,
@@ -17842,490 +17887,7 @@
   }
  },
  {
-  "id": "ogn-299*-298",
-  "code": "OGN-299*-298",
-  "set": "OGN",
-  "numero": 299,
-  "nom": "Kai'Sa - Daughter of the Void (Signature)",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Fury",
-   "Mind"
-  ],
-  "domaines_id": [
-   "fury",
-   "mind"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>:rb_exhaust:: [Reaction] — [Add] :rb_rune_rainbow:. Use only to play spells. (Abilities that add resources can't be reacted to.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Jason Chan"
-  ],
-  "tags": [
-   "Kai'Sa"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ae8e68af43400f61f7391c0a6ee339fd718a7540-1488x2078.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 653094
- },
- {
-  "id": "ogn-300*-298",
-  "code": "OGN-300*-298",
-  "set": "OGN",
-  "numero": 300,
-  "nom": "Volibear - Relentless Storm (Signature)",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Fury",
-   "Body"
-  ],
-  "domaines_id": [
-   "fury",
-   "body"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>When you play a [Mighty] unit, you may exhaust me to channel 1 rune exhausted. (A unit is Mighty while it has 5+ :rb_might:.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Alex Flores"
-  ],
-  "tags": [
-   "Volibear"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d5a629ce373a6add09bfacc4b584e509c6332334-1488x2078.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 653096
- },
- {
-  "id": "ogn-301*-298",
-  "code": "OGN-301*-298",
-  "set": "OGN",
-  "numero": 301,
-  "nom": "Jinx - Loose Cannon (Signature)",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Fury",
-   "Chaos"
-  ],
-  "domaines_id": [
-   "fury",
-   "chaos"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>At start of your Beginning Phase, draw 1 if you have one or fewer cards in your hand.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Sean Yang"
-  ],
-  "tags": [
-   "Jinx"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/30bed82f66ce9e4eae260d029d92c9d8cb1588ab-1488x2078.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 653098
- },
- {
-  "id": "ogn-302*-298",
-  "code": "OGN-302*-298",
-  "set": "OGN",
-  "numero": 302,
-  "nom": "Darius - Hand of Noxus (Signature)",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Fury",
-   "Order"
-  ],
-  "domaines_id": [
-   "fury",
-   "order"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>:rb_exhaust:: [Reaction], [Legion] — [Add] :rb_energy_1:. (Abilities that add resources can't be reacted to. Get the effect if you've played a card this turn.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Peter Kim"
-  ],
-  "tags": [
-   "Darius"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/31f3c975c6f5693f6567b0ebdb66bd4dd92d730b-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 653100
- },
- {
-  "id": "ogn-303*-298",
-  "code": "OGN-303*-298",
-  "set": "OGN",
-  "numero": 303,
-  "nom": "Ahri - Nine-Tailed Fox (Signature)",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Calm",
-   "Mind"
-  ],
-  "domaines_id": [
-   "calm",
-   "mind"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>When an enemy unit attacks a battlefield you control, give it -1 :rb_might: this turn, to a minimum of 1 :rb_might:.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Airi Pan"
-  ],
-  "tags": [
-   "Ahri"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e5fe571a8f09c0a9e76345ec32b446480f54617c-1488x2078.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 653102,
-  "prix": {
-   "id_produit": 907588,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=907588",
-   "tendance": null,
-   "moyenne_30j": null,
-   "prix_bas": null,
-   "moyenne_7j": null,
-   "moyenne_1j": null,
-   "tendance_foil": 6850,
-   "moyenne_30j_foil": 6850,
-   "moyenne_7j_foil": 6850,
-   "moyenne_1j_foil": 6850,
-   "prix_bas_foil": null,
-   "appariement": "approximatif"
-  }
- },
- {
-  "id": "ogn-304*-298",
-  "code": "OGN-304*-298",
-  "set": "OGN",
-  "numero": 304,
-  "nom": "Lee Sin - Blind Monk (Signature)",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Calm",
-   "Body"
-  ],
-  "domaines_id": [
-   "calm",
-   "body"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>:rb_energy_1:, :rb_exhaust:: Buff a friendly unit. (If it doesn't have a buff, it gets a +1 :rb_might: buff.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Loiza Chen"
-  ],
-  "tags": [
-   "Lee Sin"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b4dfd543b1cfcdefba4568fe78146e0d6e46add7-1488x2078.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 653104
- },
- {
-  "id": "ogn-305*-298",
-  "code": "OGN-305*-298",
-  "set": "OGN",
-  "numero": 305,
-  "nom": "Yasuo - Unforgiven (Signature)",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Calm",
-   "Chaos"
-  ],
-  "domaines_id": [
-   "calm",
-   "chaos"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>:rb_energy_2:, :rb_exhaust:: Move a friendly unit to or from its base.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Quy Ho"
-  ],
-  "tags": [
-   "Yasuo"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6a06599a299b15175984c1e38d27a3be21258fbe-1488x2078.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 653106
- },
- {
-  "id": "ogn-306*-298",
-  "code": "OGN-306*-298",
-  "set": "OGN",
-  "numero": 306,
-  "nom": "Leona - Radiant Dawn (Signature)",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Calm",
-   "Order"
-  ],
-  "domaines_id": [
-   "calm",
-   "order"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>When you stun one or more enemy units, buff a friendly unit. (If it doesn't have a buff, it gets a +1 :rb_might: buff.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Su Ke"
-  ],
-  "tags": [
-   "Leona"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bd526a0f9177aaa9ec575add7d02e72b46520070-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 653108
- },
- {
-  "id": "ogn-307*-298",
-  "code": "OGN-307*-298",
-  "set": "OGN",
-  "numero": 307,
-  "nom": "Teemo - Swift Scout (Signature)",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Mind",
-   "Chaos"
-  ],
-  "domaines_id": [
-   "mind",
-   "chaos"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>You may pay :rb_energy_1: to hide a card with [Hidden] instead of :rb_rune_rainbow:.<br />:rb_energy_1:, :rb_exhaust:: Put a Teemo unit you own into your hand from your Champion Zone or the board.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Jordan Yoon"
-  ],
-  "tags": [
-   "Teemo"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4fd9e82cbd96010e2556430970d433022b541a51-1488x2078.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 653110
- },
- {
-  "id": "ogn-308*-298",
-  "code": "OGN-308*-298",
-  "set": "OGN",
-  "numero": 308,
-  "nom": "Viktor - Herald of the Arcane (Signature)",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Mind",
-   "Order"
-  ],
-  "domaines_id": [
-   "mind",
-   "order"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>:rb_energy_1:, :rb_exhaust:: Play a 1 :rb_might: Recruit unit token.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Rudy Siswanto"
-  ],
-  "tags": [
-   "Viktor"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e345a5fc347e6a5835f2afa33492058fdbfcb169-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 653112
- },
- {
-  "id": "ogn-309*-298",
-  "code": "OGN-309*-298",
-  "set": "OGN",
-  "numero": 309,
-  "nom": "Miss Fortune - Bounty Hunter (Signature)",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Body",
-   "Chaos"
-  ],
-  "domaines_id": [
-   "body",
-   "chaos"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>:rb_exhaust:: Give a unit [Ganking] this turn. (It can move from battlefield to battlefield.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Mindy Kang"
-  ],
-  "tags": [
-   "Miss Fortune"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/37153cce7f58b2fceb28ea9ff91deb0411f849e2-1488x2078.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 653114
- },
- {
-  "id": "ogn-310*-298",
-  "code": "OGN-310*-298",
-  "set": "OGN",
-  "numero": 310,
-  "nom": "Sett - The Boss (Signature)",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Body",
-   "Order"
-  ],
-  "domaines_id": [
-   "body",
-   "order"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>When a buffed unit you control would die, you may pay :rb_rune_rainbow: and exhaust me to spend its buff and recall it exhausted instead. (Send it to base. This isn't a move.)<br />When you conquer, ready me.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Gem Lim"
-  ],
-  "tags": [
-   "Sett"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6e8efcd343dfd37d9d108243a86c2a5a6412f698-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 653116
- },
- {
-  "id": "cm-916878",
+  "id": "cm-907588",
   "code": "OGN-001",
   "set": "OGN",
   "numero": 1,
@@ -18364,6 +17926,61 @@
   "tcgplayer_id": 662891,
   "image_exacte": true,
   "prix": {
+   "id_produit": 907588,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=907588",
+   "tendance": null,
+   "moyenne_30j": null,
+   "prix_bas": null,
+   "moyenne_7j": null,
+   "moyenne_1j": null,
+   "tendance_foil": 6850,
+   "moyenne_30j_foil": 6850,
+   "moyenne_7j_foil": 6850,
+   "moyenne_1j_foil": 6850,
+   "prix_bas_foil": null
+  },
+  "image_source": "tcgplayer"
+ },
+ {
+  "id": "cm-916878",
+  "code": "OGN-002",
+  "set": "OGN",
+  "numero": 2,
+  "nom": "Ahri, Nine-Tailed Fox",
+  "sous_titre": null,
+  "type": [
+   "Légende"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Promo",
+  "rarete_id": "promo",
+  "domaines": [
+   "Calm",
+   "Mind"
+  ],
+  "domaines_id": [
+   "calm",
+   "mind"
+  ],
+  "energie": null,
+  "puissance": null,
+  "power": null,
+  "bonus_puissance": null,
+  "texte": "<p>When an enemy unit attacks a battlefield you control, give it -1 :rb_might: this turn, to a minimum of 1 :rb_might:.</p>",
+  "effet": null,
+  "illustrateurs": [],
+  "tags": [
+   "Ahri"
+  ],
+  "image": "https://tcgplayer-cdn.tcgplayer.com/product/653102_in_1000x1000.jpg",
+  "orientation": "portrait",
+  "variante": "autre version",
+  "source": "cardmarket",
+  "tcgplayer_id": 662891,
+  "image_exacte": true,
+  "prix": {
    "id_produit": 916878,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=916878",
    "tendance": null,
@@ -18380,172 +17997,10 @@
   "image_source": "tcgplayer"
  },
  {
-  "id": "cm-847471",
-  "code": "OGN-002",
-  "set": "OGN",
-  "numero": 2,
-  "nom": "Recruit",
-  "sous_titre": null,
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Token"
-  ],
-  "rarete": "Commun",
-  "rarete_id": "common",
-  "domaines": [
-   "Sans couleur"
-  ],
-  "domaines_id": [
-   "colorless"
-  ],
-  "energie": null,
-  "puissance": 1,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": null,
-  "effet": null,
-  "illustrateurs": [
-   "Six More Vodka"
-  ],
-  "tags": [
-   "Recruit"
-  ],
-  "image": null,
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "prix": {
-   "id_produit": 847471,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847471",
-   "tendance": 0.05,
-   "moyenne_30j": 0.06,
-   "prix_bas": 0.02,
-   "moyenne_7j": 0.06,
-   "moyenne_1j": 0.11,
-   "tendance_foil": 0.08,
-   "moyenne_30j_foil": 0.27,
-   "moyenne_7j_foil": 0.27,
-   "moyenne_1j_foil": 0.02,
-   "prix_bas_foil": null
-  },
-  "image_exacte": false,
-  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/08b9ccf225fc2ae9eb9b5668e5361b09789210ee-744x1039.png?accountingTag=RB"
- },
- {
-  "id": "cm-847472",
+  "id": "cm-847547",
   "code": "OGN-003",
   "set": "OGN",
   "numero": 3,
-  "nom": "Recruit",
-  "sous_titre": null,
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Token"
-  ],
-  "rarete": "Commun",
-  "rarete_id": "common",
-  "domaines": [
-   "Sans couleur"
-  ],
-  "domaines_id": [
-   "colorless"
-  ],
-  "energie": null,
-  "puissance": 1,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": null,
-  "effet": null,
-  "illustrateurs": [
-   "Six More Vodka"
-  ],
-  "tags": [
-   "Recruit"
-  ],
-  "image": null,
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "prix": {
-   "id_produit": 847472,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847472",
-   "tendance": 0.1,
-   "moyenne_30j": 0.08,
-   "prix_bas": 0.02,
-   "moyenne_7j": 0.09,
-   "moyenne_1j": 0.2,
-   "tendance_foil": 0.25,
-   "moyenne_30j_foil": 0.23,
-   "moyenne_7j_foil": 0.23,
-   "moyenne_1j_foil": 0.25,
-   "prix_bas_foil": null
-  },
-  "image_exacte": false,
-  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/08b9ccf225fc2ae9eb9b5668e5361b09789210ee-744x1039.png?accountingTag=RB"
- },
- {
-  "id": "cm-847473",
-  "code": "OGN-004",
-  "set": "OGN",
-  "numero": 4,
-  "nom": "Recruit",
-  "sous_titre": null,
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Token"
-  ],
-  "rarete": "Commun",
-  "rarete_id": "common",
-  "domaines": [
-   "Sans couleur"
-  ],
-  "domaines_id": [
-   "colorless"
-  ],
-  "energie": null,
-  "puissance": 1,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": null,
-  "effet": null,
-  "illustrateurs": [
-   "Six More Vodka"
-  ],
-  "tags": [
-   "Recruit"
-  ],
-  "image": null,
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "prix": {
-   "id_produit": 847473,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=847473",
-   "tendance": 0.08,
-   "moyenne_30j": 0.07,
-   "prix_bas": 0.02,
-   "moyenne_7j": 0.07,
-   "moyenne_1j": 0.2,
-   "tendance_foil": 0.25,
-   "moyenne_30j_foil": 0.2,
-   "moyenne_7j_foil": 0.2,
-   "moyenne_1j_foil": 0.25,
-   "prix_bas_foil": null
-  },
-  "image_exacte": false,
-  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/08b9ccf225fc2ae9eb9b5668e5361b09789210ee-744x1039.png?accountingTag=RB"
- },
- {
-  "id": "cm-847547",
-  "code": "OGN-005",
-  "set": "OGN",
-  "numero": 5,
   "nom": "Buff",
   "sous_titre": null,
   "type": [],

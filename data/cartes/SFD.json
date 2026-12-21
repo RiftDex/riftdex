@@ -2724,60 +2724,6 @@
   }
  },
  {
-  "id": "sfd-054-221",
-  "code": "SFD-054/221",
-  "set": "SFD",
-  "numero": 54,
-  "nom": "Jax",
-  "sous_titre": "Unmatched",
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Rare",
-  "rarete_id": "rare",
-  "domaines": [
-   "Calm"
-  ],
-  "domaines_id": [
-   "calm"
-  ],
-  "energie": 5,
-  "puissance": 5,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>[Deflect] (Opponents must pay :rb_rune_rainbow: to choose me with a spell or ability.)<br />Each Equipment in your hand has [Quick-Draw]. (It gains [Reaction]. When you play it, attach it to a unit you control.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Envar Studio"
-  ],
-  "tags": [
-   "Jax",
-   "Icathia"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3d425589c74dbff818fa09db134fdd8bb7136420-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "standard",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 866782,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=866782",
-   "tendance": 2.28,
-   "moyenne_30j": 2.08,
-   "prix_bas": 0.5,
-   "moyenne_7j": 2.08,
-   "moyenne_1j": 2.49,
-   "tendance_foil": 1.65,
-   "moyenne_30j_foil": 1.55,
-   "moyenne_7j_foil": 1.47,
-   "moyenne_1j_foil": 1.89,
-   "prix_bas_foil": 0.5,
-   "appariement": "approximatif"
-  }
- },
- {
   "id": "sfd-055-221",
   "code": "SFD-055/221",
   "set": "SFD",
@@ -11244,7 +11190,21 @@
   "source": "tcgplayer",
   "tcgplayer_id": 678183,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/12bcd0cde5d9ff4640e82945001e9fef863530f1-744x1039.png?accountingTag=RB",
-  "image_exacte": false
+  "image_exacte": false,
+  "prix": {
+   "id_produit": 872478,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=872478",
+   "tendance": 0.06,
+   "moyenne_30j": 0.09,
+   "prix_bas": 0.02,
+   "moyenne_7j": 0.08,
+   "moyenne_1j": 0.04,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
  },
  {
   "id": "sfd-r02",
@@ -11281,7 +11241,21 @@
   "source": "tcgplayer",
   "tcgplayer_id": 678181,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0a0e8c3d16c2595e2f8efcc2b1466226539b506c-744x1039.png?accountingTag=RB",
-  "image_exacte": false
+  "image_exacte": false,
+  "prix": {
+   "id_produit": 872479,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=872479",
+   "tendance": 0.11,
+   "moyenne_30j": 0.08,
+   "prix_bas": 0.02,
+   "moyenne_7j": 0.1,
+   "moyenne_1j": 0.04,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
  },
  {
   "id": "cm-871893",
@@ -11369,7 +11343,21 @@
   "source": "tcgplayer",
   "tcgplayer_id": 678185,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f99aa4874baaebd2e81798c8a3aa01c5900f6d30-744x1039.png?accountingTag=RB",
-  "image_exacte": false
+  "image_exacte": false,
+  "prix": {
+   "id_produit": 872480,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=872480",
+   "tendance": 0.1,
+   "moyenne_30j": 0.1,
+   "prix_bas": 0.02,
+   "moyenne_7j": 0.11,
+   "moyenne_1j": 0.04,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
  },
  {
   "id": "sfd-t03",
@@ -11456,7 +11444,21 @@
   "source": "tcgplayer",
   "tcgplayer_id": 678180,
   "image_exacte": true,
-  "image_source": "tcgplayer"
+  "image_source": "tcgplayer",
+  "prix": {
+   "id_produit": 872481,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=872481",
+   "tendance": 0.05,
+   "moyenne_30j": 0.07,
+   "prix_bas": 0.02,
+   "moyenne_7j": 0.1,
+   "moyenne_1j": 0.04,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
  },
  {
   "id": "cm-871894",
@@ -11544,7 +11546,21 @@
   "source": "tcgplayer",
   "tcgplayer_id": 678182,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/daf23b0deaa5e1a5a5d310b59e9ad25d1bd70363-744x1039.png?accountingTag=RB",
-  "image_exacte": false
+  "image_exacte": false,
+  "prix": {
+   "id_produit": 872482,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=872482",
+   "tendance": 0.09,
+   "moyenne_30j": 0.08,
+   "prix_bas": 0.02,
+   "moyenne_7j": 0.09,
+   "moyenne_1j": 0.04,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
  },
  {
   "id": "sfd-r06",
@@ -11581,7 +11597,21 @@
   "source": "tcgplayer",
   "tcgplayer_id": 678184,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/35ec6fdd2124324bb7052cba31c8c44f2e98f3ae-744x1039.png?accountingTag=RB",
-  "image_exacte": false
+  "image_exacte": false,
+  "prix": {
+   "id_produit": 872483,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=872483",
+   "tendance": 0.1,
+   "moyenne_30j": 0.08,
+   "prix_bas": 0.02,
+   "moyenne_7j": 0.1,
+   "moyenne_1j": 0.04,
+   "tendance_foil": null,
+   "moyenne_30j_foil": null,
+   "moyenne_7j_foil": null,
+   "moyenne_1j_foil": null,
+   "prix_bas_foil": null
+  }
  },
  {
   "id": "cm-871895",
@@ -12098,7 +12128,22 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1d2eae793e415c5f53d7b11c335b5f0ed08c2086-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "hors-série",
-  "source": "galerie officielle"
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 866782,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=866782",
+   "tendance": 2.28,
+   "moyenne_30j": 2.08,
+   "prix_bas": 0.5,
+   "moyenne_7j": 2.08,
+   "moyenne_1j": 2.49,
+   "tendance_foil": 1.65,
+   "moyenne_30j_foil": 1.55,
+   "moyenne_7j_foil": 1.47,
+   "moyenne_1j_foil": 1.89,
+   "prix_bas_foil": 0.5,
+   "appariement": "approximatif"
+  }
  },
  {
   "id": "sfd-057a-221",
@@ -13235,61 +13280,6 @@
   }
  },
  {
-  "id": "sfd-223-star-221",
-  "code": "SFD-223*/221",
-  "set": "SFD",
-  "numero": 223,
-  "nom": "Vayne",
-  "sous_titre": "Hunter",
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Fury"
-  ],
-  "domaines_id": [
-   "fury"
-  ],
-  "energie": 4,
-  "puissance": 2,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>[Assault 3] (+3 :rb_might: while I'm an attacker.)<br />If an opponent controls a battlefield, I enter ready.<br />When I conquer, you may pay :rb_energy_1: to return me to my owner's hand.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "John Kafka"
-  ],
-  "tags": [
-   "Vayne",
-   "Demacia",
-   "Sentinel"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/75f9eac062e43105ee602b6050fe230fb8d2dce5-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 867002,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867002",
-   "tendance": null,
-   "moyenne_30j": null,
-   "prix_bas": 449.95,
-   "moyenne_7j": null,
-   "moyenne_1j": null,
-   "tendance_foil": 1676.37,
-   "moyenne_30j_foil": 897.19,
-   "moyenne_7j_foil": 1376.25,
-   "moyenne_1j_foil": 500,
-   "prix_bas_foil": 449.95,
-   "appariement": "approximatif"
-  }
- },
- {
   "id": "sfd-224-221",
   "code": "SFD-224/221",
   "set": "SFD",
@@ -13344,60 +13334,6 @@
   }
  },
  {
-  "id": "sfd-224-star-221",
-  "code": "SFD-224*/221",
-  "set": "SFD",
-  "numero": 224,
-  "nom": "Aphelios",
-  "sous_titre": "Exalted",
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Calm"
-  ],
-  "domaines_id": [
-   "calm"
-  ],
-  "energie": 4,
-  "puissance": 4,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>When you attach an Equipment to me, choose one that hasn't been chosen this turn —</p><ul><li>Ready 2 runes.</li><li>Channel 1 rune exhausted.</li><li>Buff a friendly unit.</li></ul>",
-  "effet": null,
-  "illustrateurs": [
-   "Masaki Hsu"
-  ],
-  "tags": [
-   "Aphelios",
-   "Mount Targon"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/58bb3f7a73a8aa38159cc63439e0483ca2574157-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 867003,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867003",
-   "tendance": 399.99,
-   "moyenne_30j": 317.5,
-   "prix_bas": 279.99,
-   "moyenne_7j": 317.5,
-   "moyenne_1j": 399.99,
-   "tendance_foil": 586.43,
-   "moyenne_30j_foil": 386.79,
-   "moyenne_7j_foil": 404.84,
-   "moyenne_1j_foil": 319.9,
-   "prix_bas_foil": 279.99,
-   "appariement": "approximatif"
-  }
- },
- {
   "id": "sfd-225-221",
   "code": "SFD-225/221",
   "set": "SFD",
@@ -13448,60 +13384,6 @@
    "moyenne_7j_foil": 160.92,
    "moyenne_1j_foil": 146.99,
    "prix_bas_foil": 120,
-   "appariement": "approximatif"
-  }
- },
- {
-  "id": "sfd-225-star-221",
-  "code": "SFD-225*/221",
-  "set": "SFD",
-  "numero": 225,
-  "nom": "Irelia",
-  "sous_titre": "Fervent",
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Calm"
-  ],
-  "domaines_id": [
-   "calm"
-  ],
-  "energie": 5,
-  "puissance": 4,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[Deflect] (Opponents must pay :rb_rune_rainbow: to choose me with a spell or ability.)<br />When you choose or ready me, give me +1 :rb_might: this turn.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Bo Chen"
-  ],
-  "tags": [
-   "Irelia",
-   "Ionia"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e064a9017b5d6bf0e18c4452acfca4ed8c279657-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 867004,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867004",
-   "tendance": null,
-   "moyenne_30j": null,
-   "prix_bas": 649.99,
-   "moyenne_7j": null,
-   "moyenne_1j": null,
-   "tendance_foil": 1334.6,
-   "moyenne_30j_foil": 1212.54,
-   "moyenne_7j_foil": 1384.75,
-   "moyenne_1j_foil": 500,
-   "prix_bas_foil": 649.99,
    "appariement": "approximatif"
   }
  },
@@ -13607,59 +13489,6 @@
   }
  },
  {
-  "id": "sfd-227-star-221",
-  "code": "SFD-227*/221",
-  "set": "SFD",
-  "numero": 227,
-  "nom": "Ahri",
-  "sous_titre": "Inquisitive",
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Mind"
-  ],
-  "domaines_id": [
-   "mind"
-  ],
-  "energie": 3,
-  "puissance": 3,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>When I attack or defend, give an enemy unit here -2 :rb_might: this turn, to a minimum of 1 :rb_might:.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Shawn Tan"
-  ],
-  "tags": [
-   "Ahri"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/608f786c30a7e80db87d3c2d45bc0c26b0840c5e-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 867005,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867005",
-   "tendance": null,
-   "moyenne_30j": null,
-   "prix_bas": 1290,
-   "moyenne_7j": null,
-   "moyenne_1j": null,
-   "tendance_foil": 4802.54,
-   "moyenne_30j_foil": 3027.57,
-   "moyenne_7j_foil": 4170,
-   "moyenne_1j_foil": 1000,
-   "prix_bas_foil": 1290,
-   "appariement": "approximatif"
-  }
- },
- {
   "id": "sfd-228-221",
   "code": "SFD-228/221",
   "set": "SFD",
@@ -13709,59 +13538,6 @@
    "moyenne_7j_foil": 25.98,
    "moyenne_1j_foil": 29.8,
    "prix_bas_foil": 14.4,
-   "appariement": "approximatif"
-  }
- },
- {
-  "id": "sfd-228-star-221",
-  "code": "SFD-228*/221",
-  "set": "SFD",
-  "numero": 228,
-  "nom": "Bard",
-  "sous_titre": "Mercurial",
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Mind"
-  ],
-  "domaines_id": [
-   "mind"
-  ],
-  "energie": 4,
-  "puissance": 4,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>You may exhaust your legend as an additional cost to play me.<br />When you play me, if you paid the additional cost, move any number of your units to an open battlefield.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Felicia Chen"
-  ],
-  "tags": [
-   "Bard"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1b7d48edee47c3eec4e5b554e47359a395777c70-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 867006,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867006",
-   "tendance": null,
-   "moyenne_30j": null,
-   "prix_bas": 200,
-   "moyenne_7j": null,
-   "moyenne_1j": null,
-   "tendance_foil": 473.97,
-   "moyenne_30j_foil": 289.09,
-   "moyenne_7j_foil": 348.99,
-   "moyenne_1j_foil": 439.95,
-   "prix_bas_foil": 200,
    "appariement": "approximatif"
   }
  },
@@ -13868,60 +13644,6 @@
   }
  },
  {
-  "id": "sfd-230-star-221",
-  "code": "SFD-230*/221",
-  "set": "SFD",
-  "numero": 230,
-  "nom": "Teemo",
-  "sous_titre": "Strategist",
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Mind"
-  ],
-  "domaines_id": [
-   "mind"
-  ],
-  "energie": 2,
-  "puissance": 2,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>[Hidden] (Hide now for :rb_rune_rainbow: to react with later for :rb_energy_0:.)<br />When I defend or I'm played from [Hidden], reveal the top 5 cards of your Main Deck. Deal 1 to an enemy unit here for each card with [Hidden], then recycle them.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Mo Yan"
-  ],
-  "tags": [
-   "Yordle",
-   "Teemo"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5e31f0ea037604aa531d84c1d56d26f255210b7c-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 867007,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867007",
-   "tendance": null,
-   "moyenne_30j": null,
-   "prix_bas": 250,
-   "moyenne_7j": null,
-   "moyenne_1j": null,
-   "tendance_foil": 1133.14,
-   "moyenne_30j_foil": 588.99,
-   "moyenne_7j_foil": 860.71,
-   "moyenne_1j_foil": 260,
-   "prix_bas_foil": 250,
-   "appariement": "approximatif"
-  }
- },
- {
   "id": "sfd-231-221",
   "code": "SFD-231/221",
   "set": "SFD",
@@ -14023,59 +13745,6 @@
   }
  },
  {
-  "id": "sfd-232-star-221",
-  "code": "SFD-232*/221",
-  "set": "SFD",
-  "numero": 232,
-  "nom": "Sett",
-  "sous_titre": "Brawler",
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Body"
-  ],
-  "domaines_id": [
-   "body"
-  ],
-  "energie": 5,
-  "puissance": 4,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>When I'm played and when I conquer, buff me. (If I don't have a buff, I get a +1 :rb_might: buff.)<br />Spend my buff: Give me +4 :rb_might: this turn.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Andie Tong"
-  ],
-  "tags": [
-   "Sett"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ea35315d12a86cff8e37fa716c92dc76d9edceb8-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 867008,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867008",
-   "tendance": 350,
-   "moyenne_30j": 350,
-   "prix_bas": 200,
-   "moyenne_7j": 350,
-   "moyenne_1j": 350,
-   "tendance_foil": 488.31,
-   "moyenne_30j_foil": 323.22,
-   "moyenne_7j_foil": 444.99,
-   "moyenne_1j_foil": 479.95,
-   "prix_bas_foil": 200,
-   "appariement": "approximatif"
-  }
- },
- {
   "id": "sfd-233-221",
   "code": "SFD-233/221",
   "set": "SFD",
@@ -14127,61 +13796,6 @@
    "moyenne_7j_foil": 52.79,
    "moyenne_1j_foil": 46.5,
    "prix_bas_foil": 28.99,
-   "appariement": "approximatif"
-  }
- },
- {
-  "id": "sfd-233-star-221",
-  "code": "SFD-233*/221",
-  "set": "SFD",
-  "numero": 233,
-  "nom": "Yone",
-  "sous_titre": "Blademaster",
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Body"
-  ],
-  "domaines_id": [
-   "body"
-  ],
-  "energie": 5,
-  "puissance": 5,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for :rb_rune_rainbow: less, even if it's already attached.)<br />When I conquer an open battlefield, deal damage equal to my Might to an enemy unit in a base.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Anson Tan"
-  ],
-  "tags": [
-   "Yone",
-   "Ionia",
-   "Demon"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8b190a0e419af24797408f0df4c17b48e8d86e5f-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 867009,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867009",
-   "tendance": null,
-   "moyenne_30j": null,
-   "prix_bas": 225,
-   "moyenne_7j": null,
-   "moyenne_1j": null,
-   "tendance_foil": 615.92,
-   "moyenne_30j_foil": 359.52,
-   "moyenne_7j_foil": 486.88,
-   "moyenne_1j_foil": 250,
-   "prix_bas_foil": 225,
    "appariement": "approximatif"
   }
  },
@@ -14287,59 +13901,6 @@
   }
  },
  {
-  "id": "sfd-235-star-221",
-  "code": "SFD-235*/221",
-  "set": "SFD",
-  "numero": 235,
-  "nom": "Yasuo",
-  "sous_titre": "Windrider",
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Chaos"
-  ],
-  "domaines_id": [
-   "chaos"
-  ],
-  "energie": 5,
-  "puissance": 4,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>[Ganking] (I can move from battlefield to battlefield.)<br />The third time I move in a turn, you score 1 point.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Jennifer Wuestling"
-  ],
-  "tags": [
-   "Yasuo"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/40575a59f02c431223ef484edabdf7bd8cb28381-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 867010,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867010",
-   "tendance": null,
-   "moyenne_30j": null,
-   "prix_bas": 200,
-   "moyenne_7j": null,
-   "moyenne_1j": null,
-   "tendance_foil": 576.19,
-   "moyenne_30j_foil": 402.15,
-   "moyenne_7j_foil": 502.86,
-   "moyenne_1j_foil": 500,
-   "prix_bas_foil": 200,
-   "appariement": "approximatif"
-  }
- },
- {
   "id": "sfd-236-221",
   "code": "SFD-236/221",
   "set": "SFD",
@@ -14394,60 +13955,6 @@
   }
  },
  {
-  "id": "sfd-236-star-221",
-  "code": "SFD-236*/221",
-  "set": "SFD",
-  "numero": 236,
-  "nom": "Darius",
-  "sous_titre": "Executioner",
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Order"
-  ],
-  "domaines_id": [
-   "order"
-  ],
-  "energie": 6,
-  "puissance": 6,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>[Legion] — When you play me, ready me. (Get the effect if you've played another card this turn)<br />Other friendly units have +1 :rb_might: here.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Shishizaru"
-  ],
-  "tags": [
-   "Trifarian",
-   "Darius"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/46fc840c17925406d22703b82ad02f5eb2ab62cf-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 867011,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867011",
-   "tendance": null,
-   "moyenne_30j": null,
-   "prix_bas": 143.99,
-   "moyenne_7j": null,
-   "moyenne_1j": null,
-   "tendance_foil": 459,
-   "moyenne_30j_foil": 303.01,
-   "moyenne_7j_foil": 368.62,
-   "moyenne_1j_foil": 330,
-   "prix_bas_foil": 143.99,
-   "appariement": "approximatif"
-  }
- },
- {
   "id": "sfd-237-221",
   "code": "SFD-237/221",
   "set": "SFD",
@@ -14497,59 +14004,6 @@
    "moyenne_7j_foil": 23.85,
    "moyenne_1j_foil": 15.68,
    "prix_bas_foil": 15.63,
-   "appariement": "approximatif"
-  }
- },
- {
-  "id": "sfd-237-star-221",
-  "code": "SFD-237*/221",
-  "set": "SFD",
-  "numero": 237,
-  "nom": "Karma",
-  "sous_titre": "Channeler",
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Order"
-  ],
-  "domaines_id": [
-   "order"
-  ],
-  "energie": 6,
-  "puissance": 6,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>[Vision] (When you play me, look at the top card of your Main Deck. You may recycle it.)<br />When you recycle one or more cards, buff a friendly unit. (If it doesn't have a buff, it gets a +1 :rb_might: buff. Runes aren't cards.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Andres Blanco"
-  ],
-  "tags": [
-   "Karma"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2e2c1cb4016543e3288da2dac3ecc3faf8a98927-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 867012,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867012",
-   "tendance": null,
-   "moyenne_30j": null,
-   "prix_bas": 169.95,
-   "moyenne_7j": null,
-   "moyenne_1j": null,
-   "tendance_foil": 335.06,
-   "moyenne_30j_foil": 263.49,
-   "moyenne_7j_foil": 269.28,
-   "moyenne_1j_foil": 379.95,
-   "prix_bas_foil": 169.95,
    "appariement": "approximatif"
   }
  },
@@ -14652,60 +14106,6 @@
    "moyenne_7j_foil": 74.19,
    "moyenne_1j_foil": 60,
    "prix_bas_foil": 40,
-   "appariement": "approximatif"
-  }
- },
- {
-  "id": "sfd-239-star-221",
-  "code": "SFD-239*/221",
-  "set": "SFD",
-  "numero": 239,
-  "nom": "Soraka",
-  "sous_titre": "Wanderer",
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Showcase",
-  "rarete_id": "showcase",
-  "domaines": [
-   "Order"
-  ],
-  "domaines_id": [
-   "order"
-  ],
-  "energie": 4,
-  "puissance": 4,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>I must be assigned combat damage last.<br />If another unit you control here would die, if it has less Might than me, instead heal it, exhaust it, and recall it. (Send it to base. This isn't a move.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Loiza Chen"
-  ],
-  "tags": [
-   "Soraka",
-   "Mount Targon"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/956c7e0ae3d68327c5e822321841c5bf3c96269a-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "hors-série",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 867013,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867013",
-   "tendance": null,
-   "moyenne_30j": null,
-   "prix_bas": 400,
-   "moyenne_7j": null,
-   "moyenne_1j": null,
-   "tendance_foil": 795.16,
-   "moyenne_30j_foil": 513.73,
-   "moyenne_7j_foil": 684.38,
-   "moyenne_1j_foil": 550,
-   "prix_bas_foil": 400,
    "appariement": "approximatif"
   }
  },
@@ -15346,12 +14746,12 @@
   }
  },
  {
-  "id": "sfd-223*-221",
-  "code": "SFD-223*-221",
+  "id": "sfd-223-star-221",
+  "code": "SFD-223*/221",
   "set": "SFD",
   "numero": 223,
-  "nom": "Vayne - Hunter (Signature)",
-  "sous_titre": null,
+  "nom": "Vayne",
+  "sous_titre": "Hunter",
   "type": [
    "Unité"
   ],
@@ -15383,16 +14783,30 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/75f9eac062e43105ee602b6050fe230fb8d2dce5-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 664938
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 867002,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867002",
+   "tendance": null,
+   "moyenne_30j": null,
+   "prix_bas": 449.95,
+   "moyenne_7j": null,
+   "moyenne_1j": null,
+   "tendance_foil": 1676.37,
+   "moyenne_30j_foil": 897.19,
+   "moyenne_7j_foil": 1376.25,
+   "moyenne_1j_foil": 500,
+   "prix_bas_foil": 449.95,
+   "appariement": "approximatif"
+  }
  },
  {
-  "id": "sfd-224*-221",
-  "code": "SFD-224*-221",
+  "id": "sfd-224-star-221",
+  "code": "SFD-224*/221",
   "set": "SFD",
   "numero": 224,
-  "nom": "Aphelios - Exalted (Signature)",
-  "sous_titre": null,
+  "nom": "Aphelios",
+  "sous_titre": "Exalted",
   "type": [
    "Unité"
   ],
@@ -15423,16 +14837,30 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/58bb3f7a73a8aa38159cc63439e0483ca2574157-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 666787
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 867003,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867003",
+   "tendance": 399.99,
+   "moyenne_30j": 317.5,
+   "prix_bas": 279.99,
+   "moyenne_7j": 317.5,
+   "moyenne_1j": 399.99,
+   "tendance_foil": 586.43,
+   "moyenne_30j_foil": 386.79,
+   "moyenne_7j_foil": 404.84,
+   "moyenne_1j_foil": 319.9,
+   "prix_bas_foil": 279.99,
+   "appariement": "approximatif"
+  }
  },
  {
-  "id": "sfd-225*-221",
-  "code": "SFD-225*-221",
+  "id": "sfd-225-star-221",
+  "code": "SFD-225*/221",
   "set": "SFD",
   "numero": 225,
-  "nom": "Irelia - Fervent (Signature)",
-  "sous_titre": null,
+  "nom": "Irelia",
+  "sous_titre": "Fervent",
   "type": [
    "Unité"
   ],
@@ -15463,16 +14891,30 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e064a9017b5d6bf0e18c4452acfca4ed8c279657-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 664930
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 867004,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867004",
+   "tendance": null,
+   "moyenne_30j": null,
+   "prix_bas": 649.99,
+   "moyenne_7j": null,
+   "moyenne_1j": null,
+   "tendance_foil": 1334.6,
+   "moyenne_30j_foil": 1212.54,
+   "moyenne_7j_foil": 1384.75,
+   "moyenne_1j_foil": 500,
+   "prix_bas_foil": 649.99,
+   "appariement": "approximatif"
+  }
  },
  {
-  "id": "sfd-227*-221",
-  "code": "SFD-227*-221",
+  "id": "sfd-227-star-221",
+  "code": "SFD-227*/221",
   "set": "SFD",
   "numero": 227,
-  "nom": "Ahri - Inquisitive (Signature)",
-  "sous_titre": null,
+  "nom": "Ahri",
+  "sous_titre": "Inquisitive",
   "type": [
    "Unité"
   ],
@@ -15502,16 +14944,30 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/608f786c30a7e80db87d3c2d45bc0c26b0840c5e-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 664913
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 867005,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867005",
+   "tendance": null,
+   "moyenne_30j": null,
+   "prix_bas": 1290,
+   "moyenne_7j": null,
+   "moyenne_1j": null,
+   "tendance_foil": 4802.54,
+   "moyenne_30j_foil": 3027.57,
+   "moyenne_7j_foil": 4170,
+   "moyenne_1j_foil": 1000,
+   "prix_bas_foil": 1290,
+   "appariement": "approximatif"
+  }
  },
  {
-  "id": "sfd-228*-221",
-  "code": "SFD-228*-221",
+  "id": "sfd-228-star-221",
+  "code": "SFD-228*/221",
   "set": "SFD",
   "numero": 228,
-  "nom": "Bard - Mercurial (Signature)",
-  "sous_titre": null,
+  "nom": "Bard",
+  "sous_titre": "Mercurial",
   "type": [
    "Unité"
   ],
@@ -15541,16 +14997,30 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1b7d48edee47c3eec4e5b554e47359a395777c70-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 668215
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 867006,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867006",
+   "tendance": null,
+   "moyenne_30j": null,
+   "prix_bas": 200,
+   "moyenne_7j": null,
+   "moyenne_1j": null,
+   "tendance_foil": 473.97,
+   "moyenne_30j_foil": 289.09,
+   "moyenne_7j_foil": 348.99,
+   "moyenne_1j_foil": 439.95,
+   "prix_bas_foil": 200,
+   "appariement": "approximatif"
+  }
  },
  {
-  "id": "sfd-230*-221",
-  "code": "SFD-230*-221",
+  "id": "sfd-230-star-221",
+  "code": "SFD-230*/221",
   "set": "SFD",
   "numero": 230,
-  "nom": "Teemo - Strategist (Signature)",
-  "sous_titre": null,
+  "nom": "Teemo",
+  "sous_titre": "Strategist",
   "type": [
    "Unité"
   ],
@@ -15581,16 +15051,30 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5e31f0ea037604aa531d84c1d56d26f255210b7c-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 668213
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 867007,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867007",
+   "tendance": null,
+   "moyenne_30j": null,
+   "prix_bas": 250,
+   "moyenne_7j": null,
+   "moyenne_1j": null,
+   "tendance_foil": 1133.14,
+   "moyenne_30j_foil": 588.99,
+   "moyenne_7j_foil": 860.71,
+   "moyenne_1j_foil": 260,
+   "prix_bas_foil": 250,
+   "appariement": "approximatif"
+  }
  },
  {
-  "id": "sfd-232*-221",
-  "code": "SFD-232*-221",
+  "id": "sfd-232-star-221",
+  "code": "SFD-232*/221",
   "set": "SFD",
   "numero": 232,
-  "nom": "Sett - Brawler (Signature)",
-  "sous_titre": null,
+  "nom": "Sett",
+  "sous_titre": "Brawler",
   "type": [
    "Unité"
   ],
@@ -15620,16 +15104,30 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ea35315d12a86cff8e37fa716c92dc76d9edceb8-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 664941
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 867008,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867008",
+   "tendance": 350,
+   "moyenne_30j": 350,
+   "prix_bas": 200,
+   "moyenne_7j": 350,
+   "moyenne_1j": 350,
+   "tendance_foil": 488.31,
+   "moyenne_30j_foil": 323.22,
+   "moyenne_7j_foil": 444.99,
+   "moyenne_1j_foil": 479.95,
+   "prix_bas_foil": 200,
+   "appariement": "approximatif"
+  }
  },
  {
-  "id": "sfd-233*-221",
-  "code": "SFD-233*-221",
+  "id": "sfd-233-star-221",
+  "code": "SFD-233*/221",
   "set": "SFD",
   "numero": 233,
-  "nom": "Yone - Blademaster (Signature)",
-  "sous_titre": null,
+  "nom": "Yone",
+  "sous_titre": "Blademaster",
   "type": [
    "Unité"
   ],
@@ -15661,16 +15159,30 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8b190a0e419af24797408f0df4c17b48e8d86e5f-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 666469
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 867009,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867009",
+   "tendance": null,
+   "moyenne_30j": null,
+   "prix_bas": 225,
+   "moyenne_7j": null,
+   "moyenne_1j": null,
+   "tendance_foil": 615.92,
+   "moyenne_30j_foil": 359.52,
+   "moyenne_7j_foil": 486.88,
+   "moyenne_1j_foil": 250,
+   "prix_bas_foil": 225,
+   "appariement": "approximatif"
+  }
  },
  {
-  "id": "sfd-235*-221",
-  "code": "SFD-235*-221",
+  "id": "sfd-235-star-221",
+  "code": "SFD-235*/221",
   "set": "SFD",
   "numero": 235,
-  "nom": "Yasuo - Windrider (Signature)",
-  "sous_titre": null,
+  "nom": "Yasuo",
+  "sous_titre": "Windrider",
   "type": [
    "Unité"
   ],
@@ -15700,16 +15212,30 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/40575a59f02c431223ef484edabdf7bd8cb28381-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 668211
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 867010,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867010",
+   "tendance": null,
+   "moyenne_30j": null,
+   "prix_bas": 200,
+   "moyenne_7j": null,
+   "moyenne_1j": null,
+   "tendance_foil": 576.19,
+   "moyenne_30j_foil": 402.15,
+   "moyenne_7j_foil": 502.86,
+   "moyenne_1j_foil": 500,
+   "prix_bas_foil": 200,
+   "appariement": "approximatif"
+  }
  },
  {
-  "id": "sfd-236*-221",
-  "code": "SFD-236*-221",
+  "id": "sfd-236-star-221",
+  "code": "SFD-236*/221",
   "set": "SFD",
   "numero": 236,
-  "nom": "Darius - Executioner (Signature)",
-  "sous_titre": null,
+  "nom": "Darius",
+  "sous_titre": "Executioner",
   "type": [
    "Unité"
   ],
@@ -15740,16 +15266,30 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/46fc840c17925406d22703b82ad02f5eb2ab62cf-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 665645
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 867011,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867011",
+   "tendance": null,
+   "moyenne_30j": null,
+   "prix_bas": 143.99,
+   "moyenne_7j": null,
+   "moyenne_1j": null,
+   "tendance_foil": 459,
+   "moyenne_30j_foil": 303.01,
+   "moyenne_7j_foil": 368.62,
+   "moyenne_1j_foil": 330,
+   "prix_bas_foil": 143.99,
+   "appariement": "approximatif"
+  }
  },
  {
-  "id": "sfd-237*-221",
-  "code": "SFD-237*-221",
+  "id": "sfd-237-star-221",
+  "code": "SFD-237*/221",
   "set": "SFD",
   "numero": 237,
-  "nom": "Karma - Channeler (Signature)",
-  "sous_titre": null,
+  "nom": "Karma",
+  "sous_titre": "Channeler",
   "type": [
    "Unité"
   ],
@@ -15779,16 +15319,30 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2e2c1cb4016543e3288da2dac3ecc3faf8a98927-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 668208
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 867012,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867012",
+   "tendance": null,
+   "moyenne_30j": null,
+   "prix_bas": 169.95,
+   "moyenne_7j": null,
+   "moyenne_1j": null,
+   "tendance_foil": 335.06,
+   "moyenne_30j_foil": 263.49,
+   "moyenne_7j_foil": 269.28,
+   "moyenne_1j_foil": 379.95,
+   "prix_bas_foil": 169.95,
+   "appariement": "approximatif"
+  }
  },
  {
-  "id": "sfd-239*-221",
-  "code": "SFD-239*-221",
+  "id": "sfd-239-star-221",
+  "code": "SFD-239*/221",
   "set": "SFD",
   "numero": 239,
-  "nom": "Soraka - Wanderer (Signature)",
-  "sous_titre": null,
+  "nom": "Soraka",
+  "sous_titre": "Wanderer",
   "type": [
    "Unité"
   ],
@@ -15819,8 +15373,22 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/956c7e0ae3d68327c5e822321841c5bf3c96269a-744x1039.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "signature",
-  "source": "riftcodex",
-  "tcgplayer_id": 666783
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 867013,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867013",
+   "tendance": null,
+   "moyenne_30j": null,
+   "prix_bas": 400,
+   "moyenne_7j": null,
+   "moyenne_1j": null,
+   "tendance_foil": 795.16,
+   "moyenne_30j_foil": 513.73,
+   "moyenne_7j_foil": 684.38,
+   "moyenne_1j_foil": 550,
+   "prix_bas_foil": 400,
+   "appariement": "approximatif"
+  }
  },
  {
   "nom": "Mech",
@@ -15905,311 +15473,5 @@
    "prix_bas_foil": null
   },
   "image_standard": null
- },
- {
-  "id": "cm-872478",
-  "code": "SFD-004",
-  "set": "SFD",
-  "numero": 4,
-  "nom": "Fury Rune",
-  "sous_titre": null,
-  "type": [
-   "Rune"
-  ],
-  "super_type": [
-   "Basic"
-  ],
-  "rarete": "Promo",
-  "rarete_id": "promo",
-  "domaines": [
-   "Fury"
-  ],
-  "domaines_id": [
-   "fury"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[NO TEXT]</p>",
-  "effet": null,
-  "illustrateurs": [],
-  "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/680274_in_1000x1000.jpg",
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "tcgplayer_id": 662900,
-  "image_exacte": true,
-  "prix": {
-   "id_produit": 872478,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=872478",
-   "tendance": 0.06,
-   "moyenne_30j": 0.09,
-   "prix_bas": 0.02,
-   "moyenne_7j": 0.08,
-   "moyenne_1j": 0.04,
-   "tendance_foil": null,
-   "moyenne_30j_foil": null,
-   "moyenne_7j_foil": null,
-   "moyenne_1j_foil": null,
-   "prix_bas_foil": null
-  },
-  "image_source": "tcgplayer"
- },
- {
-  "id": "cm-872479",
-  "code": "SFD-006",
-  "set": "SFD",
-  "numero": 6,
-  "nom": "Calm Rune",
-  "sous_titre": null,
-  "type": [
-   "Rune"
-  ],
-  "super_type": [
-   "Basic"
-  ],
-  "rarete": "Promo",
-  "rarete_id": "promo",
-  "domaines": [
-   "Calm"
-  ],
-  "domaines_id": [
-   "calm"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[NO TEXT]</p>",
-  "effet": null,
-  "illustrateurs": [],
-  "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/680304_in_1000x1000.jpg",
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "tcgplayer_id": 662902,
-  "image_exacte": true,
-  "prix": {
-   "id_produit": 872479,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=872479",
-   "tendance": 0.11,
-   "moyenne_30j": 0.08,
-   "prix_bas": 0.02,
-   "moyenne_7j": 0.1,
-   "moyenne_1j": 0.04,
-   "tendance_foil": null,
-   "moyenne_30j_foil": null,
-   "moyenne_7j_foil": null,
-   "moyenne_1j_foil": null,
-   "prix_bas_foil": null
-  },
-  "image_source": "tcgplayer"
- },
- {
-  "id": "cm-872480",
-  "code": "SFD-008",
-  "set": "SFD",
-  "numero": 8,
-  "nom": "Mind Rune",
-  "sous_titre": null,
-  "type": [
-   "Rune"
-  ],
-  "super_type": [
-   "Basic"
-  ],
-  "rarete": "Promo",
-  "rarete_id": "promo",
-  "domaines": [
-   "Mind"
-  ],
-  "domaines_id": [
-   "mind"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[NO TEXT]</p>",
-  "effet": null,
-  "illustrateurs": [],
-  "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/680331_in_1000x1000.jpg",
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "tcgplayer_id": 662899,
-  "image_exacte": true,
-  "prix": {
-   "id_produit": 872480,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=872480",
-   "tendance": 0.1,
-   "moyenne_30j": 0.1,
-   "prix_bas": 0.02,
-   "moyenne_7j": 0.11,
-   "moyenne_1j": 0.04,
-   "tendance_foil": null,
-   "moyenne_30j_foil": null,
-   "moyenne_7j_foil": null,
-   "moyenne_1j_foil": null,
-   "prix_bas_foil": null
-  },
-  "image_source": "tcgplayer"
- },
- {
-  "id": "cm-872481",
-  "code": "SFD-010",
-  "set": "SFD",
-  "numero": 10,
-  "nom": "Body Rune",
-  "sous_titre": null,
-  "type": [
-   "Rune"
-  ],
-  "super_type": [
-   "Basic"
-  ],
-  "rarete": "Promo",
-  "rarete_id": "promo",
-  "domaines": [
-   "Body"
-  ],
-  "domaines_id": [
-   "body"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[NO TEXT]</p>",
-  "effet": null,
-  "illustrateurs": [],
-  "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/680347_in_1000x1000.jpg",
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "tcgplayer_id": 662903,
-  "image_exacte": true,
-  "prix": {
-   "id_produit": 872481,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=872481",
-   "tendance": 0.05,
-   "moyenne_30j": 0.07,
-   "prix_bas": 0.02,
-   "moyenne_7j": 0.1,
-   "moyenne_1j": 0.04,
-   "tendance_foil": null,
-   "moyenne_30j_foil": null,
-   "moyenne_7j_foil": null,
-   "moyenne_1j_foil": null,
-   "prix_bas_foil": null
-  },
-  "image_source": "tcgplayer"
- },
- {
-  "id": "cm-872482",
-  "code": "SFD-012",
-  "set": "SFD",
-  "numero": 12,
-  "nom": "Chaos Rune",
-  "sous_titre": null,
-  "type": [
-   "Rune"
-  ],
-  "super_type": [
-   "Basic"
-  ],
-  "rarete": "Promo",
-  "rarete_id": "promo",
-  "domaines": [
-   "Chaos"
-  ],
-  "domaines_id": [
-   "chaos"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[NO TEXT]</p>",
-  "effet": null,
-  "illustrateurs": [],
-  "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/680392_in_1000x1000.jpg",
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "tcgplayer_id": 662904,
-  "image_exacte": true,
-  "prix": {
-   "id_produit": 872482,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=872482",
-   "tendance": 0.09,
-   "moyenne_30j": 0.08,
-   "prix_bas": 0.02,
-   "moyenne_7j": 0.09,
-   "moyenne_1j": 0.04,
-   "tendance_foil": null,
-   "moyenne_30j_foil": null,
-   "moyenne_7j_foil": null,
-   "moyenne_1j_foil": null,
-   "prix_bas_foil": null
-  },
-  "image_source": "tcgplayer"
- },
- {
-  "id": "cm-872483",
-  "code": "SFD-014",
-  "set": "SFD",
-  "numero": 14,
-  "nom": "Order Rune",
-  "sous_titre": null,
-  "type": [
-   "Rune"
-  ],
-  "super_type": [
-   "Basic"
-  ],
-  "rarete": "Promo",
-  "rarete_id": "promo",
-  "domaines": [
-   "Order"
-  ],
-  "domaines_id": [
-   "order"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>[NO TEXT]</p>",
-  "effet": null,
-  "illustrateurs": [],
-  "tags": [],
-  "image": "https://tcgplayer-cdn.tcgplayer.com/product/680432_in_1000x1000.jpg",
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "tcgplayer_id": 662901,
-  "image_exacte": true,
-  "prix": {
-   "id_produit": 872483,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=872483",
-   "tendance": 0.1,
-   "moyenne_30j": 0.08,
-   "prix_bas": 0.02,
-   "moyenne_7j": 0.1,
-   "moyenne_1j": 0.04,
-   "tendance_foil": null,
-   "moyenne_30j_foil": null,
-   "moyenne_7j_foil": null,
-   "moyenne_1j_foil": null,
-   "prix_bas_foil": null
-  },
-  "image_source": "tcgplayer"
  }
 ]

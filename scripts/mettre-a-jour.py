@@ -136,6 +136,8 @@ def cles_nom(c):
     if c.get("sous_titre"):
         cles.add(norm(nom + ", " + c["sous_titre"]))
         cles.add(norm(c["sous_titre"] + ", " + nom))
+    if c["source"] != "riftcodex" and nom.endswith(")"):  # jetons « Recruit (DE) » : « Recruit » chez Cardmarket
+        cles.add(norm(re.sub(r"\s*\([^)]*\)$", "", nom)))
     return cles
 
 
@@ -185,7 +187,9 @@ def cardmarket(cartes, promos_rc, sets):
             groupes[(CM_SETS[p["idExpansion"]], norm(p["name"]))].append(p)
     restants = [p for p in produits if p["idExpansion"] not in CM_SETS]
     for (sid, nom), prods in groupes.items():
-        candidates = sorted([c for c in par_set[sid] if "prix" not in c and correspond(c, nom)], key=rang)
+        libres = [c for c in par_set[sid] if "prix" not in c and correspond(c, nom)]
+        # Nom exact d'abord : « Blade of the Exile » n'est pas une version de la légende « The Exile ».
+        candidates = sorted([c for c in libres if nom in cles_nom(c)] or libres, key=rang)
         for i, p in enumerate(prods):
             if i < len(candidates):
                 candidates[i]["prix"] = prix_carte(prix.get(p["idProduct"]), p["idProduct"])
@@ -320,7 +324,9 @@ def runes_tcgplayer(cartes, sets):
         if cm_id not in TCG_GROUPES or not runes:
             continue
         deja_communes = any(c.get("rarete_id") == "common" for c in runes)
-        rarete_tcg, communes = {}, []
+        rarete_tcg, communes, prix_communes = {}, [], {}
+        showcases = {c["nom"]: c["image"] for c in cartes if c["set"] == "OGN" and c.get("rarete_id") == "showcase"
+                     and "Rune" in (c.get("type") or [])}
         for g in TCG_GROUPES[cm_id]:
             for p in json.loads(get(TCGCSV.format("%d/products" % g)))["results"]:
                 ext = {e["name"]: e["value"] for e in p.get("extendedData") or []}
@@ -332,8 +338,19 @@ def runes_tcgplayer(cartes, sets):
         for c in runes:
             m = re.search(r"/product/(\d+)_", c.get("image") or "")
             r = m and rarete_tcg.get(int(m.group(1)))
-            if r == "Showcase":
+            p = c.get("prix") or {}
+            if c["source"] != "cardmarket":
+                continue
+            if not p.get("tendance_foil") and p.get("prix_bas_foil") is None and p.get("tendance"):
+                # Vendue seulement en non foil : c'est la rune commune des boosters, pas une version à part.
+                prix_communes.setdefault(c["nom"], c)
+            elif r == "Showcase":
                 c["rarete"], c["rarete_id"], c["variante"] = "Showcase", "showcase", "hors-série"
+            elif not any(x is not c and x["nom"] == c["nom"] and x.get("rarete_id") == "showcase" for x in runes):
+                # Seule rune foil de ce nom chez Cardmarket : la showcase, dont TCGplayer n'a pas encore le visuel.
+                c["rarete"], c["rarete_id"], c["variante"] = "Showcase", "showcase", "hors-série"
+                c.update({"image": None, "image_exacte": False, "image_standard": showcases.get(c["nom"])})
+                c.pop("image_source", None)
         modeles = {c["nom"]: c for c in cartes if c["set"] == "OGN" and c.get("rarete_id") == "common"
                    and "Rune" in (c.get("type") or []) and c.get("variante") == "standard"}
         for numero, p in ([] if deja_communes else sorted(communes, key=lambda x: x[0])):
@@ -349,6 +366,9 @@ def runes_tcgplayer(cartes, sets):
             else:  # visuel pas encore publié : on montre celui d'Origines, étiqueté « Visuel standard »
                 c.update({"image": None, "image_standard": modeles[nom]["image"], "image_exacte": False})
             c.pop("prix", None)
+            if nom in prix_communes:  # même carte côté Cardmarket : son prix, et une seule fiche
+                c["prix"] = prix_communes[nom]["prix"]
+                cartes.remove(prix_communes.pop(nom))
             cartes.append(c)
             ajoutees += 1
     return ajoutees
@@ -377,32 +397,37 @@ def boosters(sets):
     return trouves
 
 
-# Épiques et showcases (et au-dessus) : un seul prix, comme sur la page Cardmarket.
-# Le fichier de Cardmarket sépare « normal » et « foil » pour ces cartes, mais l'une des deux
-# colonnes ne vient que d'annonces mal renseignées. On garde la colonne la moins chère.
-RARETES_PRIX_UNIQUE = {"epic", "showcase"}
+# Rares, épiques et showcases : ces cartes n'existent qu'en foil, donc un seul prix.
+# Le fichier de Cardmarket donne quand même une colonne « normal » pour elles, mais elle est figée ou vide :
+# la page Cardmarket affiche la colonne foil (vérifié sur Kai'Sa signée le 22/12/2026). On garde donc le foil.
+RARETES_PRIX_UNIQUE = {"rare", "epic", "showcase"}
 CHAMPS = ("tendance", "moyenne_30j", "moyenne_7j", "moyenne_1j", "prix_bas")
 
 
 def prix_unique(toutes):
-    ids = set()
+    """Renvoie (ids à prix unique, ids vendus seulement en foil) après avoir retiré les colonnes figées."""
+    uniques, foils = set(), set()
     for c in toutes:
         p = c.get("prix")
-        if not p or c.get("rarete_id") not in RARETES_PRIX_UNIQUE:
+        if not p:
             continue
-        n = p.get("tendance") or p.get("moyenne_30j")
-        f = p.get("tendance_foil") or p.get("moyenne_30j_foil")
-        if f and (not n or f < n):
+        a_foil = any(p.get(k + "_foil") for k in ("tendance", "moyenne_30j", "prix_bas"))
+        if c.get("rarete_id") in RARETES_PRIX_UNIQUE:
             for k in CHAMPS:
-                p[k] = p.get(k + "_foil")
-        for k in CHAMPS:
-            p[k + "_foil"] = None
-        p["prix_unique"] = True
-        ids.add(c["id"])
-    return ids
+                if a_foil:
+                    p[k] = p.get(k + "_foil")
+                p[k + "_foil"] = None
+            p["prix_unique"] = True
+            uniques.add(c["id"])
+        elif c.get("rarete_id") not in ("common", "uncommon") and a_foil and p.get("prix_bas") == p.get("prix_bas_foil"):
+            # Promo sans version normale : Cardmarket répète le même prix le plus bas dans les deux colonnes.
+            for k in CHAMPS:
+                p[k] = None
+            foils.add(c["id"])
+    return uniques, foils
 
 
-def historique(toutes, date_prix, ids_uniques=()):
+def historique(toutes, date_prix, ids_uniques=(), ids_foils=()):
     """Ajoute les prix du jour à data/historique.json (une entrée par jour) pour le graphique de valeur."""
     chemin = os.path.join(DATA, "historique.json")
     try:
@@ -423,12 +448,31 @@ def historique(toutes, date_prix, ids_uniques=()):
         serie = h["prix"].setdefault(c["id"], [])
         serie.extend([None] * (len(h["dates"]) - len(serie)))
         serie[i] = [p.get("tendance"), p.get("tendance_foil")]
-    # Anciens points enregistrés avant la règle du prix unique : on garde le moins cher des deux.
+    # Anciens points : on applique la même règle que prix_unique() (la colonne foil fait foi).
     for cid in ids_uniques:
         for q in h["prix"].get(cid, []):
             if q and q[1] is not None:
-                q[0] = q[1] if q[0] is None else min(q[0], q[1])
-                q[1] = None
+                q[0], q[1] = q[1], None
+    for cid in ids_foils:
+        for q in h["prix"].get(cid, []):
+            if q and q[1] is not None:
+                q[0] = None
+    # Du 15 au 21/12/2026, une règle fausse gardait la colonne la moins chère : vraies valeurs rétablies ici
+    # (et courbes rendues à la bonne version des quelques cartes mal appariées).
+    corrections = os.path.join(RACINE, "scripts", "historique-corrections.json")
+    if os.path.exists(corrections):
+        with open(corrections, encoding="utf-8") as f:
+            corr = json.load(f)
+        for cid, valeurs in corr["prix"].items():
+            serie = h["prix"].get(cid)
+            for d, v in zip(corr["dates"], valeurs):
+                i = h["dates"].index(d) if d in h["dates"] else -1
+                if serie and 0 <= i < len(serie) and v is not None:  # null : ne rien toucher, 0 : point à effacer
+                    serie[i] = [v, None] if v else None
+    # Fiches fusionnées ou renommées : leur ancienne courbe ne sert plus.
+    ids = {c["id"] for c in toutes}
+    for cid in [k for k in h["prix"] if "*" in k and k not in ids]:
+        del h["prix"][cid]
     with open(chemin, "w", encoding="utf-8") as f:
         json.dump(h, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(DATA, "historique.js"), "w", encoding="utf-8") as f:
@@ -556,8 +600,11 @@ def main():
         v = c.get(k)
         return v and v.get("richText", {}).get("body")
 
-    cartes = []
+    cartes, vues = [], set()
     for c in fr["cards"]["items"]:
+        if c["id"] in vues:  # la galerie répète parfois une carte
+            continue
+        vues.add(c["id"])
         types = c.get("cardType", {})
         for t in types.get("type", []) + types.get("superType", []):
             labels_type[t["id"]] = sans_parentheses(t["label"])
@@ -589,7 +636,7 @@ def main():
             "illustrateurs": [i["label"] for i in c.get("illustrator", {}).get("values", [])],
             "tags": c.get("tags", {}).get("tags", []),
             "image": c["cardImage"]["url"], "orientation": c.get("orientation"),
-            "variante": "hors-série" if hors_serie else "standard",
+            "variante": "signature" if "-star-" in c["id"] else "hors-série" if hors_serie else "standard",
             "source": "galerie officielle",
         })
 
@@ -601,7 +648,8 @@ def main():
 
     promos = []
     for c in rc:
-        if c["riftbound_id"] in connues:
+        # Cartes signées : « ogn-299*-298 » chez Riftcodex, « ogn-299-star-298 » dans la galerie.
+        if c["riftbound_id"] in connues or c["riftbound_id"].replace("*", "-star") in connues:
             continue
         cl, a, sid = c["classification"], c["attributes"], c["set"]["set_id"]
         if sid not in sets:
@@ -681,7 +729,7 @@ def main():
     for sid, s in sets.items():
         s["ordre"] = ordre_promos.index(sid) if sid in ordre_promos else 99
     liste_sets = [s for s in sets.values() if s.get("nb_fiches")]
-    ids_uniques = prix_unique(cartes + promos)
+    ids_uniques, ids_foils = prix_unique(cartes + promos)
     with open(os.path.join(DATA, "sets.json"), "w", encoding="utf-8") as f:
         json.dump(dict(meta, sets=liste_sets, icones=icones), f, ensure_ascii=False, indent=1)
     with open(os.path.join(DATA, "promos-en.json"), "w", encoding="utf-8") as f:
@@ -694,7 +742,7 @@ def main():
         json.dump(dict(meta, sets=liste_sets, icones=icones, compact=1, cartes=[compacter(c) for c in cartes + promos]), f,
                   ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
-    historique(cartes + promos, date_prix, ids_uniques)
+    historique(cartes + promos, date_prix, ids_uniques, ids_foils)
     print(f"  {pages_partage(cartes + promos, sets)} pages de partage")
     print(f"{len(cartes)} cartes, {len(promos)} promos, {len(liste_sets)} sets -> {DATA}")
 

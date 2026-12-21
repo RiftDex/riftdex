@@ -7261,18 +7261,19 @@
   "variante": "standard",
   "source": "galerie officielle",
   "prix": {
-   "id_produit": 917351,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917351",
-   "tendance": 39.9,
-   "moyenne_30j": 39.9,
-   "prix_bas": 7,
-   "moyenne_7j": 39.9,
-   "moyenne_1j": 39.9,
-   "tendance_foil": 8.44,
-   "moyenne_30j_foil": 12.16,
-   "moyenne_7j_foil": 9.25,
-   "moyenne_1j_foil": 8.67,
-   "prix_bas_foil": 7
+   "id_produit": 917442,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917442",
+   "tendance": null,
+   "moyenne_30j": null,
+   "prix_bas": 0.02,
+   "moyenne_7j": null,
+   "moyenne_1j": null,
+   "tendance_foil": 0.09,
+   "moyenne_30j_foil": 0.1,
+   "moyenne_7j_foil": 0.08,
+   "moyenne_1j_foil": 0.09,
+   "prix_bas_foil": 0.02,
+   "appariement": "approximatif"
   }
  },
  {
@@ -7314,7 +7315,21 @@
   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/04aaded01b23641e496e39f51882ccfe89715492-744x1040.png?accountingTag=RB",
   "orientation": "portrait",
   "variante": "standard",
-  "source": "galerie officielle"
+  "source": "galerie officielle",
+  "prix": {
+   "id_produit": 917351,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917351",
+   "tendance": 39.9,
+   "moyenne_30j": 39.9,
+   "prix_bas": 7,
+   "moyenne_7j": 39.9,
+   "moyenne_1j": 39.9,
+   "tendance_foil": 8.44,
+   "moyenne_30j_foil": 12.16,
+   "moyenne_7j_foil": 9.25,
+   "moyenne_1j_foil": 8.67,
+   "prix_bas_foil": 7
+  }
  },
  {
   "id": "rad-151-167",
@@ -10293,18 +10308,18 @@
   "variante": "hors-série",
   "source": "galerie officielle",
   "prix": {
-   "id_produit": 917442,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917442",
+   "id_produit": 917444,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917444",
    "tendance": null,
    "moyenne_30j": null,
-   "prix_bas": 0.02,
+   "prix_bas": 50,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.09,
-   "moyenne_30j_foil": 0.1,
-   "moyenne_7j_foil": 0.08,
-   "moyenne_1j_foil": 0.09,
-   "prix_bas_foil": 0.02,
+   "tendance_foil": 55.02,
+   "moyenne_30j_foil": 79.95,
+   "moyenne_7j_foil": 63.47,
+   "moyenne_1j_foil": 57.24,
+   "prix_bas_foil": 50,
    "appariement": "approximatif"
   }
  },
@@ -11737,7 +11752,7 @@
   "image_source": "tcgplayer"
  },
  {
-  "id": "cm-917444",
+  "id": "cm-917620",
   "code": "RAD-017",
   "set": "RAD",
   "numero": 17,
@@ -11772,60 +11787,6 @@
   "variante": "autre version",
   "source": "cardmarket",
   "prix": {
-   "id_produit": 917444,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917444",
-   "tendance": null,
-   "moyenne_30j": null,
-   "prix_bas": 50,
-   "moyenne_7j": null,
-   "moyenne_1j": null,
-   "tendance_foil": 55.02,
-   "moyenne_30j_foil": 79.95,
-   "moyenne_7j_foil": 63.47,
-   "moyenne_1j_foil": 57.24,
-   "prix_bas_foil": 50
-  },
-  "image_exacte": true,
-  "image_source": "tcgplayer"
- },
- {
-  "id": "cm-917620",
-  "code": "RAD-018",
-  "set": "RAD",
-  "numero": 18,
-  "nom": "Riven, The Exile",
-  "sous_titre": null,
-  "type": [
-   "Légende"
-  ],
-  "super_type": [],
-  "rarete": "Rare",
-  "rarete_id": "rare",
-  "domaines": [
-   "Calm",
-   "Chaos"
-  ],
-  "domaines_id": [
-   "calm",
-   "chaos"
-  ],
-  "energie": null,
-  "puissance": null,
-  "power": null,
-  "bonus_puissance": null,
-  "texte": "<p>Units you play to battlefields you control enter ready.</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Grafit Studio"
-  ],
-  "tags": [
-   "Riven"
-  ],
-  "image": null,
-  "orientation": "portrait",
-  "variante": "autre version",
-  "source": "cardmarket",
-  "prix": {
    "id_produit": 917620,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=917620",
    "tendance": null,
@@ -11839,8 +11800,8 @@
    "moyenne_1j_foil": 630,
    "prix_bas_foil": 399.99
   },
-  "image_exacte": false,
-  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/342befcaab98642a2348bd2f6fdb92c68563b6d7-744x1039.png?accountingTag=RB"
+  "image_exacte": true,
+  "image_source": "tcgplayer"
  },
  {
   "nom": "Bomb",
@@ -11862,9 +11823,9 @@
   "image": null,
   "orientation": "portrait",
   "id": "cm-917491",
-  "code": "RAD-019",
+  "code": "RAD-018",
   "set": "RAD",
-  "numero": 19,
+  "numero": 18,
   "variante": "autre version",
   "source": "cardmarket",
   "image_exacte": false,
@@ -11904,9 +11865,9 @@
   "image": null,
   "orientation": "portrait",
   "id": "cm-917492",
-  "code": "RAD-020",
+  "code": "RAD-019",
   "set": "RAD",
-  "numero": 20,
+  "numero": 19,
   "variante": "autre version",
   "source": "cardmarket",
   "image_exacte": false,
@@ -11928,9 +11889,9 @@
  },
  {
   "id": "cm-917614",
-  "code": "RAD-021",
+  "code": "RAD-020",
   "set": "RAD",
-  "numero": 21,
+  "numero": 20,
   "nom": "Bird",
   "sous_titre": null,
   "type": [
@@ -12000,9 +11961,9 @@
   "image": null,
   "orientation": "portrait",
   "id": "cm-917615",
-  "code": "RAD-022",
+  "code": "RAD-021",
   "set": "RAD",
-  "numero": 22,
+  "numero": 21,
   "variante": "autre version",
   "source": "cardmarket",
   "image_exacte": false,
@@ -12024,9 +11985,9 @@
  },
  {
   "id": "cm-917616",
-  "code": "RAD-023",
+  "code": "RAD-022",
   "set": "RAD",
-  "numero": 23,
+  "numero": 22,
   "nom": "Buff",
   "sous_titre": null,
   "type": [],
@@ -12074,10 +12035,10 @@
  },
  {
   "id": "cm-917617",
-  "code": "RAD-024",
+  "code": "RAD-023",
   "set": "RAD",
-  "numero": 24,
-  "nom": "Recruit",
+  "numero": 23,
+  "nom": "Recruit (DE)",
   "sous_titre": null,
   "type": [
    "Unité"
@@ -12124,6 +12085,6 @@
    "prix_bas_foil": null
   },
   "image_exacte": false,
-  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/08b9ccf225fc2ae9eb9b5668e5361b09789210ee-744x1039.png?accountingTag=RB"
+  "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7c3362dc6e6e6fb724ef31b061a44d2976f5b01f-744x1039.png?accountingTag=RB"
  }
 ]

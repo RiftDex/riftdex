@@ -31,6 +31,43 @@
   const SETS = new Map(D.sets.map((s) => [s.id, s]));
   const CARTES = D.cartes;
   const PAR_ID = new Map(CARTES.map((c) => [c.id, c]));
+  // Anciens identifiants de fiches en double, fusionnées depuis : « ogn-299*-298 » est « ogn-299-star-298 »,
+  // et une fiche « cm-… » peut avoir rejoint la carte officielle qui porte le même produit Cardmarket.
+  const PAR_PRODUIT = new Map(CARTES.filter((c) => c.prix).map((c) => ["cm-" + c.prix.id_produit, c.id]));
+  function idActuel(id) {
+    if (PAR_ID.has(id)) return id;
+    const n = /^[a-z0-9]+-[a-z0-9]+\*-\d+$/.test(id) ? id.replace("*", "-star") : PAR_PRODUIT.get(id);
+    return n && PAR_ID.has(n) ? n : id;
+  }
+  // Collection, decks, souhaits et Pack Vault enregistrés avec un ancien identifiant : on les raccroche à la bonne fiche.
+  (function migrerIds() {
+    const convertir = (v) => {
+      if (typeof v === "string") { // l'historique du Pack Vault note les foils « id* »
+        const foil = /\d\*$/.test(v), id = foil ? v.slice(0, -1) : v;
+        return idActuel(id) + (foil ? "*" : "");
+      }
+      if (Array.isArray(v)) return v.map(convertir);
+      if (!v || typeof v !== "object") return v;
+      const o = {};
+      for (const k of Object.keys(v)) {
+        const k2 = idActuel(k), x = convertir(v[k]);
+        if (!(k2 in o)) o[k2] = x;
+        else if (typeof x === "number") o[k2] += x;
+        else if (x && typeof x === "object" && typeof o[k2] === "object") for (const q of ["n", "f"]) if (x[q]) o[k2][q] = (o[k2][q] || 0) + (typeof x[q] === "number" ? x[q] : 0);
+      }
+      return o;
+    };
+    for (const cle of ["riftdex-collection-v1", "riftdex-decks-v1", "riftdex-souhaits-v1", "riftdex-gacha-v1"]) {
+      try {
+        const brut = localStorage.getItem(cle);
+        if (!brut || !/\*-\d|"cm-/.test(brut)) continue;
+        const neuf = convertir(JSON.parse(brut));
+        for (const a of neuf.albums || []) a.cartes = [...new Set(a.cartes)];
+        const texte = JSON.stringify(neuf);
+        if (texte !== brut) localStorage.setItem(cle, texte);
+      } catch (e) { /* données illisibles : on n'y touche pas */ }
+    }
+  })();
   const PAR_SET = new Map();
   for (const c of CARTES) {
     if (!PAR_SET.has(c.set)) PAR_SET.set(c.set, []);
@@ -42,8 +79,12 @@
   const PAGE = 120;
   const EUR = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
   const eur = (v) => (v === null || v === undefined ? "–" : EUR.format(v));
-  // Prix de référence affiché sur les vignettes : tendance normale, sinon tendance foil.
-  const prixRef = (c) => (c.prix ? c.prix.tendance ?? c.prix.tendance_foil ?? null : null);
+  // Prix de référence affiché sur les vignettes : tendance normale, sinon foil, sinon moyenne 30 jours.
+  const prixRef = (c) => (c.prix ? c.prix.tendance ?? c.prix.tendance_foil ?? c.prix.moyenne_30j ?? c.prix.moyenne_30j_foil ?? null : null);
+  // Aucune vente récente, mais au moins une offre : son prix le plus bas.
+  const prixOffre = (c) => (c.prix && prixRef(c) === null ? c.prix.prix_bas ?? c.prix.prix_bas_foil ?? null : null);
+  // Texte d'un prix : « dès 12 € » quand il n'y a que des offres, « – » sans rien. Jamais « 0,00 € » par défaut.
+  const textePrix = (c, v) => (v ? eur(v) : prixOffre(c) !== null ? "dès " + eur(prixOffre(c)) : "–");
 
   /* ---------- Ma collection (enregistrée dans ce navigateur) ---------- */
   const CLE = "riftdex-collection-v1";
@@ -71,11 +112,12 @@
   function prixUnitaire(c, finition, mesure) {
     const p = c.prix;
     if (!p) return 0;
-    // Épiques et au-dessus n'ont qu'un prix : un exemplaire noté « foil » vaut ce prix.
+    // Rares et au-dessus n'ont qu'un prix : un exemplaire noté « foil » vaut ce prix.
     const sfx = finition === "f" && !p.prix_unique ? "_foil" : "";
     const a = p[(mesure === "moyenne" ? "moyenne_30j" : "tendance") + sfx];
     const b = p[(mesure === "moyenne" ? "tendance" : "moyenne_30j") + sfx];
-    return a ?? b ?? 0;
+    // Finition sans prix (promo vendue seulement en foil, par exemple) : le prix de l'autre finition.
+    return a ?? b ?? prixRef(c) ?? 0;
   }
   const valeurDe = (c, mesure) => { const e = possede(c.id); return e.n * prixUnitaire(c, "n", mesure) + e.f * prixUnitaire(c, "f", mesure); };
   function totaux(ids) {
@@ -117,7 +159,7 @@
   }
   // Certaines promos n'existent qu'en foil : Cardmarket n'a aucun prix normal pour elles.
   const foilSeul = (c) => !!c.prix && c.prix.tendance == null && c.prix.moyenne_30j == null &&
-    (c.prix.tendance_foil != null || c.prix.moyenne_30j_foil != null);
+    (c.prix.tendance_foil != null || c.prix.moyenne_30j_foil != null || (c.prix.prix_bas == null && c.prix.prix_bas_foil != null));
   function ajoutRapide(id, finition) {
     if (foilSeul(PAR_ID.get(id))) finition = "f";
     ajouter(id, finition, 1);
@@ -191,7 +233,7 @@
     const e = possede(c.id), nb = e.n + e.f;
     return `<div class="bloc-carte" data-carte="${esc(c.id)}"><a class="vignette${pays}" href="${lienCarte(c)}">
       <div class="img"><span class="possede-badge" ${nb ? "" : "hidden"}>${nb ? "×" + nb : ""}</span>${c.image ? `<img${tourne(c)} src="${esc(taille(c.image, 360))}" alt="${esc(c.nom)}" loading="lazy" decoding="async">` : imageStandard(c) ? `<img${tourne(c, imageStandard(c))} src="${esc(taille(imageStandard(c), 360))}" alt="${esc(c.nom)}, illustration de la version standard" loading="lazy" decoding="async"><span class="bandeau-standard">Visuel standard</span>` : `<span class="sans-image"><b>${esc(c.nom)}</b><small>Visuel non publié</small></span>`}${badge}</div>
-      <div class="legende"><span class="num">${esc(String(c.numero).padStart(3, "0"))}</span><span class="nom">${esc(c.nom)}</span>${prixRef(c) !== null ? `<span class="prix-mini">${eur(prixRef(c))}</span>` : ""}</div></a>
+      <div class="legende"><span class="num">${esc(String(c.numero).padStart(3, "0"))}</span><span class="nom">${esc(c.nom)}</span>${prixRef(c) !== null || prixOffre(c) !== null ? `<span class="prix-mini">${textePrix(c, prixRef(c))}</span>` : ""}</div></a>
       <div class="ajout" role="group" aria-label="Ajouter ${esc(c.nom)} à ma collection">${foilSeul(c) ? "" : '<button type="button" data-ajout="n">+ Normale</button>'}<button type="button" data-ajout="f">+ Foil</button></div></div>`;
   }
 
@@ -588,7 +630,7 @@
         <div><dt>Master set</dt><dd>${eur(master)}</dd><dd class="detail">${exemplaires.toLocaleString("fr-FR")} exemplaires : toutes les versions, en normale et en foil</dd></div>
         ${!promo ? `<div><dt>Set de base</dt><dd>${eur(base)}</dd><dd class="detail">une version standard de chaque carte</dd></div>` : ""}
         ${blocManque}
-      </dl>${sansPrix ? `<p class="master-note">${sansPrix} carte${sansPrix > 1 ? "s" : ""} sans prix sur Cardmarket, non comptée${sansPrix > 1 ? "s" : ""}. Prix de référence (tendance) Cardmarket.</p>` : `<p class="master-note">Prix de référence (tendance) Cardmarket.</p>`}`;
+      </dl>${sansPrix ? `<p class="master-note">${sansPrix} carte${sansPrix > 1 ? "s" : ""} sans vente récente sur Cardmarket, non comptée${sansPrix > 1 ? "s" : ""}. Prix de référence (tendance) Cardmarket.</p>` : `<p class="master-note">Prix de référence (tendance) Cardmarket.</p>`}`;
     listeFiltrable(banniere(s, fil, texte, encart), l, params, "set/" + encodeURIComponent(id), {});
   }
 
@@ -716,7 +758,7 @@
   function blocPrix(c) {
     const p = c.prix;
     if (!p) return '<p class="prix-absent">Pas encore de prix Cardmarket pour cette version.</p>';
-    const ligne = (nom, t, m, b) => (t === null && m === null ? "" :
+    const ligne = (nom, t, m, b) => (t === null && m === null && b === null ? "" :
       `<tr><th scope="row">${nom}</th><td>${eur(t)}</td><td>${eur(m)}</td><td>${eur(b)}</td></tr>`);
     const lignes = p.prix_unique ? ligne("Prix", p.tendance, p.moyenne_30j, p.prix_bas)
       : ligne("Normale", p.tendance, p.moyenne_30j, p.prix_bas) + ligne("Foil", p.tendance_foil, p.moyenne_30j_foil, p.prix_bas_foil);
@@ -1077,7 +1119,7 @@
   }
 
   // Une carte de l'historique ou du palmarès, à agrandir d'un clic.
-  const mini = (x, k) => `<button type="button" class="mini-carte${x.foil ? " foil" : ""}" data-k="${k}" aria-label="${esc(x.c.nom)}, ${eur(prixTirage(x))}, agrandir"><span class="cadre"><img${tourne(x.c)} src="${esc(taille(x.c.image, 240))}" alt="" loading="lazy"></span><b>${eur(prixTirage(x))}</b></button>`;
+  const mini = (x, k) => `<button type="button" class="mini-carte${x.foil ? " foil" : ""}" data-k="${k}" aria-label="${esc(x.c.nom)}, ${textePrix(x.c, prixTirage(x))}, agrandir"><span class="cadre"><img${tourne(x.c)} src="${esc(taille(x.c.image, 240))}" alt="" loading="lazy"></span><b>${textePrix(x.c, prixTirage(x))}</b></button>`;
   function mesTirages() {
     const zone = document.getElementById("mesTirages");
     const nb = Object.values(GACHA.ouverts).reduce((a, b) => a + b, 0);
@@ -1121,7 +1163,7 @@
       </div>`;
     document.getElementById("belles").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) loupe(belles, +b.dataset.k); });
     const bloc = zone.querySelector(".bloc-histo");
-    const cartesDe = (h) => h.c.map((id) => ({ c: PAR_ID.get(id.replace("*", "")), foil: id.endsWith("*") })).filter((x) => x.c);
+    const cartesDe = (h) => h.c.map((id) => ({ c: PAR_ID.get(id.replace(/\*$/, "")), foil: id.endsWith("*") })).filter((x) => x.c);
     // Les vignettes d'une ouverture ne se chargent qu'au moment où on la déplie.
     bloc.addEventListener("toggle", (e) => {
       const m = e.target.querySelector(".minis"), h = histo[+e.target.dataset.h];
@@ -1200,7 +1242,7 @@
       document.getElementById("gGrille").innerHTML = l.length ? `<div class="grille">${l.slice(0, montrees).map((c) => {
         const e = eu(c), n = e.n + e.f;
         return `<div class="bloc-carte hors-rapide"><a class="vignette${c.orientation === "landscape" ? " paysage" : ""}${n ? "" : " manque"}" href="${lienCarte(c)}"><div class="img">${n ? `<span class="possede-badge">×${n}${e.f ? " · " + e.f + " foil" : ""}</span>` : ""}<img${tourne(c)} src="${esc(taille(c.image, 360))}" alt="${esc(c.nom)}${n ? "" : ", manquante"}" loading="lazy"></div>
-          <div class="legende"><span class="num">${esc(String(c.numero).padStart(3, "0"))}</span><span class="nom">${esc(c.nom)}</span>${prixRef(c) !== null ? `<span class="prix-mini">${eur(prixRef(c))}</span>` : ""}</div></a></div>`;
+          <div class="legende"><span class="num">${esc(String(c.numero).padStart(3, "0"))}</span><span class="nom">${esc(c.nom)}</span>${prixRef(c) !== null || prixOffre(c) !== null ? `<span class="prix-mini">${textePrix(c, prixRef(c))}</span>` : ""}</div></a></div>`;
       }).join("")}</div>${reste > 0 ? `<button type="button" class="plus" id="gPlus">Afficher plus (${reste.toLocaleString("fr-FR")} restantes)</button>` : ""}` : '<p class="vide">Aucune carte du classeur ne correspond à ces filtres.</p>';
       const plus = document.getElementById("gPlus");
       if (plus) plus.onclick = () => { montrees += PAGE; rendu(); };
@@ -1443,7 +1485,7 @@
   const carteTiree = (x, i, cls) => `<button type="button" class="carte-tiree ${cls || ""} t-${palierCarte(x)} rang-${x.rang}${x.foil ? " foil" : ""}${x.c.orientation === "landscape" ? " paysage" : ""}" data-i="${i}" style="--i:${Math.min(i, 40)}" aria-label="Carte face cachée ${i + 1}">
         <span class="face dos"><img src="${esc(dosCarte(x.c))}" alt="" draggable="false"></span>
         <span class="face recto"><img${tourne(x.c)} src="${esc(taille(x.c.image, 400))}" alt="${esc(x.c.nom)}"${i >= 140 ? ' loading="lazy"' : ""}>${x.nouvelle ? '<em class="nouveau">Nouveau</em>' : ""}${x.foil ? '<em class="tag-foil">Foil</em>' : ""}</span>
-        <span class="legende-tirage">${esc(x.c.nom)}<b>${eur(prixTirage(x))}</b></span></button>`;
+        <span class="legende-tirage">${esc(x.c.nom)}<b>${textePrix(x.c, prixTirage(x))}</b></span></button>`;
 
   // Cartes d'un tirage ; avec plusieurs boosters, une rangée numérotée par booster.
   function grilleTirage(ordre, nb, cls) {
@@ -1639,7 +1681,7 @@
         b.classList.add("retournee");
         // La page suit la carte (ou la rangée) en cours de révélation.
         if (mode === "auto") (b.closest(".rangee-booster") || b).scrollIntoView({ block: "nearest", behavior: "smooth" });
-        b.setAttribute("aria-label", `${x.c.nom}${x.foil ? " foil" : ""}, ${eur(prixTirage(x))}`);
+        b.setAttribute("aria-label", `${x.c.nom}${x.foil ? " foil" : ""}, ${textePrix(x.c, prixTirage(x))}`);
         if (!rapide || x.rang >= 2) SON.jouer("retourner", x.rang);
         valeur += prixTirage(x); revelees++; majCompteur();
         if (p === "showcase" || p === "signee") { await attendre(450); vedette(x); await new Promise((ok) => { const t = setInterval(() => { if (!vedetteOuverte && !fileVedettes.length) { clearInterval(t); ok(); } }, 150); }); }
@@ -1704,7 +1746,7 @@
         <p class="vedette-palier">${NOM_PALIER[p]}</p>
         <div class="vedette-carte${x.c.orientation === "landscape" ? " paysage" : ""}"><img${tourne(x.c)} src="${esc(taille(x.c.image, 700))}" alt="${esc(x.c.nom)}"><i class="holo"></i><i class="reflet"></i></div>
         <h2>${esc(x.c.nom)}</h2>
-        <p class="vedette-prix">${eur(prixTirage(x))}${x.foil ? " · foil" : ""}</p>
+        <p class="vedette-prix">${textePrix(x.c, prixTirage(x))}${x.foil ? " · foil" : ""}</p>
         <button type="button" class="bouton-principal">Continuer</button>
       </div>`;
     document.body.appendChild(el);
@@ -1744,7 +1786,7 @@
       el.innerHTML = `<div class="loupe-contenu">
           <div class="loupe-carte${c.orientation === "landscape" ? " paysage" : ""}${x.foil ? " foil" : ""}"><img${tourne(c)} src="${esc(taille(c.image, 900))}" alt="${esc(c.nom)}">${x.foil ? '<i class="holo"></i>' : ""}<i class="reflet"></i></div>
           <div class="loupe-infos"><h2>${esc(c.nom)}</h2>
-            <p>${esc(c.rarete || "")}${x.foil ? " · foil" : ""} · <b>${eur(prixTirage(x))}</b>${liste.length > 1 ? ` · ${i + 1} / ${liste.length}` : ""}</p>
+            <p>${esc(c.rarete || "")}${x.foil ? " · foil" : ""} · <b>${textePrix(x.c, prixTirage(x))}</b>${liste.length > 1 ? ` · ${i + 1} / ${liste.length}` : ""}</p>
             <p class="loupe-actions"><a class="bouton-second" href="${lienCarte(c)}" data-fiche>Voir la fiche</a><button type="button" class="bouton-principal" data-fermer>Fermer</button></p></div>
         </div>
         ${liste.length > 1 ? `<button type="button" class="loupe-nav prec" data-nav="-1" aria-label="Carte précédente">‹</button><button type="button" class="loupe-nav suiv" data-nav="1" aria-label="Carte suivante">›</button>` : ""}`;
@@ -1826,7 +1868,7 @@
       const palier = palierCarte(x);
       if (!discret || x.rang >= 2) SON.jouer("retourner", x.rang);
       if (palier === "showcase" || palier === "signee") setTimeout(() => vedette(x), 450);
-      b.setAttribute("aria-label", `${x.c.nom}${x.foil ? " foil" : ""}, ${eur(prixTirage(x))}`);
+      b.setAttribute("aria-label", `${x.c.nom}${x.foil ? " foil" : ""}, ${textePrix(x.c, prixTirage(x))}`);
       if (cartes.every((k) => k.classList.contains("retournee"))) majVault();
     };
     cartes.forEach((b) => b.addEventListener("click", () => retourner(b)));
@@ -1850,7 +1892,8 @@
       for (const id of ids) {
         const c = PAR_ID.get(id), e = COL.cartes[id], p = c && c.prix;
         if (!p || !e) continue;
-        v += e.n * (p[cle] ?? p.tendance ?? 0) + e.f * (p.prix_unique ? (p[cle] ?? p.tendance ?? 0) : (p[cle + "_foil"] ?? p.tendance_foil ?? 0));
+        const n = p[cle] ?? p.tendance, f = p[cle + "_foil"] ?? p.tendance_foil;
+        v += e.n * (n ?? f ?? 0) + e.f * (f ?? n ?? 0);
       }
       const d = new Date(ref); d.setDate(d.getDate() - decalage);
       return { date: d, valeur: v, estime: true };
@@ -2667,7 +2710,7 @@
     app.onclick = null;
     if (!page) accueil();
     else if (page === "set") pageSet(arg, params);
-    else if (page === "carte") pageCarte(arg);
+    else if (page === "carte") pageCarte(idActuel(arg));
     else if (page === "promos") pagePromos(params);
     else if (page === "recherche") pageRecherche(params);
     else if (page === "collection") { if (window.RIFTBOUND_HISTO === undefined) { app.innerHTML = '<p class="vide conteneur">Chargement…</p>'; chargerHisto().then(() => { if (location.hash.startsWith("#/collection")) route(); }); return; } pageCollection(params); }

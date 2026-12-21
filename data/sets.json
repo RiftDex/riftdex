@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-21T13:02:43+00:00",
+ "genere_le": "2026-12-21T23:19:54+00:00",
  "prix_du": "2026-12-21T02:47:05+0100",
  "sources": [
   "https://playriftbound.com/fr-fr/card-gallery/",
@@ -13,7 +13,7 @@
    "nom_en": "Origins",
    "nb_officiel": 298,
    "categorie": "extension",
-   "nb_fiches": 370,
+   "nb_fiches": 356,
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b978bef29b49e1193eb3d3b87db652f25adae575-1920x1080.jpg?accountingTag=RB",
    "image_est_carte": false,
    "booster": {
@@ -44,7 +44,7 @@
    "nom_en": "Radiance",
    "nb_officiel": 167,
    "categorie": "extension",
-   "nb_fiches": 243,
+   "nb_fiches": 242,
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/06f598de7c6f88948da3d5144d40c966f2609931-3166x1781.jpg?accountingTag=RB",
    "image_est_carte": false,
    "booster": {
@@ -64,7 +64,7 @@
    "nom_en": "Spiritforged",
    "nb_officiel": 221,
    "categorie": "extension",
-   "nb_fiches": 321,
+   "nb_fiches": 302,
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/ae5e518ce8015ed5d796008422d61f16f0c9bbdc-1920x1080.jpg?accountingTag=RB",
    "image_est_carte": false,
    "booster": {
@@ -84,7 +84,7 @@
    "nom_en": "Unleashed",
    "nb_officiel": 219,
    "categorie": "extension",
-   "nb_fiches": 318,
+   "nb_fiches": 300,
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/d220b74840b42967277782e45579b320ae141175-2312x1300.jpg?accountingTag=RB",
    "image_est_carte": false,
    "booster": {
