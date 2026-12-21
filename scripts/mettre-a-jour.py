@@ -287,6 +287,28 @@ def images_tcgplayer(cartes, deja_utilises):
     return trouvees
 
 
+def images_dotgg(cartes):
+    """Visuels exacts relevés sur riftbound.gg (base dotgg) pour des promos absentes de TCGplayer.
+    Liste figée dans scripts/images-dotgg.json : uniquement les correspondances sans ambiguïté
+    (un seul produit Cardmarket et une seule promo dotgg de ce nom dans le même groupe).
+    L'image reste un lien vers static.dotgg.gg, jamais une copie."""
+    chemin = os.path.join(RACINE, "scripts", "images-dotgg.json")
+    if not os.path.exists(chemin):
+        return 0
+    with open(chemin, encoding="utf-8") as f:
+        table = json.load(f)["images"]
+    trouvees = 0
+    for c in cartes:
+        code = table.get(c["id"])
+        if not code or c.get("image_exacte") is not False:
+            continue
+        c["image"] = "https://static.dotgg.gg/riftbound/cards/%s.webp" % code
+        c["image_exacte"], c["image_source"] = True, "dotgg"
+        c["illustrateurs"] = []
+        trouvees += 1
+    return trouvees
+
+
 def runes_tcgplayer(cartes, sets):
     """Runes des extensions dont la galerie ne publie pas les runes (Spiritforged, Unleashed…).
     Le catalogue TCGplayer donne la rareté de chaque version : R01 commune (celle des boosters),
@@ -616,6 +638,7 @@ def main():
     print("Recherche des vraies images des promos (TCGplayer)…")
     deja = {c.get("tcgplayer_id") for c in cartes + nouvelles if c.get("tcgplayer_id")}
     n = images_tcgplayer(nouvelles, deja)
+    n += images_dotgg(nouvelles)
     # Jamais de visuel trompeur : sans image exacte, on garde l'image standard à part, en simple lien.
     for c in nouvelles:
         if c.get("image_exacte") is False:

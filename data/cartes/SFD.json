@@ -2670,60 +2670,6 @@
   }
  },
  {
-  "id": "sfd-054-221",
-  "code": "SFD-054/221",
-  "set": "SFD",
-  "numero": 54,
-  "nom": "Jax",
-  "sous_titre": "Unmatched",
-  "type": [
-   "Unité"
-  ],
-  "super_type": [
-   "Champion"
-  ],
-  "rarete": "Rare",
-  "rarete_id": "rare",
-  "domaines": [
-   "Calm"
-  ],
-  "domaines_id": [
-   "calm"
-  ],
-  "energie": 5,
-  "puissance": 5,
-  "power": 1,
-  "bonus_puissance": null,
-  "texte": "<p>[Deflect] (Opponents must pay :rb_rune_rainbow: to choose me with a spell or ability.)<br />Each Equipment in your hand has [Quick-Draw]. (It gains [Reaction]. When you play it, attach it to a unit you control.)</p>",
-  "effet": null,
-  "illustrateurs": [
-   "Envar Studio"
-  ],
-  "tags": [
-   "Jax",
-   "Icathia"
-  ],
-  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3d425589c74dbff818fa09db134fdd8bb7136420-744x1039.png?accountingTag=RB",
-  "orientation": "portrait",
-  "variante": "standard",
-  "source": "galerie officielle",
-  "prix": {
-   "id_produit": 866781,
-   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=866781",
-   "tendance": 0.19,
-   "moyenne_30j": 0.24,
-   "prix_bas": 0.02,
-   "moyenne_7j": 0.19,
-   "moyenne_1j": 0.2,
-   "tendance_foil": 0.14,
-   "moyenne_30j_foil": 0.14,
-   "moyenne_7j_foil": 0.13,
-   "moyenne_1j_foil": 0.17,
-   "prix_bas_foil": 0.02,
-   "appariement": "approximatif"
-  }
- },
- {
   "id": "sfd-055-221",
   "code": "SFD-055/221",
   "set": "SFD",
@@ -12062,6 +12008,61 @@
   }
  },
  {
+  "id": "sfd-054-221",
+  "code": "SFD-054-221",
+  "set": "SFD",
+  "numero": 54,
+  "nom": "Jax - Unmatched",
+  "sous_titre": null,
+  "type": [
+   "Unité"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Rare",
+  "rarete_id": "rare",
+  "domaines": [
+   "Calm"
+  ],
+  "domaines_id": [
+   "calm"
+  ],
+  "energie": 5,
+  "puissance": 5,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>[Deflect] (Opponents must pay :rb_rune_rainbow: to choose me with a spell or ability.)<br />Each Equipment in your hand has [Quick-Draw]. (It gains [Reaction]. When you play it, attach it to a unit you control.)</p>",
+  "effet": null,
+  "illustrateurs": [
+   "Envar Studio"
+  ],
+  "tags": [
+   "Jax",
+   "Icathia"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3d425589c74dbff818fa09db134fdd8bb7136420-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "riftcodex",
+  "tcgplayer_id": 666402,
+  "prix": {
+   "id_produit": 866781,
+   "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=866781",
+   "tendance": 0.19,
+   "moyenne_30j": 0.24,
+   "prix_bas": 0.02,
+   "moyenne_7j": 0.19,
+   "moyenne_1j": 0.2,
+   "tendance_foil": 0.14,
+   "moyenne_30j_foil": 0.14,
+   "moyenne_7j_foil": 0.13,
+   "moyenne_1j_foil": 0.17,
+   "prix_bas_foil": 0.02,
+   "appariement": "approximatif"
+  }
+ },
+ {
   "id": "sfd-054a-221",
   "code": "SFD-054a/221",
   "set": "SFD",
@@ -12603,6 +12604,45 @@
    "prix_bas_foil": 0.75,
    "appariement": "approximatif"
   }
+ },
+ {
+  "id": "sfd-119a-221",
+  "code": "SFD-119a/221",
+  "set": "SFD",
+  "numero": 119,
+  "nom": "Jax",
+  "sous_titre": "Unrelenting",
+  "type": [
+   "Unité"
+  ],
+  "super_type": [
+   "Champion"
+  ],
+  "rarete": "Showcase",
+  "rarete_id": "showcase",
+  "domaines": [
+   "Body"
+  ],
+  "domaines_id": [
+   "body"
+  ],
+  "energie": 4,
+  "puissance": 3,
+  "power": 1,
+  "bonus_puissance": null,
+  "texte": "<p>[Weaponmaster] (When you play me, you may [Equip] one of your Equipment to me for :rb_rune_rainbow: less, even if it's already attached.)<br />When you attach an Equipment to me, you may pay :rb_energy_1: to draw 1.</p>",
+  "effet": null,
+  "illustrateurs": [
+   "League Splash Team"
+  ],
+  "tags": [
+   "Jax",
+   "Icathia"
+  ],
+  "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a5796125bdb0af8ceb60cd0c5c273c6417e0f7da-744x1039.png?accountingTag=RB",
+  "orientation": "portrait",
+  "variante": "hors-série",
+  "source": "galerie officielle"
  },
  {
   "id": "sfd-120a-221",

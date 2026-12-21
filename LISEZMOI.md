@@ -3,7 +3,7 @@
 - **Ouvrir le site** : double-cliquez sur `index.html`. Aucun serveur nécessaire (les données sont dans `data/data.js`). Une connexion Internet est nécessaire pour les images et les polices.
 - **Mettre à jour cartes et prix** : `python scripts/mettre-a-jour.py` (Python 3.8+, rien à installer). Réécrit `data/`.
 - **Images** : jamais stockées en local, le site affiche les images officielles en ligne.
-- **Données** : galerie officielle FR (noms et textes des cartes en anglais, comme chez Riot), promos via Riftcodex, prix et promos de coffrets via les fichiers publics de Cardmarket, vraies images des promos via le catalogue TCGplayer (tcgcsv.com).
+- **Données** : galerie officielle FR (noms et textes des cartes en anglais, comme chez Riot), promos via Riftcodex, prix et promos de coffrets via les fichiers publics de Cardmarket, vraies images des promos via le catalogue TCGplayer (tcgcsv.com), complétées par une liste figée de visuels riftbound.gg/dotgg (`scripts/images-dotgg.json`, liens seulement).
 - **Prix** : tendance, moyenne 30 jours et prix le plus bas, en normal et en foil. Cardmarket publie un seul prix par carte, toutes langues confondues.
 - **En ligne** : le dépôt GitHub `riftdex` publie le site sur GitHub Pages. Une action GitHub met à jour cartes et prix chaque jour vers 6 h et republie le site.
 - **Mise à jour quotidienne sur ce PC** : double-cliquez une fois sur `scripts/planifier-mise-a-jour.bat` (tâche Windows chaque jour à 9 h, Python requis).
