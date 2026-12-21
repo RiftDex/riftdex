@@ -576,7 +576,7 @@
     return `<section class="prix" aria-label="Prix Cardmarket">
       <table><thead><tr><th></th><th>Tendance</th><th>Moyenne 30 jours</th><th>Prix le plus bas</th></tr></thead>
       <tbody>${lignes || '<tr><td colspan="4">Aucune vente récente.</td></tr>'}</tbody></table>
-      <p>Prix Cardmarket du ${D.prix_du ? new Date(D.prix_du).toLocaleDateString("fr-FR") : "jour"}, toutes langues confondues${p.appariement ? ", version estimée parmi plusieurs impressions" : ""}. <a href="${esc(p.url)}" target="_blank" rel="noopener">Voir les offres sur Cardmarket</a></p>
+      <p>Prix Cardmarket du ${D.prix_du ? new Date(D.prix_du).toLocaleDateString("fr-FR") : "jour"}, toutes langues confondues${p.appariement ? ", version estimée parmi plusieurs impressions" : ""}. <a href="${esc(p.url)}" target="_blank" rel="noopener">Voir les offres sur Cardmarket</a> · <a href="${esc(p.url + (p.url.includes("?") ? "&" : "?") + "sellerCountry=12&language=2")}" target="_blank" rel="noopener">Premier prix France (vendeurs FR, cartes FR)</a></p>
     </section>`;
   }
 
