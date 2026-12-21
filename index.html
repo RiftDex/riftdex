@@ -23,6 +23,7 @@
 <meta name="apple-mobile-web-app-title" content="Riftdex">
 <link rel="apple-touch-icon" href="assets/icones/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icones/icone-192.png">
+<script>if (location.hash.length > 2) document.documentElement.classList.add("autre-page");</script>
 </head>
 <body>
 <header class="barre">
@@ -30,7 +31,8 @@
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 16 16 30 3 16Z" fill="none" stroke="#d9b46a" stroke-width="2"/><path d="M16 8 23 16 16 24 9 16Z" fill="#8a7bff"/></svg>
     Riftdex
   </a>
-  <nav class="menu" aria-label="Navigation principale">
+  <button type="button" class="bouton-menu" id="boutonMenu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  <nav class="menu" id="menu" aria-label="Navigation principale">
     <a href="#/">Extensions</a>
     <a href="#/promos">Promos</a>
     <a href="#/recherche">Recherche</a>
@@ -44,7 +46,20 @@
     <input type="search" id="champRapide" placeholder="Chercher une carte" aria-label="Chercher une carte">
   </form>
 </header>
-<main id="app" tabindex="-1"></main>
+<main id="app" tabindex="-1"><section class="une" id="une">
+    <div class="une-texte">
+      <h1>Toutes les cartes Riftbound.</h1>
+      <p>Leur prix du jour, votre collection et vos decks au même endroit.</p>
+      <div class="une-actions"><a class="pilule pleine" href="#/recherche">Explorer les cartes</a><a class="pilule" href="#/gacha">Ouvrir un booster</a></div>
+    </div>
+    <div class="main-cartes">
+      <a href="#/carte/rad-sp5-005" style="--k:-2;--z:1"><img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ef6f277389bbb6361ef29a0332cd2cb34d4905aa-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600" srcset="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ef6f277389bbb6361ef29a0332cd2cb34d4905aa-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=360 360w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ef6f277389bbb6361ef29a0332cd2cb34d4905aa-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600 600w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ef6f277389bbb6361ef29a0332cd2cb34d4905aa-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=744 744w" sizes="(max-width: 860px) 66vw, 26vw" width="744" height="1039" alt="Seraphine, carte Radiance"></a>
+      <a href="#/carte/rad-sp2-005" style="--k:-1;--z:2"><img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f19416576af7d609b525d72884ca42cf8795bf74-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600" srcset="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f19416576af7d609b525d72884ca42cf8795bf74-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=360 360w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f19416576af7d609b525d72884ca42cf8795bf74-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600 600w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f19416576af7d609b525d72884ca42cf8795bf74-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=744 744w" sizes="(max-width: 860px) 66vw, 26vw" width="744" height="1039" alt="Akali, carte Radiance"></a>
+      <a href="#/carte/rad-sp1-005" style="--k:0;--z:3"><img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e4be56cd7dc8075298567c5b28ecc3e46b87bc57-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600" srcset="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e4be56cd7dc8075298567c5b28ecc3e46b87bc57-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=360 360w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e4be56cd7dc8075298567c5b28ecc3e46b87bc57-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600 600w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e4be56cd7dc8075298567c5b28ecc3e46b87bc57-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=744 744w" sizes="(max-width: 860px) 66vw, 26vw" width="744" height="1039" alt="Ahri, carte Radiance" fetchpriority="high"></a>
+      <a href="#/carte/rad-sp4-005" style="--k:1;--z:2"><img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1c1bc3c006b5acf9013e98072a135ae411b2ccac-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600" srcset="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1c1bc3c006b5acf9013e98072a135ae411b2ccac-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=360 360w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1c1bc3c006b5acf9013e98072a135ae411b2ccac-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600 600w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1c1bc3c006b5acf9013e98072a135ae411b2ccac-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=744 744w" sizes="(max-width: 860px) 66vw, 26vw" width="744" height="1039" alt="Kai'Sa, carte Radiance"></a>
+      <a href="#/carte/rad-sp3-005" style="--k:2;--z:1"><img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f79b82a0a56c2e4af641beb84762abcd6b058195-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600" srcset="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f79b82a0a56c2e4af641beb84762abcd6b058195-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=360 360w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f79b82a0a56c2e4af641beb84762abcd6b058195-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600 600w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f79b82a0a56c2e4af641beb84762abcd6b058195-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=744 744w" sizes="(max-width: 860px) 66vw, 26vw" width="744" height="1039" alt="Evelynn, carte Radiance"></a>
+    </div>
+  </section></main>
 <footer class="pied">
   <p>Site de fans non officiel. Riftbound et League of Legends sont des marques de Riot Games.
   Données issues de la <a href="https://playriftbound.com/fr-fr/card-gallery/" rel="noopener">galerie officielle</a>

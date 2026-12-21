@@ -214,33 +214,140 @@
   }
 
   /* ---------- Pages ---------- */
+  // La grande ouverture est écrite dans index.html : elle s'affiche avant même l'arrivée des données.
+  const UNE = document.getElementById("une");
+  const etagere = (id, libelle, contenu) => `<div class="etagere" id="${id}" role="group" aria-label="${libelle}" tabindex="0">${contenu}</div>
+        <div class="fleches"><button type="button" data-etagere="${id}" data-sens="-1" aria-label="Précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-etagere="${id}" data-sens="1" aria-label="Suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>`;
+
+  // Plus fortes variations depuis environ 7 jours, sur les cartes dont le prix est sûr et vaut au moins 3 €.
+  function mouvements() {
+    const H = window.RIFTBOUND_HISTO;
+    if (!H || H.dates.length < 2) return null;
+    const fin = H.dates.length - 1, cible = new Date(H.dates[fin]) - 7 * 864e5;
+    let deb = 0;
+    H.dates.forEach((d, i) => { if (+new Date(d) <= cible) deb = i; });
+    const l = [];
+    for (const c of CARTES) {
+      if (!c.image || !c.prix || c.prix.appariement || SETS.get(c.set)?.categorie !== "extension") continue;
+      const s = H.prix[c.id], a = s && s[deb] && s[deb][0], b = s && s[fin] && s[fin][0];
+      if (!a || !b || a < 3 || b < 3) continue;
+      l.push({ c, prix: b, v: (b - a) / a, pts: s.slice(deb, fin + 1).map((x) => x && x[0]).filter((x) => x != null) });
+    }
+    l.sort((x, y) => y.v - x.v);
+    return { depuis: H.dates[deb], hausses: l.filter((x) => x.v > 0.005).slice(0, 4), baisses: l.filter((x) => x.v < -0.005).slice(-4).reverse() };
+  }
+  function ligneMouvement(x) {
+    const min = Math.min(...x.pts), max = Math.max(...x.pts), n = x.pts.length - 1 || 1;
+    const trace = x.pts.map((v, i) => `${((i / n) * 100).toFixed(1)},${(max === min ? 14 : 26 - ((v - min) / (max - min)) * 24).toFixed(1)}`).join(" ");
+    const pct = `${x.v > 0 ? "+" : "−"}${Math.abs(x.v * 100).toLocaleString("fr-FR", { maximumFractionDigits: 0 })} %`;
+    return `<li><a href="${lienCarte(x.c)}"><span class="mini${x.c.orientation === "landscape" ? " paysage" : ""}"><img${tourne(x.c)} src="${esc(taille(x.c.image, 160))}" alt="" loading="lazy"></span>
+        <span class="qui"><b>${esc(x.c.nom)}</b><small>${esc(SETS.get(x.c.set).nom)}<span class="code-carte">, ${esc(x.c.code)}</span></small></span>
+        <svg class="trace" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="${trace}"/></svg>
+        <span class="combien"><b>${eur(x.prix)}</b><small>${pct}</small></span></a></li>`;
+  }
+
   function accueil() {
     menuActif("");
     const ext = D.sets.filter((s) => s.categorie === "extension");
     const pro = D.sets.filter((s) => s.categorie === "promo").sort((a, b) => a.ordre - b.ordre);
     const nb = (id) => (PAR_SET.get(id) || []).length;
-    const nbPromos = pro.reduce((t, s) => t + nb(s.id), 0);
     // Extensions de la plus récente à la plus ancienne : la première s'ouvre par défaut.
     const ordre = ["RAD", "VEN", "UNL", "SFD", "OGN", "OGS"];
     ext.sort((a, b) => (ordre.indexOf(a.id) + 99) % 99 - (ordre.indexOf(b.id) + 99) % 99);
-    app.innerHTML = `<section class="ouverture conteneur">
-        <h1>Bienvenue sur Riftdex</h1>
-        <p>Le Riftdex rassemble les ${CARTES.length.toLocaleString("fr-FR")} cartes de Riftbound, le jeu de cartes League of Legends, des Origines à Radiance, promos et coffrets compris. Consultez le prix Cardmarket de chaque carte, suivez votre collection, construisez vos decks et ouvrez des boosters virtuels dans le Pack Vault.</p>
-        <div class="faille">${ext.map((s, i) => `<a class="portail" style="--i:${i}" href="${lienSet(s.id)}">
-            <img src="${esc(taille(s.image, 1400))}" alt="" ${i > 2 ? 'loading="lazy"' : ""}>
-            <span class="sigle">${esc(s.id)}</span>
+    const image = (id, w) => { const c = PAR_ID.get(id); return c && c.image ? taille(c.image, w) : ""; };
+    // Page de classeur : les cartes possédées si la collection en contient, sinon un exemple avec des trous.
+    const miennes = Object.keys(COL.cartes).map((id) => PAR_ID.get(id)).filter((c) => c && c.image && c.orientation !== "landscape")
+      .sort((a, b) => (prixRef(b) || 0) - (prixRef(a) || 0)).slice(0, 6);
+    const exemple = ["ven-sp1-006", "ven-sp2-006", "ven-sp3-006", "ven-sp4-006", "ven-sp5-006", "ven-sp6-006"].map((id) => PAR_ID.get(id)).filter((c) => c && c.image);
+    const pochettes = miennes.length ? miennes : exemple;
+    const total = totaux(Object.keys(COL.cartes));
+    const suite = document.createElement("div");
+    suite.className = "suite";
+    suite.innerHTML = `<section class="conteneur bloc-accueil">
+        <h2>Choisissez votre extension.</h2>
+        <p class="accroche">${CARTES.length.toLocaleString("fr-FR")} cartes et variantes, d'Origines à Radiance.</p>
+        <div class="faille">${ext.map((s, i) => `<a class="portail" href="${lienSet(s.id)}">
+            <img src="${esc(taille(s.image, 1200))}" alt="" ${i > 1 ? 'loading="lazy"' : ""}>
             <span class="nom"><h3>${esc(s.nom)}</h3><p>${s.nb_officiel ? s.nb_officiel + " cartes, " : ""}${nb(s.id)} versions au total</p></span>
           </a>`).join("")}</div>
-        <div class="bilan"><span><b>${CARTES.length.toLocaleString("fr-FR")}</b>cartes et variantes</span><span><b>${ext.length}</b>extensions</span><span><b>${nbPromos}</b>cartes promo</span></div>
       </section>
-      <section class="conteneur">
-        <h2>Promos et coffrets</h2>
-        <p class="chapeau">Proving Grounds, Nexus Night, coffrets (K/DA, Secret Garden, T1), Project K et légendes promotionnelles.</p>
-        <div class="promos-rangee">${pro.map((s) => `<a class="bandeau" href="${lienSet(s.id)}">
-            <img src="${esc(taille(s.image, 900))}" alt="" loading="lazy">
-            <div><h3>${esc(s.nom.split(" : ")[0])}</h3><p>${s.nom.includes(" : ") ? esc(s.nom.split(" : ")[1]) + ", " : ""}${nb(s.id)} cartes</p></div></a>`).join("")}</div>
+      <section class="bloc-accueil marche">
+        <div class="conteneur">
+          <h2>Les prix qui bougent.</h2>
+          <p class="accroche" id="marcheDepuis">Prix de référence Cardmarket, relevés chaque jour.</p>
+          <div class="marche-listes" id="marcheListes"></div>
+        </div>
+      </section>
+      <section class="bloc-accueil coffre">
+        <div class="conteneur">
+          <h2>Déchirez un booster.</h2>
+          <p class="accroche">Le Pack Vault tire vos cartes avec des chances proches des vrais boosters. C'est gratuit, et vos tirages restent à part de votre vraie collection.</p>
+          <a class="pilule pleine" href="#/gacha">Ouvrir un booster</a>
+        </div>
+        <div class="rang-boosters" aria-hidden="true">${ext.slice().reverse().filter((s) => s.booster).map((s) => `<span class="booster-plat">${visuelBooster(s, 500)}</span>`).join("")}</div>
+      </section>
+      <section class="conteneur bloc-accueil">
+        <h2>Suivez ce que vous possédez.</h2>
+        <div class="outils">
+          <a class="outil classeur" href="#/collection">
+            <span class="outil-texte"><h3>Ma collection</h3><p>${total.differentes ? `${(total.normales + total.foils).toLocaleString("fr-FR")} cartes, ${eur(total.tendance)} au prix de référence.` : "Notez vos cartes : leur valeur se met à jour chaque jour."}</p></span>
+            <span class="pochettes" aria-hidden="true">${pochettes.map((c, i) => `<i class="${!miennes.length && (i === 2 || i === 4) ? "vide-poche" : ""}"><img src="${esc(taille(c.image, 260))}" alt="" loading="lazy"></i>`).join("")}</span></a>
+          <a class="outil decks" href="#/deck">
+            <span class="outil-texte"><h3>Mes decks</h3><p>Règles vérifiées pendant la construction, avec le prix des cartes qui vous manquent.</p></span>
+            <span class="eventail" aria-hidden="true">${["ogn-066a-298", "ogn-076a-298", "sfd-082a-221"].filter((id) => image(id, 1)).map((id) => `<img src="${esc(image(id, 300))}" alt="" loading="lazy">`).join("")}</span></a>
+          <a class="outil souhaits" href="#/souhaits">
+            <span class="outil-texte"><h3>Liste de souhaits</h3><p>Fixez un prix, le site vous prévient quand la carte passe en dessous.</p></span>
+            <svg class="seuil" viewBox="0 0 300 120" aria-hidden="true"><path class="ligne-seuil" d="M0 78H300"/><path class="cours" d="M0 28C40 22 62 46 96 42S150 20 178 44 214 92 246 94"/><circle cx="246" cy="94" r="6"/></svg></a>
+        </div>
+      </section>
+      <section class="bloc-accueil">
+        <div class="conteneur"><h2>Promos et coffrets.</h2>
+          <p class="accroche">Nexus Night, K/DA, T1, Secret Garden et légendes métal. <a href="#/promos">Voir toutes les promos</a></p></div>
+        ${etagere("rayonPromos", "Promos et coffrets", pro.map((s) => `<a class="affiche" href="${lienSet(s.id)}">
+            <img src="${esc(taille(s.image, 700))}" alt="" loading="lazy">
+            <span><h3>${esc(s.nom.split(" : ")[0])}</h3><p>${nb(s.id)} carte${nb(s.id) > 1 ? "s" : ""}</p></span></a>`).join(""))}
       </section>`;
+    app.replaceChildren(UNE, suite);
+    suite.querySelectorAll("[data-etagere]").forEach((b) => b.addEventListener("click", () => {
+      const e = document.getElementById(b.dataset.etagere);
+      e.scrollBy({ left: b.dataset.sens * e.clientWidth * 0.8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }));
+    const rayon = document.getElementById("rayonPromos");
+    const etatFleches = () => {
+      const [g, d] = suite.querySelectorAll("[data-etagere]");
+      g.disabled = rayon.scrollLeft < 8;
+      d.disabled = rayon.scrollLeft > rayon.scrollWidth - rayon.clientWidth - 8;
+    };
+    rayon.addEventListener("scroll", etatFleches, { passive: true });
+    etatFleches();
+    // L'historique des prix n'est chargé que si le visiteur descend jusque-là.
+    const zone = document.getElementById("marcheListes");
+    const remplir = () => chargerHisto().then(() => {
+      if (!zone.isConnected) return;
+      const m = mouvements();
+      if (!m || (!m.hausses.length && !m.baisses.length)) { zone.closest("section").hidden = true; return; }
+      document.getElementById("marcheDepuis").textContent = `Prix de référence Cardmarket, évolution depuis le ${new Date(m.depuis).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}. Cartes à 3 € ou plus.`;
+      zone.innerHTML = [["hausse", "En hausse", m.hausses], ["baisse", "En baisse", m.baisses]].filter((x) => x[2].length)
+        .map(([k, t, l]) => `<div class="${k}"><h3>${t}</h3><ol>${l.map(ligneMouvement).join("")}</ol></div>`).join("");
+    });
+    const guet = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) { guet.disconnect(); remplir(); } }, { rootMargin: "600px" });
+    guet.observe(zone);
   }
+  // La main de cartes s'ouvre un peu plus quand la souris passe d'un bord à l'autre.
+  if (UNE && matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    UNE.addEventListener("pointermove", (e) => UNE.style.setProperty("--souris", ((e.clientX / innerWidth) * 2 - 1).toFixed(3)));
+    UNE.addEventListener("pointerleave", () => UNE.style.removeProperty("--souris"));
+  }
+  // Menu du téléphone : un bouton ouvre la liste complète en plein écran.
+  const boutonMenu = document.getElementById("boutonMenu");
+  const ouvrirMenu = (oui) => {
+    document.documentElement.classList.toggle("menu-ouvert", oui);
+    boutonMenu.setAttribute("aria-expanded", oui ? "true" : "false");
+    boutonMenu.setAttribute("aria-label", oui ? "Fermer le menu" : "Menu");
+  };
+  boutonMenu.addEventListener("click", () => ouvrirMenu(boutonMenu.getAttribute("aria-expanded") !== "true"));
+  document.getElementById("menu").addEventListener("click", (e) => { if (e.target.closest("a")) ouvrirMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && boutonMenu.getAttribute("aria-expanded") === "true") { ouvrirMenu(false); boutonMenu.focus(); } });
 
   // Liste filtrable, utilisée par les pages Set, Promos et Recherche.
   // Sur téléphone, les filtres secondaires sont repliés derrière un bouton « Filtres » (voir .filtres-plus dans style.css).
@@ -435,11 +542,11 @@
     const coutManque = manquent.reduce((t, c) => t + prixUnitaire(c, foilSeul(c) ? "f" : "n", "tendance"), 0);
     const aDesCartes = l.some((c) => COL.cartes[c.id]);
     const blocManque = !aDesCartes || !std.length ? "" : manquent.length
-      ? `<div class="manque-set"><dt>Il vous manque</dt><dd>${manquent.length} / ${std.length}</dd><span>cartes du set de base, environ ${eur(coutManque)} au prix de référence. <a href="${lienSet(id)}?var=standard&amp;poss=manque">Voir les cartes manquantes</a></span></div>`
-      : `<div class="manque-set complet"><dt>Set de base</dt><dd>Complet ✓</dd><span>vous avez une version standard de chaque carte</span></div>`;
+      ? `<div class="manque-set"><dt>Il vous manque</dt><dd>${manquent.length} / ${std.length}</dd><dd class="detail">cartes du set de base, environ ${eur(coutManque)} au prix de référence. <a href="${lienSet(id)}?var=standard&amp;poss=manque">Voir les cartes manquantes</a></dd></div>`
+      : `<div class="manque-set complet"><dt>Set de base</dt><dd>Complet ✓</dd><dd class="detail">vous avez une version standard de chaque carte</dd></div>`;
     const encart = `<dl class="master-set">
-        <div><dt>Master set</dt><dd>${eur(master)}</dd><span>${exemplaires.toLocaleString("fr-FR")} exemplaires : toutes les versions, en normale et en foil</span></div>
-        ${!promo ? `<div><dt>Set de base</dt><dd>${eur(base)}</dd><span>une version standard de chaque carte</span></div>` : ""}
+        <div><dt>Master set</dt><dd>${eur(master)}</dd><dd class="detail">${exemplaires.toLocaleString("fr-FR")} exemplaires : toutes les versions, en normale et en foil</dd></div>
+        ${!promo ? `<div><dt>Set de base</dt><dd>${eur(base)}</dd><dd class="detail">une version standard de chaque carte</dd></div>` : ""}
         ${blocManque}
       </dl>${sansPrix ? `<p class="master-note">${sansPrix} carte${sansPrix > 1 ? "s" : ""} sans prix sur Cardmarket, non comptée${sansPrix > 1 ? "s" : ""}. Prix de référence (tendance) Cardmarket.</p>` : `<p class="master-note">Prix de référence (tendance) Cardmarket.</p>`}`;
     listeFiltrable(banniere(s, fil, texte, encart), l, params, "set/" + encodeURIComponent(id), {});
@@ -574,7 +681,7 @@
     const lignes = p.prix_unique ? ligne("Prix", p.tendance, p.moyenne_30j, p.prix_bas)
       : ligne("Normale", p.tendance, p.moyenne_30j, p.prix_bas) + ligne("Foil", p.tendance_foil, p.moyenne_30j_foil, p.prix_bas_foil);
     return `<section class="prix" aria-label="Prix Cardmarket">
-      <table><thead><tr><th></th><th>Tendance</th><th>Moyenne 30 jours</th><th>Prix le plus bas</th></tr></thead>
+      <table><thead><tr><th><span class="lecteur">Finition</span></th><th>Tendance</th><th>Moyenne 30 jours</th><th>Prix le plus bas</th></tr></thead>
       <tbody>${lignes || '<tr><td colspan="4">Aucune vente récente.</td></tr>'}</tbody></table>
       <p>Prix Cardmarket du ${D.prix_du ? new Date(D.prix_du).toLocaleDateString("fr-FR") : "jour"}, toutes langues confondues${p.appariement ? ", version estimée parmi plusieurs impressions" : ""}. <a href="${esc(p.url)}" target="_blank" rel="noopener">Voir les offres sur Cardmarket</a> · <a href="${esc(p.url + (p.url.includes("?") ? "&" : "?") + "sellerCountry=12&language=2")}" target="_blank" rel="noopener">Premier prix France (vendeurs FR, cartes FR)</a></p>
     </section>`;
@@ -2385,7 +2492,10 @@
     const [chemin, qs] = h.split("?");
     const params = new URLSearchParams(qs || "");
     const [page, arg] = chemin.split("/").map(decodeURIComponent);
-    document.title = "Riftdex : toutes les cartes Riftbound";
+    const TITRES = { promos: "Promos et coffrets", recherche: "Recherche", collection: "Ma collection", gacha: "Pack Vault", deck: "Decks", statistiques: "Statistiques" };
+    const titre = page === "set" ? SETS.get(arg)?.nom : TITRES[page];
+    document.title = titre ? titre + " : Riftdex" : "Riftdex : toutes les cartes Riftbound";
+    document.documentElement.classList.toggle("autre-page", !!page);
     app.onclick = null;
     if (!page) accueil();
     else if (page === "set") pageSet(arg, params);
