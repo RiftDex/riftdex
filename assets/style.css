@@ -589,7 +589,6 @@ body.scene-ouverte { overflow: hidden; }
 .vedette-prix { margin: 0; color: var(--or-pale); font-weight: 600; animation: scene-in .6s ease both 1s; }
 .vedette .bouton-principal { margin-top: 8px; animation: scene-in .6s ease both 1.2s; }
 @media (prefers-reduced-motion: reduce) { .vedette, .vedette-carte, .vedette-palier, .soleil, .paillettes i { animation: none !important; } }
-.filtres-gacha { top: 61px; } .filtres .case { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 
 /* ---------- Booster en vraie 3D (WebGL) et révélation ---------- */
 .scene-booster.mode-3d { display: block; background: radial-gradient(ellipse at 50% 50%, rgba(40,30,95,.7), rgba(6,5,16,.97) 70%); }
@@ -718,43 +717,12 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
 }
 @media (max-width: 860px) { .fiche > * { min-width: 0; } .fiche .visuel { max-width: min(380px, 100%); } }
 
-/* ---------- Filtres repliables (téléphone) ---------- */
-.filtres-plus { display: contents; }
-.bouton-filtres { display: none; }
+/* ---------- Filtres du constructeur de deck (téléphone) ---------- */
 @media (max-width: 860px) {
-  .filtres.repliables { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px 8px; padding: 10px 0; }
-  .filtres.repliables input[type=search] { width: 100%; max-width: none; min-width: 0; }
-  .bouton-filtres {
-    display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 12px;
-    background: var(--encre); color: var(--parchemin); border: 1px solid var(--trait); border-radius: 6px;
-    font: inherit; font-size: .92rem; cursor: pointer;
-  }
-  .bouton-filtres svg { width: 16px; height: 16px; color: var(--or); }
-  .bouton-filtres[aria-expanded=true] { border-color: var(--or); background: var(--encre-2); }
-  .nb-filtres { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--or); color: var(--abysse); font-size: .72rem; font-weight: 700; line-height: 18px; text-align: center; }
-  .nb-filtres[hidden] { display: none; }
-  .filtres.repliables .bouton-filtres { grid-row: 1; grid-column: 2; }
-  .filtres.repliables .vue { margin-left: 0; grid-row: 1; grid-column: 3; }
-  .filtres.repliables .vue button { padding: 8px 10px; }
-  .filtres-plus { display: none; }
-  .filtres.ouverts .filtres-plus {
-    display: grid; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 12px 10px;
-    padding: 12px; background: rgba(31, 27, 58, .6); border: 1px solid var(--trait); border-radius: 8px;
-  }
-  .filtres-plus .domaines-filtre { grid-column: 1 / -1; justify-content: space-between; }
-  .filtres-plus .domaines-filtre button { width: 42px; height: 42px; padding: 7px; }
-  .filtres-plus .domaines-filtre img { width: 26px; height: 26px; }
-  .filtres-plus label { flex-direction: column; align-items: stretch; gap: 4px; font-size: .78rem; min-width: 0; }
-  .filtres-plus label select { width: 100%; min-width: 0; }
-  .filtres-plus label.case { flex-direction: row; align-items: center; grid-column: 1 / -1; font-size: .88rem; }
-  .filtres-plus .rapide { grid-column: 1 / -1; flex-wrap: wrap; order: 1; }
-  .filtres-plus .rapide > button { flex: 1 1 100%; }
-  .filtres-plus .rapide-options { flex: 1 1 100%; }
-  .filtres-plus .rapide-options select { flex: 1; min-width: 0; }
   /* Filtres du constructeur de deck : recherche pleine largeur, puis deux listes côte à côte. */
-  .filtres:not(.repliables) input[type=search] { flex: 1 1 100%; max-width: none; }
-  .filtres:not(.repliables) label { flex: 1 1 40%; }
-  .filtres:not(.repliables) label select { flex: 1; min-width: 0; }
+  .filtres input[type=search] { flex: 1 1 100%; max-width: none; }
+  .filtres label { flex: 1 1 40%; }
+  .filtres label select { flex: 1; min-width: 0; }
 }
 
 /* ---------- Vitrine des boosters : carrousel en profondeur ---------- */
@@ -862,16 +830,6 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
   .mode-multi .pack-nb-3d { top: auto; bottom: 22px; left: 50%; transform: translateX(-50%); }
 }
 
-/* ---------- Filtres tag, illustrateur, prix, collection ---------- */
-.filtres #fTag, .filtres #fIll { max-width: 170px; }
-.prix-filtre { display: inline-flex; gap: 6px; align-items: center; }
-.prix-filtre input[type=number] { width: 68px; }
-@media (max-width: 860px) {
-  .filtres-plus .prix-filtre { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .filtres-plus .prix-filtre input[type=number] { width: 100%; min-width: 0; }
-  .filtres #fTag, .filtres #fIll { max-width: none; }
-}
-
 /* ---------- Cartes manquantes d'un set ---------- */
 .master-set .manque-set { border-top-color: var(--faille); }
 .master-set .manque-set a { color: var(--or-pale); white-space: nowrap; }
@@ -953,8 +911,6 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
   .rev-table .carte-tiree .recto { inset: 0; }
 }
 .g-curseur[hidden] { display: none; }
-.prix-filtre input[type=number] { background: var(--encre); color: var(--parchemin); border: 1px solid var(--trait); border-radius: 6px; padding: 9px 10px; font: inherit; font-size: .95rem; }
-.prix-filtre input[type=number]::placeholder { color: #7f799f; }
 
 /* ---------- Pack Vault : plusieurs boosters, une rangée par booster ---------- */
 .revelation.multiple .rev-table { display: flex; flex-direction: column; gap: 10px; width: min(1300px, 100%); max-height: 64vh; overflow-y: auto; padding: 6px; }
@@ -1142,3 +1098,94 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
 @media (max-width: 360px) { .une-actions .pilule { padding: 11px 12px; font-size: .9rem; } }
 .menu a { white-space: nowrap; }
 @media (min-width: 861px) and (max-width: 1180px) { .barre { gap: 20px; } .menu { gap: 16px; font-size: .94rem; } #champRapide { width: clamp(100px, calc(100vw - 762px), 170px); } }
+
+/* ---------- Barre de filtres : une ligne d'outils, un panneau replié, des puces ---------- */
+.outils-liste {
+  position: sticky; top: 68px; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 14px 0;
+}
+/* Une fois collée en haut, la barre prend un fond plein sur toute la largeur. */
+.outils-liste.collee { background: var(--abysse); box-shadow: 0 0 0 100vmax var(--abysse), 0 1px 0 100vmax var(--trait); clip-path: inset(0 -100vmax -1px); }
+/* La zone laisse la barre collée jusqu'en bas des résultats. */
+.zone-filtres { display: contents; }
+.outils-liste, .panneau-filtres, .bilan-filtres { --h: 44px; }
+.outils-liste select, .panneau-filtres select, .bilan-filtres select {
+  appearance: none; -webkit-appearance: none; height: var(--h); padding: 0 36px 0 14px; border-radius: 10px; max-width: 100%;
+  text-overflow: ellipsis; cursor: pointer;
+  background: var(--encre) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9a3c6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center / 18px;
+}
+.outils-liste select:hover, .panneau-filtres select:hover, .bilan-filtres select:hover { border-color: #554d8c; }
+.outils-liste select:focus-visible, .panneau-filtres select:focus-visible, .bilan-filtres select:focus-visible { outline-offset: 0; border-radius: 10px; }
+.champ-recherche { position: relative; flex: 1 1 260px; min-width: 200px; }
+.champ-recherche svg { position: absolute; left: 14px; top: 50%; width: 19px; margin-top: -9.5px; color: var(--brume); pointer-events: none; }
+.champ-recherche input[type=search] { width: 100%; height: var(--h); padding: 0 14px 0 42px; border-radius: 10px; }
+.champ-recherche input[type=search]:focus-visible { outline: none; border-color: var(--faille); box-shadow: 0 0 0 1px var(--faille); border-radius: 10px; }
+.outils-liste .domaines-filtre { gap: 4px; }
+.outils-liste .domaines-filtre button { width: 38px; height: 38px; padding: 7px; background: transparent; border-color: transparent; opacity: .8; }
+.outils-liste .domaines-filtre button:hover { opacity: 1; background: var(--encre-2); }
+.outils-liste .domaines-filtre button[aria-pressed=true] { opacity: 1; background: var(--encre-2); box-shadow: 0 0 0 2px var(--dom); }
+.bouton-filtres {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--h); padding: 0 16px; flex: none;
+  background: var(--encre); color: var(--parchemin); border: 1px solid var(--trait); border-radius: 10px; font: inherit; font-size: .95rem; cursor: pointer;
+}
+.bouton-filtres:hover { border-color: #554d8c; }
+.bouton-filtres[aria-expanded=true] { background: var(--encre-2); }
+.bouton-filtres svg { width: 18px; height: 18px; color: var(--brume); }
+.nb-filtres { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--or); color: var(--abysse); font-size: .75rem; font-weight: 700; line-height: 20px; text-align: center; }
+.nb-filtres[hidden] { display: none; }
+.champ-tri { flex: none; }
+.champ-tri span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.outils-liste .vue { margin-left: 0; flex: none; height: var(--h); border-radius: 10px; }
+.outils-liste .vue button { width: 42px; padding: 0; display: grid; place-items: center; }
+.outils-liste .vue button:focus-visible { outline-offset: -3px; }
+.outils-liste .vue svg { width: 19px; height: 19px; }
+
+.panneau-filtres { display: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 14px; padding: 4px 0 20px; }
+.filtres-ouverts .panneau-filtres { display: grid; }
+.panneau-filtres .champ { min-width: 0; }
+.panneau-filtres .champ > span { display: block; margin-bottom: 6px; color: var(--brume); font-size: .85rem; }
+.panneau-filtres .champ > select { width: 100%; }
+.panneau-filtres .champ.actif > select, .panneau-filtres .champ.actif .fourchette { border-color: var(--or); }
+.fourchette { display: flex; align-items: center; height: var(--h); background: var(--encre); border: 1px solid var(--trait); border-radius: 10px; }
+.fourchette:focus-within { border-color: var(--faille); box-shadow: 0 0 0 1px var(--faille); }
+.fourchette i { font-style: normal; color: var(--brume); font-size: .85rem; }
+.fourchette input { flex: 1; width: 0; min-width: 0; height: 100%; padding: 0 14px; background: none; border: 0; color: var(--parchemin); font: inherit; font-size: .95rem; -moz-appearance: textfield; }
+.fourchette input:focus-visible { outline: none; }
+.fourchette input::placeholder { color: #8f89ae; }
+.fourchette input::-webkit-inner-spin-button { display: none; }
+
+.bilan-filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 36px; margin: 0 0 16px; }
+.bilan-filtres .compteur { margin: 0; }
+.puces { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+.puce-filtre { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px 0 13px; border-radius: 16px; border: 0; background: var(--encre-2); color: var(--parchemin); font: inherit; font-size: .88rem; cursor: pointer; }
+.puce-filtre:hover { background: var(--trait); }
+.puce-filtre svg { width: 15px; height: 15px; color: var(--brume); }
+.puce-filtre:focus-visible { border-radius: 16px; }
+.tout-effacer { border: 0; background: none; color: var(--or-pale); font: inherit; font-size: .88rem; cursor: pointer; padding: 0 6px; text-decoration: underline; text-underline-offset: 3px; }
+.bilan-filtres .rapide { gap: 8px; }
+.bilan-filtres .rapide select { --h: 36px; font-size: .88rem; padding-left: 12px; }
+.bilan-filtres .rapide > button { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; white-space: nowrap; border-radius: 10px; font-size: .88rem; }
+.bilan-filtres .case { display: flex; align-items: center; gap: 8px; color: var(--brume); font-size: .9rem; cursor: pointer; }
+@media (min-width: 861px) { .puce-dom { display: none; } }
+@media (min-width: 861px) and (max-width: 1060px) {
+  .outils-liste { flex-wrap: wrap; }
+  .champ-recherche { flex-basis: 100%; }
+  .outils-liste .bouton-filtres { margin-left: auto; }
+}
+@media (max-width: 860px) {
+  .outils-liste { position: static; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; }
+  .champ-recherche { grid-column: 1 / -1; min-width: 0; }
+  .champ-tri select { width: 100%; padding-left: 12px; padding-right: 30px; background-position: right 7px center; }
+  .champ-tri:last-child { grid-column: 2 / -1; }
+  .bouton-filtres { padding: 0 12px; gap: 6px; }
+  .outils-liste .vue button { width: 38px; }
+  .outils-liste .domaines-filtre { display: none; grid-column: 1 / -1; order: 1; justify-content: space-between; padding-top: 4px; }
+  .filtres-ouverts .outils-liste .domaines-filtre { display: flex; }
+  .outils-liste .domaines-filtre button { width: 44px; height: 44px; }
+  .outils-liste .domaines-filtre img { width: 28px; height: 28px; }
+  .panneau-filtres { grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+  .bilan-filtres .puces { order: 1; flex: 1 0 100%; }
+  .bilan-filtres .puces:empty { display: none; }
+  .bilan-filtres .rapide, .bilan-filtres .case { margin-left: auto; }
+  .bilan-filtres .rapide { flex-wrap: wrap; justify-content: flex-end; }
+  .bilan-filtres .rapide:has(.rapide-options:not([hidden])) { flex: 1 0 100%; justify-content: space-between; }
+}

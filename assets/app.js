@@ -349,25 +349,72 @@
   document.getElementById("menu").addEventListener("click", (e) => { if (e.target.closest("a")) ouvrirMenu(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && boutonMenu.getAttribute("aria-expanded") === "true") { ouvrirMenu(false); boutonMenu.focus(); } });
 
-  // Liste filtrable, utilisée par les pages Set, Promos et Recherche.
-  // Sur téléphone, les filtres secondaires sont repliés derrière un bouton « Filtres » (voir .filtres-plus dans style.css).
+  // Barre de filtres commune (extensions, promos, recherche, collection, Pack Vault) :
+  // une ligne d'outils toujours visible, un panneau de critères replié et des puces pour les filtres en cours.
   let FILTRES_OUVERTS = false;
-  const boutonFiltres = () => `<button type="button" class="bouton-filtres" aria-expanded="${FILTRES_OUVERTS}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Filtres<span class="nb-filtres" hidden></span></button>`;
-  function brancherFiltres(f, compter) {
-    const b = f.querySelector(".bouton-filtres"), nb = b.querySelector(".nb-filtres");
-    f.classList.toggle("ouverts", FILTRES_OUVERTS);
-    b.addEventListener("click", () => {
-      FILTRES_OUVERTS = !FILTRES_OUVERTS;
-      f.classList.toggle("ouverts", FILTRES_OUVERTS);
-      b.setAttribute("aria-expanded", FILTRES_OUVERTS);
+  const icoTrait = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
+  const ICO_LOUPE = "M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM15.5 15.5 20 20", ICO_FILTRES = "M4 6h16M7 12h10M10 18h4",
+    ICO_GRILLE = "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z", ICO_LISTE = "M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01";
+  const champ = (libelle, id, options) => `<label class="champ"><span>${libelle}</span><select id="${id}">${options}</select></label>`;
+  function barreFiltres({ nom, idQ, q, attrDom, doms, dom, tri, vue, champs, actions }) {
+    return `<div class="outils-liste" role="group" aria-label="${nom}">
+        <label class="champ-recherche">${icoTrait(ICO_LOUPE)}<input type="search" id="${idQ}" placeholder="Nom, texte, tag, illustrateur" value="${esc(q)}" aria-label="Chercher dans ces cartes" autocomplete="off"></label>
+        <div class="domaines-filtre" role="group" aria-label="Domaines">${doms.map((d) => `<button type="button" data-${attrDom}="${d}" style="--dom:${DOM_VAR(d)}" aria-pressed="${dom.includes(d)}" aria-label="Domaine ${esc(NOM_DOM[d] || d)}" title="${esc(NOM_DOM[d] || d)}">${ico("domaines", d)}</button>`).join("")}</div>
+        <button type="button" class="bouton-filtres" aria-expanded="${FILTRES_OUVERTS}" aria-controls="panneauFiltres">${icoTrait(ICO_FILTRES)}Filtres<span class="nb-filtres" hidden></span></button>
+        <label class="champ-tri"><span>Trier</span>${tri}</label>
+        ${vue ? `<div class="vue" role="group" aria-label="Affichage"><button type="button" data-vue="grille" aria-pressed="${vue === "grille"}" aria-label="Grille" title="Grille">${icoTrait(ICO_GRILLE)}</button><button type="button" data-vue="liste" aria-pressed="${vue === "liste"}" aria-label="Liste" title="Liste">${icoTrait(ICO_LISTE)}</button></div>` : ""}
+      </div>
+      <div class="panneau-filtres" id="panneauFiltres" role="group" aria-label="Critères">${champs}</div>
+      <div class="bilan-filtres"><p class="compteur" id="compteur" aria-live="polite"></p><div class="puces"></div>${actions || ""}</div>`;
+  }
+  // Ouvre et ferme le panneau, compte les filtres et tient les puces à jour (une puce retirée vide son champ).
+  function brancherFiltres(zone) {
+    const barre = zone.querySelector(".outils-liste"), panneau = zone.querySelector(".panneau-filtres");
+    const bouton = barre.querySelector(".bouton-filtres"), nb = bouton.querySelector(".nb-filtres"), puces = zone.querySelector(".puces");
+    const ouvrir = (oui) => { FILTRES_OUVERTS = oui; zone.classList.toggle("filtres-ouverts", oui); bouton.setAttribute("aria-expanded", oui); };
+    ouvrir(FILTRES_OUVERTS);
+    new IntersectionObserver(([x]) => barre.classList.toggle("collee", x.boundingClientRect.top < 70 && x.intersectionRatio < 1), { threshold: 1, rootMargin: "-69px 0px 0px 0px" }).observe(barre);
+    bouton.addEventListener("click", () => {
+      // Barre collée en haut pendant le défilement : le panneau est plus haut dans la page, on y remonte.
+      const cache = FILTRES_OUVERTS && panneau.getBoundingClientRect().bottom < barre.getBoundingClientRect().bottom + 20;
+      ouvrir(cache || !FILTRES_OUVERTS);
+      if (FILTRES_OUVERTS && panneau.getBoundingClientRect().top < barre.getBoundingClientRect().bottom - 2)
+        scrollTo({ top: zone.parentElement.getBoundingClientRect().top + scrollY - 70, behavior: "smooth" });
     });
-    const majNb = () => { const n = compter(); nb.textContent = n; nb.hidden = !n; };
-    majNb();
-    return majNb;
+    const vider = (el) => { el.value = ""; el.dispatchEvent(new Event(el.tagName === "INPUT" ? "input" : "change")); };
+    function actifs() {
+      const l = [...barre.querySelectorAll(".domaines-filtre [aria-pressed=true]")].map((b) => ({ texte: b.title, dom: true, retirer: () => b.click() }));
+      for (const c of panneau.querySelectorAll(".champ")) {
+        const sel = c.querySelector("select"), prix = [...c.querySelectorAll("input[type=number]")];
+        let texte = "";
+        if (sel && sel.value) texte = sel.selectedOptions[0].textContent;
+        const [de, a] = prix.map((x) => x.value.replace(".", ","));
+        if (de && a) texte = `${de} à ${a} €`; else if (de) texte = `Dès ${de} €`; else if (a) texte = `Jusqu’à ${a} €`;
+        c.classList.toggle("actif", !!texte);
+        if (texte) l.push({ texte, retirer: () => (sel ? [sel] : prix.filter((x) => x.value)).forEach(vider) });
+      }
+      return l;
+    }
+    function maj() {
+      const l = actifs();
+      nb.textContent = l.length; nb.hidden = !l.length;
+      puces.innerHTML = l.map((x, i) => `<button type="button" class="puce-filtre${x.dom ? " puce-dom" : ""}" data-puce="${i}" aria-label="Retirer le filtre ${esc(x.texte)}">${esc(x.texte)}${icoTrait("M7 7l10 10M17 7 7 17")}</button>`).join("") +
+        (l.length > 1 ? '<button type="button" class="tout-effacer" data-puce="tout">Tout effacer</button>' : "");
+    }
+    puces.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-puce]");
+      if (!b) return;
+      const l = actifs();
+      (b.dataset.puce === "tout" ? l : [l[+b.dataset.puce]]).forEach((x) => x && x.retirer());
+      bouton.focus({ preventScroll: true });
+    });
+    maj();
+    return maj;
   }
 
+  // Liste filtrable, utilisée par les pages Set, Promos, Recherche et Ma collection.
   function listeFiltrable(titreHtml, base, params, route, options) {
-    FILTRES_OUVERTS = false; // chaque nouvelle page commence avec les filtres repliés
+    if (innerWidth <= 860) FILTRES_OUVERTS = false; // sur téléphone, chaque page commence avec les filtres repliés
     document.body.classList.toggle("mode-rapide", RAPIDE.actif);
     const etat = {
       q: params.get("q") || "",
@@ -396,37 +443,30 @@
 
     app.innerHTML = `${titreHtml}
       <div class="conteneur">
-      <div class="filtres repliables" role="group" aria-label="Filtres">
-        <input type="search" id="fQ" placeholder="Filtrer…" value="${esc(etat.q)}" aria-label="Filtrer par texte">
-        ${boutonFiltres()}
-        <div class="filtres-plus">
-        <div class="domaines-filtre" aria-label="Domaines">${doms.map((d) => `<button type="button" data-dom="${d}" style="--dom:${DOM_VAR(d)}" aria-pressed="${etat.dom.includes(d)}" aria-label="Domaine ${esc(NOM_DOM[d] || d)}" title="${esc(NOM_DOM[d] || d)}">${ico("domaines", d)}</button>`).join("")}</div>
-        <label>Type <select id="fType"><option value="">Tous</option>${types.map((t) => `<option ${t === etat.type ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
-        <label>Rareté <select id="fRar"><option value="">Toutes</option>${rars.map(([id, l]) => `<option value="${id}" ${id === etat.rar ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
-        ${options.choixSet ? `<label>Set <select id="fSet"><option value="">Tous</option>${D.sets.map((s) => `<option value="${s.id}" ${s.id === etat.set ? "selected" : ""}>${esc(s.nom)}</option>`).join("")}</select></label>` : ""}
-        ${vars.length > 1 ? `<label>Version <select id="fVar"><option value="">Toutes</option>${vars.map((v) => `<option value="${v}" ${v === etat.var ? "selected" : ""}>${esc(LIBELLE_VARIANTE[v] || "Standard")}</option>`).join("")}</select></label>` : ""}
-        ${tags.length > 1 ? `<label>Tag <select id="fTag"><option value="">Tous</option>${tags.map((t) => `<option ${t === etat.tag ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>` : ""}
-        ${ills.length > 1 ? `<label>Illustrateur <select id="fIll"><option value="">Tous</option>${ills.map((t) => `<option ${t === etat.ill ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>` : ""}
-        <span class="prix-filtre" role="group" aria-label="Prix de référence"><label>Prix min <input type="number" id="fPmin" min="0" step="0.5" inputmode="decimal" placeholder="0 €" value="${esc(etat.pmin)}"></label><label>Prix max <input type="number" id="fPmax" min="0" step="0.5" inputmode="decimal" placeholder="€" value="${esc(etat.pmax)}"></label></span>
-        ${options.collection ? "" : `<label>Collection <select id="fPoss"><option value="">Toutes les cartes</option><option value="oui" ${etat.poss === "oui" ? "selected" : ""}>Possédées</option><option value="manque" ${etat.poss === "manque" ? "selected" : ""}>Manquantes</option></select></label>`}
-        <div class="rapide">
-          <button type="button" id="fRapide" aria-pressed="${RAPIDE.actif}">Ajout rapide</button>
+      <div class="zone-filtres">${barreFiltres({
+        nom: "Filtres", idQ: "fQ", q: etat.q, attrDom: "dom", doms, dom: etat.dom, vue: etat.vue,
+        tri: `<select id="fTri"><option value="">Par numéro</option><option value="prix-desc" ${etat.tri === "prix-desc" ? "selected" : ""}>Prix décroissant</option><option value="prix-asc" ${etat.tri === "prix-asc" ? "selected" : ""}>Prix croissant</option><option value="nom" ${etat.tri === "nom" ? "selected" : ""}>Nom</option>${options.collection ? `<option value="valeur" ${etat.tri === "valeur" ? "selected" : ""}>Valeur possédée</option>` : ""}</select>`,
+        champs: (options.choixSet ? champ("Extension", "fSet", `<option value="">Toutes</option>${[["Extensions", (s) => s.categorie !== "promo"], ["Promos et coffrets", (s) => s.categorie === "promo"]].map(([g, f]) => `<optgroup label="${g}">${D.sets.filter(f).map((s) => `<option value="${s.id}" ${s.id === etat.set ? "selected" : ""}>${esc(s.nom)}</option>`).join("")}</optgroup>`).join("")}`) : "") +
+          champ("Type", "fType", `<option value="">Tous</option>${types.map((t) => `<option ${t === etat.type ? "selected" : ""}>${esc(t)}</option>`).join("")}`) +
+          champ("Rareté", "fRar", `<option value="">Toutes</option>${rars.map(([id, l]) => `<option value="${id}" ${id === etat.rar ? "selected" : ""}>${esc(l)}</option>`).join("")}`) +
+          (vars.length > 1 ? champ("Version", "fVar", `<option value="">Toutes</option>${vars.map((v) => `<option value="${v}" ${v === etat.var ? "selected" : ""}>${esc(LIBELLE_VARIANTE[v] || "Standard")}</option>`).join("")}`) : "") +
+          (tags.length > 1 ? champ("Tag", "fTag", `<option value="">Tous</option>${tags.map((t) => `<option ${t === etat.tag ? "selected" : ""}>${esc(t)}</option>`).join("")}`) : "") +
+          (ills.length > 1 ? champ("Illustrateur", "fIll", `<option value="">Tous</option>${ills.map((t) => `<option ${t === etat.ill ? "selected" : ""}>${esc(t)}</option>`).join("")}`) : "") +
+          (options.collection ? "" : champ("Ma collection", "fPoss", `<option value="">Toutes les cartes</option><option value="oui" ${etat.poss === "oui" ? "selected" : ""}>Possédées</option><option value="manque" ${etat.poss === "manque" ? "selected" : ""}>Manquantes</option>`)) +
+          `<div class="champ" role="group" aria-label="Prix de référence"><span>Prix en euros</span><div class="fourchette"><input type="number" id="fPmin" min="0" step="0.5" inputmode="decimal" placeholder="Min" aria-label="Prix minimum" value="${esc(etat.pmin)}"><i aria-hidden="true">à</i><input type="number" id="fPmax" min="0" step="0.5" inputmode="decimal" placeholder="Max" aria-label="Prix maximum" value="${esc(etat.pmax)}"></div></div>`,
+        actions: `<div class="rapide">
           <span class="rapide-options" ${RAPIDE.actif ? "" : "hidden"}>
             <select id="fFinition" aria-label="Finition ajoutée"><option value="n">Normale</option><option value="f" ${RAPIDE.finition === "f" ? "selected" : ""}>Foil</option></select>
             <select id="fAlbum" aria-label="Album"><option value="">Sans album</option>${COL.albums.map((a) => `<option value="${esc(a.id)}" ${a.id === RAPIDE.album ? "selected" : ""}>${esc(a.nom)}</option>`).join("")}</select>
           </span>
-        </div>
-        <label>Trier <select id="fTri"><option value="">Par numéro</option><option value="prix-desc" ${etat.tri === "prix-desc" ? "selected" : ""}>Prix décroissant</option><option value="prix-asc" ${etat.tri === "prix-asc" ? "selected" : ""}>Prix croissant</option><option value="nom" ${etat.tri === "nom" ? "selected" : ""}>Nom</option>${options.collection ? `<option value="valeur" ${etat.tri === "valeur" ? "selected" : ""}>Valeur possédée</option>` : ""}</select></label>
-        </div>
-        <div class="vue" role="group" aria-label="Affichage"><button type="button" data-vue="grille" aria-pressed="${etat.vue === "grille"}">Grille</button><button type="button" data-vue="liste" aria-pressed="${etat.vue === "liste"}">Liste</button></div>
-      </div>
-      <p class="compteur" id="compteur" aria-live="polite"></p>
+          <button type="button" id="fRapide" aria-pressed="${RAPIDE.actif}">Ajout rapide</button>
+        </div>`,
+      })}</div>
       <div id="resultats"></div></div>`;
 
     const res = document.getElementById("resultats");
     const compteur = document.getElementById("compteur");
-    const majNbFiltres = brancherFiltres(app.querySelector(".filtres"), () =>
-      etat.dom.length + [etat.type, etat.rar, etat.set, etat.var, etat.tri, etat.tag, etat.ill, etat.pmin || etat.pmax, etat.poss].filter(Boolean).length);
+    const majNbFiltres = brancherFiltres(app.querySelector(".zone-filtres"));
 
     function majUrl() {
       const p = new URLSearchParams();
@@ -562,9 +602,9 @@
 
   function pageRecherche(params) {
     menuActif("recherche");
-    listeFiltrable(`<section class="entete-simple conteneur"><h1>Recherche</h1><p>Cherchez par nom, texte de carte, illustrateur ou tag, puis affinez avec les filtres.</p></section>`,
+    listeFiltrable(`<section class="entete-simple conteneur"><h1>Recherche</h1></section>`,
       CARTES, params, "recherche", { choixSet: true });
-    document.getElementById("fQ").focus();
+    if (matchMedia("(hover: hover)").matches) document.getElementById("fQ").focus({ preventScroll: true });
   }
 
   function pageCarte(id) {
@@ -995,24 +1035,19 @@
     const vars = [...new Set(base.map((c) => c.variante))];
     const doms = ORDRE_DOMAINES.filter((d) => D.icones.domaines[d]);
     const sel = (v, x) => (v === x ? "selected" : "");
-    zone.innerHTML = `<div class="filtres filtres-gacha repliables" role="group" aria-label="Filtrer ma collection Pack Vault">
-        <input type="search" id="gQ" placeholder="Filtrer…" value="${esc(GFILTRE.q)}" aria-label="Filtrer par texte">
-        ${boutonFiltres()}
-        <div class="filtres-plus">
-        <div class="domaines-filtre" aria-label="Domaines">${doms.map((d) => `<button type="button" data-gdom="${d}" style="--dom:${DOM_VAR(d)}" aria-pressed="${GFILTRE.dom.includes(d)}" aria-label="Domaine ${esc(NOM_DOM[d] || d)}" title="${esc(NOM_DOM[d] || d)}">${ico("domaines", d)}</button>`).join("")}</div>
-        <label>Type <select id="gType"><option value="">Tous</option>${types.map((t) => `<option ${sel(t, GFILTRE.type)}>${esc(t)}</option>`).join("")}</select></label>
-        <label>Rareté <select id="gRar"><option value="">Toutes</option>${rars.map(([id, l]) => `<option value="${id}" ${sel(id, GFILTRE.rar)}>${esc(l)}</option>`).join("")}</select></label>
-        ${vars.length > 1 ? `<label>Version <select id="gVar"><option value="">Toutes</option>${vars.map((v) => `<option value="${v}" ${sel(v, GFILTRE.var)}>${esc(LIBELLE_VARIANTE[v] || "Standard")}</option>`).join("")}</select></label>` : ""}
-        <label>Finition <select id="gFin"><option value="">Toutes</option><option value="f" ${sel("f", GFILTRE.fin)}>Foil</option><option value="n" ${sel("n", GFILTRE.fin)}>Normale</option><option value="d" ${sel("d", GFILTRE.fin)}>Doublons</option></select></label>
-        <label>Trier <select id="gTri"><option value="">Par numéro</option><option value="prix" ${sel("prix", GFILTRE.tri)}>Valeur décroissante</option><option value="qte" ${sel("qte", GFILTRE.tri)}>Quantité</option><option value="nom" ${sel("nom", GFILTRE.tri)}>Nom</option></select></label>
-        <label class="case"><input type="checkbox" id="gTout" ${GFILTRE.tout ? "checked" : ""}> Toutes les extensions</label>
-        </div>
-      </div>
-      <p class="compteur" id="gCompteur" aria-live="polite"></p>
+    if (innerWidth <= 860 && !zone.querySelector(".zone-filtres")) FILTRES_OUVERTS = false;
+    zone.innerHTML = `<div class="zone-filtres">${barreFiltres({
+        nom: "Filtrer ma collection Pack Vault", idQ: "gQ", q: GFILTRE.q, attrDom: "gdom", doms, dom: GFILTRE.dom,
+        tri: `<select id="gTri"><option value="">Par numéro</option><option value="prix" ${sel("prix", GFILTRE.tri)}>Valeur décroissante</option><option value="qte" ${sel("qte", GFILTRE.tri)}>Quantité</option><option value="nom" ${sel("nom", GFILTRE.tri)}>Nom</option></select>`,
+        champs: champ("Type", "gType", `<option value="">Tous</option>${types.map((t) => `<option ${sel(t, GFILTRE.type)}>${esc(t)}</option>`).join("")}`) +
+          champ("Rareté", "gRar", `<option value="">Toutes</option>${rars.map(([id, l]) => `<option value="${id}" ${sel(id, GFILTRE.rar)}>${esc(l)}</option>`).join("")}`) +
+          (vars.length > 1 ? champ("Version", "gVar", `<option value="">Toutes</option>${vars.map((v) => `<option value="${v}" ${sel(v, GFILTRE.var)}>${esc(LIBELLE_VARIANTE[v] || "Standard")}</option>`).join("")}`) : "") +
+          champ("Finition", "gFin", `<option value="">Toutes</option><option value="f" ${sel("f", GFILTRE.fin)}>Foil</option><option value="n" ${sel("n", GFILTRE.fin)}>Normale</option><option value="d" ${sel("d", GFILTRE.fin)}>Doublons</option>`),
+        actions: `<label class="case"><input type="checkbox" id="gTout" ${GFILTRE.tout ? "checked" : ""}> Toutes les extensions</label>`,
+      })}</div>
       <div id="gGrille"></div>`;
     const valeurG = (c) => { const e = GACHA.cartes[c.id]; return e.n * prixUnitaire(c, "n", "tendance") + e.f * prixUnitaire(c, "f", "tendance"); };
-    const majNbFiltres = brancherFiltres(zone.querySelector(".filtres"), () =>
-      GFILTRE.dom.length + [GFILTRE.type, GFILTRE.rar, GFILTRE.var, GFILTRE.fin, GFILTRE.tri, GFILTRE.tout].filter(Boolean).length);
+    const majNbFiltres = brancherFiltres(zone.querySelector(".zone-filtres"));
     function rendu() {
       majNbFiltres();
       const q = norm(GFILTRE.q);
@@ -1032,7 +1067,7 @@
       else if (GFILTRE.tri === "qte") l = l.slice().sort((x, y) => (GACHA.cartes[y.id].n + GACHA.cartes[y.id].f) - (GACHA.cartes[x.id].n + GACHA.cartes[x.id].f));
       else if (GFILTRE.tri === "nom") l = l.slice().sort((x, y) => x.nom.localeCompare(y.nom));
       const total = l.reduce((t, c) => t + valeurG(c), 0);
-      document.getElementById("gCompteur").textContent = `${l.length} carte${l.length > 1 ? "s" : ""} différente${l.length > 1 ? "s" : ""}, valeur ${eur(total)}`;
+      zone.querySelector(".compteur").textContent = `${l.length} carte${l.length > 1 ? "s" : ""} différente${l.length > 1 ? "s" : ""}, valeur ${eur(total)}`;
       document.getElementById("gGrille").innerHTML = l.length ? `<div class="grille">${l.map((c) => {
         const e = GACHA.cartes[c.id];
         return `<div class="bloc-carte hors-rapide"><a class="vignette${c.orientation === "landscape" ? " paysage" : ""}" href="${lienCarte(c)}"><div class="img"><span class="possede-badge">×${e.n + e.f}${e.f ? " · " + e.f + " foil" : ""}</span><img${tourne(c)} src="${esc(taille(c.image, 360))}" alt="${esc(c.nom)}" loading="lazy"></div>
