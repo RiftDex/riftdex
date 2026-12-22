@@ -798,7 +798,7 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
 
 /* ---------- Ouverture de plusieurs boosters côte à côte ---------- */
 .scene-booster.mode-multi { display: flex; align-items: center; justify-content: center; }
-.mode-multi .rangee { --l: clamp(70px, calc((100vw - 120px) / 5 - 18px), 150px); display: grid; grid-template-columns: repeat(5, var(--l)); gap: 34px 18px; z-index: 2; touch-action: none; }
+.mode-multi .rangee { --l: min(clamp(70px, calc((100vw - 120px) / 5 - 18px), 150px), calc((100vh - 270px) / 3.36)); display: grid; grid-template-columns: repeat(5, var(--l)); gap: 34px 18px; z-index: 2; touch-action: none; }
 .mode-multi .mini-pack { position: relative; width: var(--l); aspect-ratio: 5 / 8.4; cursor: ew-resize; animation: mini-entree .6s cubic-bezier(.2,.8,.3,1.15) both; animation-delay: calc(var(--i) * 70ms); touch-action: none; -webkit-user-select: none; user-select: none; }
 .mode-multi .mini-flotte { position: absolute; inset: 0; animation: mini-flotte 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -310ms); filter: drop-shadow(0 14px 18px rgba(0,0,0,.55)); }
 .mode-multi .pack-haut, .mode-multi .pack-bas { position: absolute; inset: 0; overflow: hidden; border-radius: 6px; }
@@ -1239,6 +1239,8 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
 /* La boîte : 24 boosters qui tiennent tous à l'écran. */
 .mode-multi.boite .rangee { --l: min(calc((100vw - 220px) / 8), calc((100vh - 230px) / 5.3)); grid-template-columns: repeat(8, var(--l)); gap: 16px 14px; }
 .mode-multi.boite .mini-pack { animation-delay: calc(var(--i) * 35ms); }
+/* La consigne reste sous la dernière rangée, même dans une fenêtre peu haute. */
+@media (min-width: 861px) { .mode-multi.boite .consigne { bottom: 26px; } .mode-multi.boite .rangee { margin-bottom: 24px; } }
 @media (max-width: 860px) {
   .bilan-tirages { grid-template-columns: minmax(0, 1fr); }
   .minis.belles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 10px; }
