@@ -324,7 +324,7 @@
         <div class="conteneur">
           <h2>Déchirez un booster.</h2>
           <p class="accroche">Le Pack Vault tire vos cartes avec des chances proches des vrais boosters. C'est gratuit, et vos tirages restent à part de votre vraie collection.</p>
-          <a class="pilule pleine" href="#/gacha">Ouvrir un booster</a>
+          <a class="pilule pleine" href="#/pack-vault">Ouvrir un booster</a>
         </div>
         <div class="rang-boosters" aria-hidden="true">${ext.slice().reverse().filter((s) => s.booster).map((s) => `<span class="booster-plat">${visuelBooster(s, 500)}</span>`).join("")}</div>
       </section>
@@ -960,7 +960,7 @@
 
   let majVault = null, finGlisse = null;
   function pageGacha(params) {
-    menuActif("gacha");
+    menuActif("pack-vault");
     let sid = SETS.has(params.get("set")) && SETS_GACHA.some((s) => s.id === params.get("set")) ? params.get("set") : SETS_GACHA[0].id;
     let actif = SETS_GACHA.findIndex((x) => x.id === sid);
     GFILTRE.tout = false;
@@ -1036,7 +1036,7 @@
       if (nouveau === sid && !GFILTRE.tout) return;
       sid = nouveau;
       GFILTRE.tout = false;
-      history.replaceState(null, "", "#/gacha?set=" + sid);
+      history.replaceState(null, "", "#/pack-vault?set=" + sid);
       infos();
       afficherColGacha(sid);
       SON.jouer("froissement");
@@ -2727,11 +2727,13 @@
 
   /* ---------- Routeur ---------- */
   function route() {
+    // Ancienne adresse du Pack Vault : les liens déjà partagés et les favoris continuent de marcher.
+    if (/^#\/gacha(?=$|[?/])/.test(location.hash)) history.replaceState(null, "", location.hash.replace("gacha", "pack-vault"));
     const h = location.hash.replace(/^#\/?/, "");
     const [chemin, qs] = h.split("?");
     const params = new URLSearchParams(qs || "");
     const [page, arg] = chemin.split("/").map(decodeURIComponent);
-    const TITRES = { promos: "Promos et coffrets", recherche: "Recherche", collection: "Ma collection", gacha: "Pack Vault", deck: "Decks", statistiques: "Statistiques" };
+    const TITRES = { promos: "Promos et coffrets", recherche: "Recherche", collection: "Ma collection", "pack-vault": "Pack Vault", deck: "Decks", statistiques: "Statistiques" };
     const titre = page === "set" ? SETS.get(arg)?.nom : TITRES[page];
     document.title = titre ? titre + " : Riftdex" : "Riftdex : toutes les cartes Riftbound";
     document.documentElement.classList.toggle("autre-page", !!page);
@@ -2742,7 +2744,7 @@
     else if (page === "promos") pagePromos(params);
     else if (page === "recherche") pageRecherche(params);
     else if (page === "collection") { if (window.RIFTBOUND_HISTO === undefined) { app.innerHTML = '<p class="vide conteneur">Chargement…</p>'; chargerHisto().then(() => { if (location.hash.startsWith("#/collection")) route(); }); return; } pageCollection(params); }
-    else if (page === "gacha") pageGacha(params);
+    else if (page === "pack-vault") pageGacha(params);
     else if (page === "deck") (arg ? pageDeck(arg, params) : pageDecks());
     else if (page === "souhaits") pageSouhaits();
     else if (page === "statistiques") pageStats();
