@@ -733,6 +733,10 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
 .vitrine h1 { text-align: center; font-size: clamp(1.7rem, 3vw, 2.3rem); }
 .scene-carrousel { position: relative; }
 .carrousel { position: relative; height: calc(var(--hb) + 56px); perspective: 1300px; -webkit-perspective: 1300px; outline: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+/* Vraie 3D (booster3d.js) : la toile dessine les boosters, les éléments de la page restent là pour les clics et le clavier. */
+.toile-carrousel { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; animation: apparait .5s ease both; }
+@keyframes apparait { from { opacity: 0; } }
+.carrousel.en-3d .b3d, .carrousel.en-3d .ombre-b { visibility: hidden; }
 .carrousel:focus-visible { box-shadow: inset 0 0 0 2px var(--or); border-radius: 12px; }
 .booster-c { --d: 0; --a: 0; position: absolute; left: 50%; top: 50%; width: calc(var(--hb) * .625); aspect-ratio: 5/8; margin: 0; cursor: pointer;
   transform-style: preserve-3d; -webkit-transform-style: preserve-3d;

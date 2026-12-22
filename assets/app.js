@@ -1011,6 +1011,7 @@
     app.querySelectorAll("[data-ouvrir]").forEach((b) => b.addEventListener("click", () => ouvrir(sid, +b.dataset.ouvrir)));
     document.getElementById("voirChances").addEventListener("click", () => montrerChances(sid));
     let precedents = items.map((_, k) => ecart(k));
+    let vitrine3d = null;
     function placer() {
       items.forEach((el, k) => {
         const d = ecart(k), a = Math.abs(d);
@@ -1026,6 +1027,7 @@
         el.hidden = a > 2;
       });
       document.querySelectorAll("[data-point]").forEach((b, k) => b.setAttribute("aria-selected", k === actif ? "true" : "false"));
+      if (vitrine3d) vitrine3d.aller(precedents);
     }
     function choisir(k) {
       actif = ((k % n) + n) % n;
@@ -1049,6 +1051,14 @@
     // Après une ouverture, les chiffres, l'historique et le classeur se remettent à jour sans recharger la page.
     majVault = () => { mesTirages(); afficherColGacha(sid); };
     placer(); infos(); majVault();
+    // Les boosters passent en vraie 3D dès que le moteur est chargé ; sinon le carrousel simple reste en place.
+    if (window.Booster3D && Booster3D.supporte() && SETS_GACHA.every((x) => x.booster)) {
+      Booster3D.carrousel({
+        conteneur: car.parentElement, boosters: SETS_GACHA.map((x) => x.booster), ecarts: () => precedents,
+        repere: () => ({ haut: items[0].offsetHeight }), pas: () => (matchMedia("(max-width: 640px)").matches ? 0.6 : 0.7),
+        surFin: () => { vitrine3d = null; car.classList.remove("en-3d"); },
+      }).then((v) => { if (!v) return; vitrine3d = v; v.aller(precedents); car.classList.add("en-3d"); }).catch(() => {});
+    }
     document.getElementById("completion").addEventListener("click", (e) => {
       const b = e.target.closest("[data-serie]");
       if (!b) return;
@@ -1076,12 +1086,13 @@
         const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (r.height * 1.2)));
         c.style.setProperty("--rx", (ny * -7).toFixed(2) + "deg");
         c.style.setProperty("--ry", (nx * 10).toFixed(2) + "deg");
+        if (vitrine3d) vitrine3d.souris(nx, ny);
       }
       if (!depart) return;
       const dx = e.clientX - depart.x;
       if (Math.abs(dx) > 50) { glisse = true; choisir(depart.k - Math.round(dx / 140) || depart.k - Math.sign(dx)); }
     });
-    car.addEventListener("pointerleave", () => { const c = car.querySelector(".booster-c.centre .b3d"); if (c) { c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); } });
+    car.addEventListener("pointerleave", () => { if (vitrine3d) vitrine3d.souris(0, 0); const c = car.querySelector(".booster-c.centre .b3d"); if (c) { c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); } });
     // Un seul écouteur sur la fenêtre, remplacé à chaque visite de la page.
     if (finGlisse) finGlisse.abort();
     finGlisse = new AbortController();
