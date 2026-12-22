@@ -516,6 +516,10 @@ def fichier_partage(cid):
     return re.sub(r"[^a-z0-9-]", lambda m: "_%02x" % ord(m.group()), cid) + ".html"
 
 
+LIBELLES_EN = {"Unité": "Unit", "Sort": "Spell", "Équipement": "Gear", "Légende": "Legend", "Champ de bataille": "Battlefield",
+               "Commun": "Common", "Peu commun": "Uncommon", "Épique": "Epic"}
+
+
 def pages_partage(toutes, sets):
     """Une petite page par carte dans data/partage/ : quand on colle le lien dans Discord, WhatsApp
     ou un SMS, l'aperçu montre le nom et l'image de la carte, puis la page ouvre la fiche du site.
@@ -538,12 +542,14 @@ def pages_partage(toutes, sets):
         s = sets.get(c["set"], {})
         e = lambda t: html.escape(str(t or ""), quote=True)
         titre = f'{c["nom"]} ({c["code"]})'
-        desc = ", ".join(x for x in [" ".join(c.get("type") or []), s.get("nom"), c.get("rarete")] if x)
-        desc += ". Prix Cardmarket, versions et collection sur Riftdex."
+        # En anglais, la langue par défaut du site.
+        types = " ".join(LIBELLES_EN.get(t, t) for t in c.get("type") or [])
+        desc = ", ".join(x for x in [types, s.get("nom_en"), LIBELLES_EN.get(c.get("rarete"), c.get("rarete"))] if x)
+        desc += ". Cardmarket prices, versions and collection on Riftdex."
         cible = "../../#/carte/" + urllib.parse.quote(c["id"], safe="")
         page = f"""<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
-<title>{e(titre)} : Riftdex</title>
+<html lang="en"><head><meta charset="utf-8">
+<title>{e(titre)}: Riftdex</title>
 <meta name="description" content="{e(desc)}">
 <meta property="og:site_name" content="Riftdex">
 <meta property="og:type" content="website">
@@ -554,7 +560,7 @@ def pages_partage(toutes, sets):
 <meta name="theme-color" content="#15122b">
 <meta http-equiv="refresh" content="0;url={e(cible)}">
 <script>location.replace({json.dumps(cible)})</script>
-</head><body><p><a href="{e(cible)}">Voir {e(c["nom"])} sur Riftdex</a></p></body></html>
+</head><body><p><a href="{e(cible)}">See {e(c["nom"])} on Riftdex</a></p></body></html>
 """
         chemin = os.path.join(dossier, nom_f)
         try:

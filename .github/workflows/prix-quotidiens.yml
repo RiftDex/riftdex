@@ -44,6 +44,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      # Version anglaise refaite à chaque mise en ligne ; en cas d'échec, celle du dépôt est gardée.
+      - name: Fabriquer la version anglaise
+        continue-on-error: true
+        run: |
+          npm install --silent --prefix /tmp/acorn acorn@8
+          NODE_PATH=/tmp/acorn/node_modules node scripts/traduire.js
       - name: Forcer le rechargement du code (téléphones et navigateurs gardant une ancienne version)
         run: sed -i "s/?v=[0-9a-z]*/?v=$(git rev-parse HEAD | cut -c1-10)/g" index.html
       - uses: actions/configure-pages@v5

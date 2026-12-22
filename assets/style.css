@@ -51,6 +51,16 @@ h2 { font-size: 1.7rem; color: var(--or-pale); margin: 56px 0 6px; }
 .menu a.actif { color: var(--or-pale); border-bottom-color: var(--or); }
 .recherche-rapide { margin-left: auto; position: relative; }
 .recherche-rapide svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 16px; color: var(--brume); pointer-events: none; }
+#champRapide { padding-right: 6px; }
+#champRapide:placeholder-shown::-webkit-search-cancel-button { display: none; }
+/* Choix de la langue : les deux drapeaux, celui de la langue affichée en pleine couleur. */
+.langues { display: flex; flex: 0 0 auto; margin: 0 -6px 0 -12px; }
+.langues button { display: grid; place-content: center; width: 38px; height: 40px; min-height: 0; padding: 0; background: none; border: 0; cursor: pointer; }
+.langues svg { display: block; width: 26px; height: auto; border-radius: 4px; opacity: .45; transition: opacity .2s; }
+.langues button:hover svg { opacity: .85; }
+.langues [aria-pressed=true] { cursor: default; }
+.langues [aria-pressed=true] svg { opacity: 1; box-shadow: 0 0 0 2px var(--abysse), 0 0 0 3.5px var(--or); }
+.langues button:focus-visible { outline: 2px solid var(--or); outline-offset: -3px; border-radius: 8px; }
 input[type=search], select {
   background: var(--encre); color: var(--parchemin); border: 1px solid var(--trait);
   border-radius: 6px; padding: 9px 12px; font: inherit; font-size: .95rem;
@@ -1057,6 +1067,9 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
   .barre { flex-wrap: nowrap; gap: 14px; }
   .bouton-menu { order: 3; display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; margin-right: -8px; padding: 0; background: none; border: 0; cursor: pointer; }
   .bouton-menu i { display: block; width: 20px; height: 2px; border-radius: 1px; background: var(--parchemin); transition: transform .3s var(--ease); }
+  .langues { order: 2; margin: 0 -10px 0 -6px; }
+  .langues button { width: 34px; height: 44px; }
+  .langues svg { width: 23px; }
   .menu-ouvert .bouton-menu i:first-child { transform: translateY(4.5px) rotate(45deg); }
   .menu-ouvert .bouton-menu i:last-child { transform: translateY(-4.5px) rotate(-45deg); }
   .menu {
@@ -1103,7 +1116,7 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
 @media (max-width: 480px) { .une h1 { font-size: min(10.9vw, 2.9rem); } }
 @media (max-width: 360px) { .une-actions .pilule { padding: 11px 12px; font-size: .9rem; } }
 .menu a { white-space: nowrap; }
-@media (min-width: 861px) and (max-width: 1180px) { .barre { gap: 20px; } .menu { gap: 16px; font-size: .94rem; } #champRapide { width: clamp(100px, calc(100vw - 762px), 170px); } }
+@media (min-width: 861px) and (max-width: 1180px) { .barre { gap: 20px; } .menu { gap: 16px; font-size: .94rem; } #champRapide { width: clamp(100px, calc(100vw - 846px), 170px); } }
 
 /* ---------- Barre de filtres : une ligne d'outils, un panneau replié, des puces ---------- */
 .outils-liste {

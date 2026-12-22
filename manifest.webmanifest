@@ -1,8 +1,8 @@
 {
-  "name": "Riftdex : cartes Riftbound",
+  "name": "Riftdex: Riftbound cards",
   "short_name": "Riftdex",
-  "description": "Toutes les cartes Riftbound, leurs prix Cardmarket, votre collection et vos decks.",
-  "lang": "fr",
+  "description": "Every Riftbound card, Cardmarket prices, your collection and your decks.",
+  "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

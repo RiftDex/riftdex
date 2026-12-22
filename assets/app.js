@@ -28,6 +28,27 @@
       }
     }
   }
+  /* ---------- Langue ---------- */
+  // Ce fichier est la version française. scripts/traduire.js en tire app.en.js, où LANGUE vaut "en" et les phrases sont traduites.
+  const LANGUE = "fr";
+  const PCT = LANGUE === "en" ? "%" : "\u00a0%";
+  const decimale = (s) => (LANGUE === "en" ? s : s.replace(".", ","));
+  // Les données viennent de la galerie française : leurs libellés sont remplacés ici.
+  if (LANGUE === "en") {
+    const EN_LIBELLES = { "Unité": "Unit", Sort: "Spell", Rune: "Rune", "Équipement": "Gear", "Légende": "Legend", "Champ de bataille": "Battlefield",
+      Commun: "Common", "Peu commun": "Uncommon", Rare: "Rare", "Épique": "Epic", Showcase: "Showcase", Promo: "Promo", "Sans couleur": "Colorless" };
+    const EN_SERIES = { "P-OGN": "Origins promos: Nexus Night, Arcane, Worlds 2025", "P-PRK": "Project K promos", "P-SFD": "Spiritforged promos: Nexus Night, Lunar Revel",
+      "P-UNL": "Unleashed promos: Nexus Night", "P-VEN": "Vendetta promos: Nexus Night, Gift of the Rift", "P-RAD": "Radiance promos: Nexus Night",
+      SGB: "Secret Garden box set", KDA: "K/DA Couture Collection box set", LEG: "Promo legends", TOK: "Promo tokens" };
+    const en = (x) => EN_LIBELLES[x] || x;
+    for (const s of D.sets) s.nom = s.nom_en || EN_SERIES[s.id] || s.nom;
+    for (const c of D.cartes) {
+      c.type = c.type.map(en); c.domaines = c.domaines.map(en); c.rarete = en(c.rarete);
+      if (c.prix && c.prix.url) c.prix.url = c.prix.url.replace("cardmarket.com/fr/", "cardmarket.com/en/");
+    }
+  }
+  // La galerie française traduit un seul nom de champion, et pas partout : sans cela, sa légende ne trouve pas ses cartes.
+  for (const c of D.cartes) c.tags = c.tags.map((t) => (t === "Maître Yi" ? "Master Yi" : t));
   const SETS = new Map(D.sets.map((s) => [s.id, s]));
   const CARTES = D.cartes;
   const PAR_ID = new Map(CARTES.map((c) => [c.id, c]));
@@ -76,6 +97,7 @@
   const ORDRE_DOMAINES = ["fury", "calm", "mind", "body", "chaos", "order"];
   const ORDRE_RARETE = ["common", "uncommon", "rare", "epic", "showcase", "promo"];
   const LIBELLE_VARIANTE = { "hors-série": "Hors-série", signature: "Signature", "alt-art": "Alt-art", promo: "Promo", "autre version": "Autre version" };
+  if (LANGUE === "en") LIBELLE_VARIANTE["hors-série"] = "Alternate art";
   const PAGE = 120;
   const EUR = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
   const eur = (v) => (v === null || v === undefined ? "–" : EUR.format(v));
@@ -281,7 +303,7 @@
   function ligneMouvement(x) {
     const min = Math.min(...x.pts), max = Math.max(...x.pts), n = x.pts.length - 1 || 1;
     const trace = x.pts.map((v, i) => `${((i / n) * 100).toFixed(1)},${(max === min ? 14 : 26 - ((v - min) / (max - min)) * 24).toFixed(1)}`).join(" ");
-    const pct = `${x.v > 0 ? "+" : "−"}${Math.abs(x.v * 100).toLocaleString("fr-FR", { maximumFractionDigits: 0 })} %`;
+    const pct = `${x.v > 0 ? "+" : "−"}${Math.abs(x.v * 100).toLocaleString("fr-FR", { maximumFractionDigits: 0 })}${PCT}`;
     return `<li><a href="${lienCarte(x.c)}"><span class="mini${x.c.orientation === "landscape" ? " paysage" : ""}"><img${tourne(x.c)} src="${esc(taille(x.c.image, 160))}" alt="" loading="lazy"></span>
         <span class="qui"><b>${esc(x.c.nom)}</b><small>${esc(SETS.get(x.c.set).nom)}<span class="code-carte">, ${esc(x.c.code)}</span></small></span>
         <svg class="trace" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="${trace}"/></svg>
@@ -347,7 +369,7 @@
           <p class="accroche">Nexus Night, K/DA, T1, Secret Garden et légendes métal. <a href="#/promos">Voir toutes les promos</a></p></div>
         ${etagere("rayonPromos", "Promos et coffrets", pro.map((s) => `<a class="affiche" href="${lienSet(s.id)}">
             <img src="${esc(taille(s.image, 700))}" alt="" loading="lazy">
-            <span><h3>${esc(s.nom.split(" : ")[0])}</h3><p>${nb(s.id)} carte${nb(s.id) > 1 ? "s" : ""}</p></span></a>`).join(""))}
+            <span><h3>${esc(s.nom.split(/ ?: /)[0])}</h3><p>${nb(s.id)} carte${nb(s.id) > 1 ? "s" : ""}</p></span></a>`).join(""))}
       </section>`;
     app.replaceChildren(UNE, suite);
     suite.querySelectorAll("[data-etagere]").forEach((b) => b.addEventListener("click", () => {
@@ -430,7 +452,7 @@
         const sel = c.querySelector("select"), prix = [...c.querySelectorAll("input[type=number]")];
         let texte = "";
         if (sel && sel.value) texte = sel.selectedOptions[0].textContent;
-        const [de, a] = prix.map((x) => x.value.replace(".", ","));
+        const [de, a] = prix.map((x) => decimale(x.value));
         if (de && a) texte = `${de} à ${a} €`; else if (de) texte = `Dès ${de} €`; else if (a) texte = `Jusqu’à ${a} €`;
         c.classList.toggle("actif", !!texte);
         if (texte) l.push({ texte, retirer: () => (sel ? [sel] : prix.filter((x) => x.value)).forEach(vider) });
@@ -687,7 +709,7 @@
             ${c.prix ? `<section class="courbe-prix" id="courbePrix" data-id="${esc(c.id)}" aria-label="Évolution du prix"></section>` : ""}
             ${c.texte ? `<div class="texte-carte">${texteCarte(c.texte)}</div>` : ""}
             ${c.effet ? `<div class="texte-carte"><strong>Effet : </strong>${texteCarte(c.effet)}</div>` : ""}
-            ${c.texte || c.effet ? '<p class="note-langue">Texte en anglais, comme sur la galerie officielle française.</p>' : ""}
+            ${LANGUE === "fr" && (c.texte || c.effet) ? '<p class="note-langue">Texte en anglais, comme sur la galerie officielle française.</p>' : ""}
             <dl class="infos">
               ${info("Extension", `<a href="${lienSet(s.id)}">${esc(s.nom)}</a>`)}
               ${info("Numéro", esc(c.numero) + (s.nb_officiel ? " sur " + s.nb_officiel : ""))}
@@ -820,7 +842,7 @@
     const pts = seriePrix(c, finition);
     if (pts.length < 2) { zone.hidden = true; return; }
     const v7 = variation(pts, 7), v30 = variation(pts, 30);
-    const pct = (v, t) => v == null ? "" : `<span class="variation ${v > 0.005 ? "hausse" : v < -0.005 ? "baisse" : ""}"><b>${v > 0 ? "+" : ""}${(v * 100).toLocaleString("fr-FR", { maximumFractionDigits: 0 })} %</b> ${t}</span>`;
+    const pct = (v, t) => v == null ? "" : `<span class="variation ${v > 0.005 ? "hausse" : v < -0.005 ? "baisse" : ""}"><b>${v > 0 ? "+" : ""}${(v * 100).toLocaleString("fr-FR", { maximumFractionDigits: 0 })}${PCT}</b> ${t}</span>`;
     zone.innerHTML = `<div class="courbe-tete"><h2>Évolution du prix</h2>
         ${double ? `<div class="vue" role="group" aria-label="Finition"><button type="button" data-fin="n" aria-pressed="${finition === "n"}">Normale</button><button type="button" data-fin="f" aria-pressed="${finition === "f"}">Foil</button></div>` : ""}</div>
       <div class="variations">${pct(v7, "sur 7 jours")}${pct(v30, "sur 30 jours")}</div>
@@ -1148,7 +1170,7 @@
       const pct = Math.max(1, Math.min(99, Math.round(mieuxQue(somme(ch), somme(att)) * 100)));
       const nombre = (v) => v.toLocaleString("fr-FR", { maximumFractionDigits: v < 0.1 ? 2 : 1 });
       const verdict = nbCh < 10 ? `Encore ${10 - nbCh} booster${nbCh < 9 ? "s" : ""} à ouvrir pour juger votre chance.`
-        : `Vos grosses cartes font mieux que <b>${pct} %</b> des tirages possibles sur ${nbCh.toLocaleString("fr-FR")} boosters.`;
+        : `Vos grosses cartes font mieux que <b>${pct}${PCT}</b> des tirages possibles sur ${nbCh.toLocaleString("fr-FR")} boosters.`;
       const ligne = (nom, a, b, f) => `<tr class="${a > b ? "dessus" : ""}"><th scope="row">${nom}</th><td>${f(a)}</td><td>${f(b)}</td></tr>`;
       blocChance = `<p class="verdict">${verdict}</p>
         <table><thead><tr><th scope="col">Depuis le ${new Date(ch.depuis + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}</th><th scope="col">Obtenu</th><th scope="col">En moyenne</th></tr></thead><tbody>
@@ -2035,7 +2057,7 @@
       ${onglets}${actions}
       <div class="resume">
         <div class="valeur-principale"><span>Valeur au prix de tendance</span><b>${eur(t.tendance)}</b>
-          ${ecart !== null && pts.length > 1 ? `<em class="${ecart >= 0 ? "hausse" : "baisse"}">${ecart >= 0 ? "+" : ""}${(ecart * 100).toFixed(1).replace(".", ",")} % depuis le ${debut.date.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}</em>` : ""}</div>
+          ${ecart !== null && pts.length > 1 ? `<em class="${ecart >= 0 ? "hausse" : "baisse"}">${ecart >= 0 ? "+" : ""}${decimale((ecart * 100).toFixed(1))}${PCT} depuis le ${debut.date.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}</em>` : ""}</div>
         <dl class="chiffres-col">
           <div><dt>Moyenne 30 jours</dt><dd>${eur(t.moyenne)}</dd></div>
           <div><dt>Cartes</dt><dd>${(t.normales + t.foils).toLocaleString("fr-FR")}</dd></div>
@@ -2247,7 +2269,7 @@
     menuActif("deck");
     const d = DECKS.decks.find((x) => x.id === id);
     if (!d) { introuvable(); return; }
-    document.title = d.nom + " : Riftdex";
+    document.title = `${d.nom} : Riftdex`;
     const etat = { zone: params.get("zone") || "principal", q: "", type: "", cout: "", tout: false };
     app.innerHTML = `<div class="conteneur atelier">
       <aside class="deck-panneau" aria-label="Contenu du deck">
@@ -2257,7 +2279,7 @@
       </aside>
       <section class="deck-choix" aria-label="Ajouter des cartes" id="deckChoix"></section></div>`;
     const sauve = () => { d.maj = new Date().toISOString(); sauverDecks(); };
-    document.getElementById("nomDeck").addEventListener("input", (e) => { d.nom = e.target.value.trim() || "Sans nom"; sauve(); document.title = d.nom + " : Riftdex"; });
+    document.getElementById("nomDeck").addEventListener("input", (e) => { d.nom = e.target.value.trim() || "Sans nom"; sauve(); document.title = `${d.nom} : Riftdex`; });
 
     const ligne = (c, n, zone) => `<li class="ligne-deck" style="--dom:${DOM_VAR(c.domaines_id[0])}">
         <span class="qte">${zone === "champion" ? "★" : n}</span>
@@ -2515,7 +2537,7 @@
           <a class="vig-souhait${c.orientation === "landscape" ? " paysage" : ""}" href="${lienCarte(c)}">${c.image || imageStandard(c) ? `<img${tourne(c, c.image || imageStandard(c))} src="${esc(taille(c.image || imageStandard(c), 200))}" alt="" loading="lazy">` : ""}</a>
           <div class="info-souhait"><a href="${lienCarte(c)}"><b>${esc(c.nom)}</b></a><span>${esc(SETS.get(c.set)?.nom || c.set)} · ${esc(c.code)} · ${s.f === "f" ? "Foil" : "Normale"}</span>
             ${alerte ? `<span class="badge-alerte">Sous votre prix d'alerte de ${eur(s.seuil)}</span>` : s.seuil != null ? `<span class="seuil">Alerte sous ${eur(s.seuil)}</span>` : `<span class="seuil">Pas d'alerte : réglez-la sur la fiche</span>`}</div>
-          <div class="prix-souhait"><b>${eur(prix)}</b>${ecart !== null ? `<span class="${ecart <= 0 ? "baisse-bonne" : "hausse-mauvaise"}">${ecart > 0 ? "+" : ""}${(ecart * 100).toFixed(1).replace(".", ",")} % depuis l'ajout</span>` : ""}</div>
+          <div class="prix-souhait"><b>${eur(prix)}</b>${ecart !== null ? `<span class="${ecart <= 0 ? "baisse-bonne" : "hausse-mauvaise"}">${ecart > 0 ? "+" : ""}${decimale((ecart * 100).toFixed(1))}${PCT} depuis l'ajout</span>` : ""}</div>
           <button type="button" class="lien-retirer" data-retirer-souhait="${esc(c.id)}" aria-label="Retirer ${esc(c.nom)} de la liste">Retirer</button>
         </li>`).join("")}</ul>`
         : `<p class="vide">Votre liste est vide. Sur la fiche d'une carte, cliquez sur « Ajouter à ma liste de souhaits ».</p>`}
@@ -2555,7 +2577,7 @@
       const valeur = l.reduce((v, c) => v + valeurDe(c, "tendance"), 0);
       return { s, nb, total: ref.length, toutes, totalToutes: l.length, valeur };
     }).filter((x) => x.toutes > 0 || x.s.categorie === "extension");
-    const pct = (a, b) => (b ? (a / b * 100).toFixed(1).replace(".", ",") + " %" : "–");
+    const pct = (a, b) => (b ? decimale((a / b * 100).toFixed(1)) + PCT : "–");
     const chere = ids.map((id) => { const c = PAR_ID.get(id), e = COL.cartes[id]; const u = Math.max(e.n ? prixUnitaire(c, "n", "tendance") : 0, e.f ? prixUnitaire(c, "f", "tendance") : 0); return { c, e, u, v: valeurDe(c, "tendance") }; })
       .filter((x) => x.u > 0).sort((a, b) => b.u - a.u).slice(0, 10);
     const parRar = new Map(), parDom = new Map();
@@ -2583,11 +2605,11 @@
             <div><a href="${lienCarte(c)}"><b>${esc(c.nom)}</b></a><span>${esc(c.code)} · ${esc(texteQte(e))}</span></div><div class="prix-souhait"><b>${eur(u)}</b><span>pièce · ${eur(v)} au total</span></div></li>`).join("")}</ol>
         </section>
         <section><h2>Répartition par rareté</h2>
-          ${barres(rar.map(([id, x]) => ({ etiquette: `${ico("raretes", id, x.nom)} ${esc(x.nom)}`, v: x.q, texte: `${x.q.toLocaleString("fr-FR")} cartes · ${eur(x.v)}` })))}
+          ${barres(rar.map(([id, x]) => ({ etiquette: `${ico("raretes", id, x.nom)} ${esc(x.nom)}`, v: x.q, texte: `${x.q.toLocaleString("fr-FR")} carte${x.q > 1 ? "s" : ""} · ${eur(x.v)}` })))}
         </section>
         <section><h2>Répartition par domaine</h2>
           <p class="chapeau">Une carte bicolore compte dans ses deux domaines.</p>
-          ${barres(dom.map(([d, x]) => ({ etiquette: `${ico("domaines", d, NOM_DOM[d] || d)} ${esc(NOM_DOM[d] || (d === "colorless" ? "Sans couleur" : d))}`, v: x.q, texte: `${x.q.toLocaleString("fr-FR")} cartes`, couleur: DOM_VAR(d) })))}
+          ${barres(dom.map(([d, x]) => ({ etiquette: `${ico("domaines", d, NOM_DOM[d] || d)} ${esc(NOM_DOM[d] || (d === "colorless" ? "Sans couleur" : d))}`, v: x.q, texte: `${x.q.toLocaleString("fr-FR")} carte${x.q > 1 ? "s" : ""}`, couleur: DOM_VAR(d) })))}
         </section>
       </div>`;
   }
@@ -2735,7 +2757,7 @@
     const [page, arg] = chemin.split("/").map(decodeURIComponent);
     const TITRES = { promos: "Promos et coffrets", recherche: "Recherche", collection: "Ma collection", "pack-vault": "Pack Vault", deck: "Decks", statistiques: "Statistiques" };
     const titre = page === "set" ? SETS.get(arg)?.nom : TITRES[page];
-    document.title = titre ? titre + " : Riftdex" : "Riftdex : toutes les cartes Riftbound";
+    document.title = titre ? `${titre} : Riftdex` : "Riftdex : toutes les cartes Riftbound";
     document.documentElement.classList.toggle("autre-page", !!page);
     app.onclick = null;
     if (!page) accueil();
@@ -2753,7 +2775,7 @@
   }
   // Onglet resté ouvert pendant une mise à jour du site : au retour sur l'onglet, on compare les versions,
   // et le changement de page suivant recharge tout (prix compris). Jamais au milieu d'une action.
-  const VERSION_PAGE = (document.querySelector('script[src*="assets/app.js"]')?.src.match(/v=(\w+)/) || [])[1];
+  const VERSION_PAGE = (document.querySelector('script[src*="assets/app"]')?.src.match(/v=(\w+)/) || [])[1];
   let versionPerimee = false, derniereVerif = Date.now();
   document.addEventListener("visibilitychange", async () => {
     if (document.hidden || versionPerimee || !location.protocol.startsWith("http") || Date.now() - derniereVerif < 60000) return;

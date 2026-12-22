@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Riftdex : toutes les cartes Riftbound</title>
-<meta name="description" content="Toutes les cartes Riftbound, le jeu de cartes League of Legends : prix Cardmarket, collection, decks et ouverture de boosters.">
+<title>Riftdex: every Riftbound card</title>
+<meta name="description" content="Every card from Riftbound, the League of Legends card game: Cardmarket prices, collection, decks and booster opening.">
 <meta property="og:site_name" content="Riftdex">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Riftdex : toutes les cartes Riftbound">
-<meta property="og:description" content="Prix Cardmarket de chaque carte, suivi de collection, constructeur de decks et ouverture de boosters.">
+<meta property="og:title" content="Riftdex: every Riftbound card">
+<meta property="og:description" content="Cardmarket prices for every card, collection tracking, deck builder and booster opening.">
 <meta property="og:image" content="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/b978bef29b49e1193eb3d3b87db652f25adae575-1920x1080.jpg?accountingTag=RB&amp;w=1200">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,52 +23,90 @@
 <meta name="apple-mobile-web-app-title" content="Riftdex">
 <link rel="apple-touch-icon" href="assets/icones/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icones/icone-192.png">
-<script>if (location.hash.length > 2) document.documentElement.classList.add("autre-page");</script>
+<script>
+if (location.hash.length > 2) document.documentElement.classList.add("autre-page");
+// Langue : anglais par défaut, français si on l'a choisi (drapeaux en haut à droite, ou lien avec ?lang=fr).
+// Les textes de cette page sont en anglais, avec leur version française dans les attributs data-fr.
+var LANGUE_CLE = "riftdex-langue", FR = false;
+try {
+  var demande = (location.search.match(/[?&]lang=(fr|en)\b/) || [])[1];
+  if (demande) localStorage.setItem(LANGUE_CLE, demande);
+  FR = (demande || localStorage.getItem(LANGUE_CLE)) === "fr";
+} catch (e) { FR = demande === "fr"; }
+if (FR) { document.documentElement.lang = "fr"; document.title = "Riftdex : toutes les cartes Riftbound"; }
+function mettreEnFrancais() {
+  if (!FR) return;
+  document.querySelectorAll("[data-fr]").forEach(function (e) { e.textContent = e.dataset.fr; e.removeAttribute("data-fr"); });
+  ["aria-label", "placeholder", "alt", "href"].forEach(function (a) {
+    document.querySelectorAll("[data-fr-" + a + "]").forEach(function (e) { e.setAttribute(a, e.getAttribute("data-fr-" + a)); e.removeAttribute("data-fr-" + a); });
+  });
+}
+</script>
 </head>
 <body>
 <header class="barre">
-  <a class="logo" href="#/" aria-label="Riftdex, accueil">
+  <a class="logo" href="#/" aria-label="Riftdex, home" data-fr-aria-label="Riftdex, accueil">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 16 16 30 3 16Z" fill="none" stroke="#d9b46a" stroke-width="2"/><path d="M16 8 23 16 16 24 9 16Z" fill="#8a7bff"/></svg>
     Riftdex
   </a>
   <button type="button" class="bouton-menu" id="boutonMenu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
-  <nav class="menu" id="menu" aria-label="Navigation principale">
-    <a href="#/">Extensions</a>
+  <nav class="menu" id="menu" aria-label="Main navigation" data-fr-aria-label="Navigation principale">
+    <a href="#/" data-fr="Extensions">Sets</a>
     <a href="#/promos">Promos</a>
-    <a href="#/recherche">Recherche</a>
+    <a href="#/recherche" data-fr="Recherche">Search</a>
     <a href="#/deck">Decks</a>
     <a href="#/pack-vault">Pack Vault</a>
-    <a href="#/collection">Ma collection <span class="nb-col" id="nbCol"></span></a>
-    <a href="#/souhaits">Souhaits <span class="nb-col alerte" id="nbAlertes"></span></a>
+    <a href="#/collection"><span data-fr="Ma collection">My collection</span> <span class="nb-col" id="nbCol"></span></a>
+    <a href="#/souhaits"><span data-fr="Souhaits">Wishlist</span> <span class="nb-col alerte" id="nbAlertes"></span></a>
   </nav>
   <form class="recherche-rapide" id="rechercheRapide" role="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2"/></svg>
-    <input type="search" id="champRapide" placeholder="Chercher une carte" aria-label="Chercher une carte">
+    <input type="search" id="champRapide" placeholder="Search" data-fr-placeholder="Chercher" aria-label="Search a card" data-fr-aria-label="Chercher une carte">
   </form>
+  <div class="langues" id="langues" role="group" aria-label="Language" data-fr-aria-label="Langue">
+    <button type="button" data-langue="en" lang="en" title="English" aria-label="English" aria-pressed="true"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/><path stroke="#c8102e" stroke-width="3.4" d="m0 0 60 40M60 0 0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="7.6" d="M30 0v40M0 20h60"/></svg></button>
+    <button type="button" data-langue="fr" lang="fr" title="Français" aria-label="Français" aria-pressed="false"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#fff" d="M0 0h60v40H0z"/><path fill="#0055a4" d="M0 0h20v40H0z"/><path fill="#ef4135" d="M40 0h20v40H40z"/></svg></button>
+  </div>
 </header>
+<script>
+mettreEnFrancais();
+document.querySelectorAll("#langues button").forEach(function (b) {
+  var choisie = b.dataset.langue === (FR ? "fr" : "en");
+  b.setAttribute("aria-pressed", choisie);
+  b.addEventListener("click", function () {
+    if (choisie) return;
+    try { localStorage.setItem(LANGUE_CLE, b.dataset.langue); } catch (e) { /* stockage bloqué : l'adresse suffit */ }
+    // Même page dans l'autre langue ; ?lang= ne reste pas dans l'adresse, sauf si le choix ne peut pas être gardé.
+    var garde = false; try { garde = localStorage.getItem(LANGUE_CLE) === b.dataset.langue; } catch (e) { /* idem */ }
+    history.replaceState(null, "", location.pathname + (garde ? "" : "?lang=" + b.dataset.langue) + location.hash);
+    location.reload();
+  });
+});
+</script>
 <main id="app" tabindex="-1"><section class="une" id="une">
     <div class="une-texte">
-      <h1>Toutes les cartes Riftbound.</h1>
-      <p>Leur prix du jour, votre collection et vos decks au même endroit.</p>
-      <div class="une-actions"><a class="pilule pleine" href="#/recherche">Explorer les cartes</a><a class="pilule" href="#/pack-vault">Ouvrir un booster</a></div>
+      <h1 data-fr="Toutes les cartes Riftbound.">Every Riftbound card.</h1>
+      <p data-fr="Leur prix du jour, votre collection et vos decks au même endroit.">Today's prices, your collection and your decks in one place.</p>
+      <div class="une-actions"><a class="pilule pleine" href="#/recherche" data-fr="Explorer les cartes">Browse the cards</a><a class="pilule" href="#/pack-vault" data-fr="Ouvrir un booster">Open a booster</a></div>
     </div>
     <div class="main-cartes">
-      <a href="#/carte/rad-sp5-005" style="--k:-2;--z:1"><img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ef6f277389bbb6361ef29a0332cd2cb34d4905aa-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600" srcset="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ef6f277389bbb6361ef29a0332cd2cb34d4905aa-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=360 360w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ef6f277389bbb6361ef29a0332cd2cb34d4905aa-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600 600w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ef6f277389bbb6361ef29a0332cd2cb34d4905aa-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=744 744w" sizes="(max-width: 860px) 66vw, 26vw" width="744" height="1039" alt="Seraphine, carte Radiance"></a>
-      <a href="#/carte/rad-sp2-005" style="--k:-1;--z:2"><img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f19416576af7d609b525d72884ca42cf8795bf74-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600" srcset="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f19416576af7d609b525d72884ca42cf8795bf74-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=360 360w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f19416576af7d609b525d72884ca42cf8795bf74-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600 600w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f19416576af7d609b525d72884ca42cf8795bf74-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=744 744w" sizes="(max-width: 860px) 66vw, 26vw" width="744" height="1039" alt="Akali, carte Radiance"></a>
-      <a href="#/carte/rad-sp1-005" style="--k:0;--z:3"><img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e4be56cd7dc8075298567c5b28ecc3e46b87bc57-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600" srcset="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e4be56cd7dc8075298567c5b28ecc3e46b87bc57-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=360 360w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e4be56cd7dc8075298567c5b28ecc3e46b87bc57-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600 600w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e4be56cd7dc8075298567c5b28ecc3e46b87bc57-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=744 744w" sizes="(max-width: 860px) 66vw, 26vw" width="744" height="1039" alt="Ahri, carte Radiance" fetchpriority="high"></a>
-      <a href="#/carte/rad-sp4-005" style="--k:1;--z:2"><img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1c1bc3c006b5acf9013e98072a135ae411b2ccac-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600" srcset="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1c1bc3c006b5acf9013e98072a135ae411b2ccac-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=360 360w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1c1bc3c006b5acf9013e98072a135ae411b2ccac-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600 600w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1c1bc3c006b5acf9013e98072a135ae411b2ccac-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=744 744w" sizes="(max-width: 860px) 66vw, 26vw" width="744" height="1039" alt="Kai'Sa, carte Radiance"></a>
-      <a href="#/carte/rad-sp3-005" style="--k:2;--z:1"><img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f79b82a0a56c2e4af641beb84762abcd6b058195-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600" srcset="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f79b82a0a56c2e4af641beb84762abcd6b058195-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=360 360w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f79b82a0a56c2e4af641beb84762abcd6b058195-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600 600w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f79b82a0a56c2e4af641beb84762abcd6b058195-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=744 744w" sizes="(max-width: 860px) 66vw, 26vw" width="744" height="1039" alt="Evelynn, carte Radiance"></a>
+      <a href="#/carte/rad-sp5-005" style="--k:-2;--z:1"><img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ef6f277389bbb6361ef29a0332cd2cb34d4905aa-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600" srcset="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ef6f277389bbb6361ef29a0332cd2cb34d4905aa-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=360 360w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ef6f277389bbb6361ef29a0332cd2cb34d4905aa-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600 600w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ef6f277389bbb6361ef29a0332cd2cb34d4905aa-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=744 744w" sizes="(max-width: 860px) 66vw, 26vw" width="744" height="1039" alt="Seraphine, Radiance card" data-fr-alt="Seraphine, carte Radiance"></a>
+      <a href="#/carte/rad-sp2-005" style="--k:-1;--z:2"><img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f19416576af7d609b525d72884ca42cf8795bf74-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600" srcset="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f19416576af7d609b525d72884ca42cf8795bf74-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=360 360w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f19416576af7d609b525d72884ca42cf8795bf74-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600 600w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f19416576af7d609b525d72884ca42cf8795bf74-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=744 744w" sizes="(max-width: 860px) 66vw, 26vw" width="744" height="1039" alt="Akali, Radiance card" data-fr-alt="Akali, carte Radiance"></a>
+      <a href="#/carte/rad-sp1-005" style="--k:0;--z:3"><img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e4be56cd7dc8075298567c5b28ecc3e46b87bc57-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600" srcset="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e4be56cd7dc8075298567c5b28ecc3e46b87bc57-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=360 360w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e4be56cd7dc8075298567c5b28ecc3e46b87bc57-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600 600w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e4be56cd7dc8075298567c5b28ecc3e46b87bc57-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=744 744w" sizes="(max-width: 860px) 66vw, 26vw" width="744" height="1039" alt="Ahri, Radiance card" data-fr-alt="Ahri, carte Radiance" fetchpriority="high"></a>
+      <a href="#/carte/rad-sp4-005" style="--k:1;--z:2"><img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1c1bc3c006b5acf9013e98072a135ae411b2ccac-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600" srcset="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1c1bc3c006b5acf9013e98072a135ae411b2ccac-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=360 360w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1c1bc3c006b5acf9013e98072a135ae411b2ccac-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600 600w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1c1bc3c006b5acf9013e98072a135ae411b2ccac-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=744 744w" sizes="(max-width: 860px) 66vw, 26vw" width="744" height="1039" alt="Kai'Sa, Radiance card" data-fr-alt="Kai'Sa, carte Radiance"></a>
+      <a href="#/carte/rad-sp3-005" style="--k:2;--z:1"><img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f79b82a0a56c2e4af641beb84762abcd6b058195-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600" srcset="https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f79b82a0a56c2e4af641beb84762abcd6b058195-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=360 360w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f79b82a0a56c2e4af641beb84762abcd6b058195-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=600 600w, https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f79b82a0a56c2e4af641beb84762abcd6b058195-744x1039.png?accountingTag=RB&amp;fm=webp&amp;w=744 744w" sizes="(max-width: 860px) 66vw, 26vw" width="744" height="1039" alt="Evelynn, Radiance card" data-fr-alt="Evelynn, carte Radiance"></a>
     </div>
   </section></main>
 <footer class="pied">
-  <p>Site de fans non officiel. Riftbound et League of Legends sont des marques de Riot Games.
-  Données issues de la <a href="https://playriftbound.com/fr-fr/card-gallery/" rel="noopener">galerie officielle</a>
-  et de <a href="https://riftcodex.com" rel="noopener">Riftcodex</a>. <span id="majLe"></span></p>
+  <p><span data-fr="Site de fans non officiel. Riftbound et League of Legends sont des marques de Riot Games. Données issues de la">Unofficial fan site. Riftbound and League of Legends are trademarks of Riot Games. Data from the</span>
+  <a href="https://playriftbound.com/en-us/card-gallery/" data-fr-href="https://playriftbound.com/fr-fr/card-gallery/" rel="noopener" data-fr="galerie officielle">official gallery</a>
+  <span data-fr="et de">and</span> <a href="https://riftcodex.com" rel="noopener">Riftcodex</a>. <span id="majLe"></span></p>
 </footer>
+<script>mettreEnFrancais();</script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="data/data.js?v=202612201329"></script>
 <script src="assets/booster3d.js?v=202612201329"></script>
-<script src="assets/app.js?v=202612201329"></script>
+<script>document.write('<script src="' + (FR ? "assets/app.js?v=202612201329" : "assets/app.en.js?v=202612201329") + '"><\/script>');</script>
 <script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body>
 </html>
