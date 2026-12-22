@@ -1523,9 +1523,11 @@
     document.body.classList.add("scene-ouverte");
     SON.jouer("arrivee");
     const packs = [...el.querySelectorAll(".mini-pack")];
+    let rangee3d = null;
     return new Promise((fini) => {
       let fait = false, geste = null;
       const finir = () => {
+        if (rangee3d) rangee3d.fermer(true);
         document.removeEventListener("keydown", clavier);
         el.querySelector(".rangee").remove(); el.querySelector(".consigne").remove(); el.querySelector(".passer").remove(); el.querySelector(".pack-nb-3d").remove();
         fini(el);
@@ -1537,7 +1539,7 @@
         const pas = nb > 10 ? 45 : 90;
         packs.forEach((p, i) => {
           const d = Math.abs(i - depart);
-          setTimeout(() => { p.style.setProperty("--sens", sens); p.classList.add("ouvert"); if (d % 3 === 0) SON.jouer("dechirure"); }, d * pas);
+          setTimeout(() => { p.style.setProperty("--sens", sens); p.classList.add("ouvert"); if (rangee3d) rangee3d.ouvrir(i, sens); if (d % 3 === 0) SON.jouer("dechirure"); }, d * pas);
         });
         const duree = (Math.max(depart, nb - 1 - depart)) * pas;
         setTimeout(() => { el.classList.add("dechire"); SON.jouer("lumiere", "normal"); }, duree + 250);
@@ -1550,11 +1552,25 @@
       };
       document.addEventListener("keydown", clavier);
       el.querySelector(".passer").addEventListener("click", () => { if (fait === "fini") return; fait = "fini"; finir(); });
-      setTimeout(() => { if (!fait) el.classList.add("pret"); }, 500 + nb * (nb > 10 ? 35 : 70));
+      const arrivee = () => setTimeout(() => { if (!fait) el.classList.add("pret"); }, 500 + nb * (nb > 10 ? 35 : 70));
+      // Sachets en vraie 3D. S'ils ne sont pas prêts vite (moteur ou image absents), les sachets simples prennent la place.
+      if (window.Booster3D && Booster3D.supporte() && s.booster) {
+        let tropTard = false;
+        el.classList.add("attend-3d");
+        const simple = () => { rangee3d = null; el.classList.remove("attend-3d", "en-3d"); };
+        Promise.race([
+          Booster3D.rangee({ conteneur: el, places: packs, image: s.booster.image, cadre: s.booster.cadre, repli: () => { el.classList.add("deja-la"); simple(); }, annule: () => tropTard || !!fait }),
+          attendre(3000),
+        ]).catch(() => null).then((r) => {
+          if (fait) { if (r) r.fermer(); return; }
+          if (r) { rangee3d = r; el.classList.add("en-3d"); r.lancer(); } else { tropTard = true; simple(); }
+          arrivee();
+        });
+      } else arrivee();
       packs.forEach((p, i) => {
         const coupe = p.querySelector(".coupe");
         p.addEventListener("pointerdown", (e) => {
-          if (fait) return;
+          if (fait || el.classList.contains("attend-3d") && !rangee3d) return;
           const r = p.getBoundingClientRect();
           geste = { p, i, x0: e.clientX, l: r.width, max: 0, min: 0 };
           p.setPointerCapture?.(e.pointerId);
@@ -1569,11 +1585,12 @@
           const sens = geste.max >= -geste.min ? 1 : -1;
           coupe.style.setProperty("--prog", Math.min(prog / 0.5, 1).toFixed(3));
           coupe.classList.toggle("inverse", sens < 0);
+          if (rangee3d) rangee3d.tirer(i, prog / 0.5, sens);
           if (prog >= 0.5) { geste = null; toutOuvrir(i, sens); }
         });
         const lacher = () => {
           if (!geste || geste.p !== p) return;
-          geste = null; p.classList.remove("vise"); coupe.style.setProperty("--prog", 0);
+          geste = null; p.classList.remove("vise"); if (rangee3d) rangee3d.lacher(i); coupe.style.setProperty("--prog", 0);
           if (!fait) { const c = el.querySelector(".consigne"); if (c) { c.classList.remove("rappel"); void c.offsetWidth; c.classList.add("rappel"); } }
         };
         p.addEventListener("pointerup", lacher);

@@ -811,6 +811,11 @@ img.tourne { position: absolute !important; left: 14.2% !important; top: -19.83%
 .mode-multi .ouvert .pack-bas { animation: mini-bas .9s .35s ease-in forwards; }
 .mode-multi .ouvert .coupe { opacity: 0; transition: opacity .2s; }
 .mode-multi .ouvert::after { content: ""; position: absolute; left: 50%; top: 12%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: rgba(var(--lueur), 1); box-shadow: 0 0 40px 26px rgba(var(--lueur), .8); animation: mini-eclat .8s ease-out forwards; pointer-events: none; }
+/* Vraie 3D (booster3d.js) : la toile dessine les sachets, les zones de la page restent là pour le geste. */
+.toile-rangee { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; transition: opacity .3s; }
+.mode-multi.attend-3d .mini-pack, .mode-multi.deja-la .mini-pack { animation: none; }
+.mode-multi.attend-3d .mini-flotte { visibility: hidden; animation: none; filter: none; }
+.mode-multi.en-3d .ouvert::after { display: none; }
 .mode-multi .consigne { z-index: 3; pointer-events: none; }
 .consigne.rappel { opacity: 1; animation: rappel .6s ease; color: #fff; }
 @keyframes rappel { 20% { transform: translateX(-8px); } 45% { transform: translateX(7px); } 70% { transform: translateX(-4px); } }

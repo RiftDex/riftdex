@@ -121,8 +121,8 @@
     return (alea(i, j) * (1 - u) + alea(i + 1, j) * u) * (1 - v) + (alea(i, j + 1) * (1 - u) + alea(i + 1, j + 1) * u) * v;
   }
   // Coussin de film : plat au centre (les cartes), arrondi aux flancs, froncé près des sertis, taille légèrement pincée.
-  function geoSachet(signe) {
-    const g = new (T().PlaneGeometry)(L, H, 72, 120);
+  function geoSachet(signe, nx = 72, ny = 120) {
+    const g = new (T().PlaneGeometry)(L, H, nx, ny);
     const p = g.attributes.position, hi = H / 2 - SERTI;
     for (let i = 0; i < p.count; i++) {
       const u = 2 * p.getX(i) / L, y = p.getY(i), v = y / hi, av = Math.min(1, Math.abs(v)), au = Math.min(1, Math.abs(u));
@@ -221,6 +221,19 @@
       return new (T().Color)().setRGB(r / p / 255, v / p / 255, b / p / 255, T().SRGBColorSpace);
     } catch (e) { return null; }
   }
+  // Image du booster, recadrée, avec le dos à sa couleur. Une même image peut habiller plusieurs sachets.
+  function chargerVisuel(o) {
+    const THREE = T();
+    // Adresse distincte : l'image déjà affichée sans CORS dans la page ne doit pas être reprise du cache.
+    const url = o.image + (o.image.includes("?") ? "&" : "?") + "webgl=1";
+    return new Promise((ok) => new THREE.TextureLoader().setCrossOrigin("anonymous").load(url, (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = o.max || 8;
+      // Un demi pour cent de marge : le fond blanc de la photo ne doit pas dépasser au bord du film.
+      const [x0, y0, x1, y1] = (o.cadre || [0, 0, 100, 100]).map((v, k) => v + (k < 2 ? 0.6 : -0.6));
+      tex.repeat.set((x1 - x0) / 100, (y1 - y0) / 100); tex.offset.set(x0 / 100, 1 - y1 / 100);
+      const couleur = couleurDe(tex.image, o.cadre); ok({ tex, dos: texDosBooster(couleur), couleur, ok: true });
+    }, undefined, () => ok({ tex: texDosBooster(), dos: texDosBooster(), couleur: null, ok: false })));
+  }
   function creerSachet(o) {
     const THREE = T();
     // pli : déformation de la bande (front de déchirure, sens, force) et ouverture de la bouche du sachet.
@@ -257,21 +270,13 @@
       ma.position.y = mr.position.y = dy; groupe.add(ma, mr); avants.push(a); arrieres.push(r);
     };
     if (o.entier) face(corps, o.masque || texMasque("entier"), false, 0);
-    else { face(corps, texMasque("bas"), false, 0); bande.position.y = PIVOT; face(bande, texMasque("haut"), true, -PIVOT); }
-    const habiller = (tex, teinte) => {
-      avants.forEach((m) => { m.map = m.emissiveMap = tex; m.emissiveIntensity = 0.16; m.needsUpdate = true; });
-      const dos = texDosBooster(teinte); arrieres.forEach((m) => { m.map = dos; m.needsUpdate = true; });
-    };
-    // Adresse distincte : l'image déjà affichée sans CORS dans la page ne doit pas être reprise du cache.
-    const url = o.image + (o.image.includes("?") ? "&" : "?") + "webgl=1";
+    else { face(corps, o.masques ? o.masques.bas : texMasque("bas"), false, 0); bande.position.y = PIVOT; face(bande, o.masques ? o.masques.haut : texMasque("haut"), true, -PIVOT); }
     let charge = false;
-    const teinte = new Promise((ok) => new THREE.TextureLoader().setCrossOrigin("anonymous").load(url, (tex) => {
-      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = o.max || 8;
-      // Un demi pour cent de marge : le fond blanc de la photo ne doit pas dépasser au bord du film.
-      const [x0, y0, x1, y1] = (o.cadre || [0, 0, 100, 100]).map((v, k) => v + (k < 2 ? 0.6 : -0.6));
-      tex.repeat.set((x1 - x0) / 100, (y1 - y0) / 100); tex.offset.set(x0 / 100, 1 - y1 / 100);
-      const c = couleurDe(tex.image, o.cadre); charge = true; habiller(tex, c); ok(c);
-    }, undefined, () => { habiller(texDosBooster(), null); ok(null); }));
+    const teinte = (o.visuel || chargerVisuel(o)).then((v) => {
+      avants.forEach((m) => { m.map = m.emissiveMap = v.tex; m.emissiveIntensity = 0.16; m.needsUpdate = true; });
+      arrieres.forEach((m) => { m.map = v.dos; m.needsUpdate = true; });
+      charge = v.ok; return v.couleur;
+    });
     return { corps, bande, pli, teinte, avants, arrieres, estCharge: () => charge };
   }
 
@@ -457,7 +462,7 @@
     function nettoyer() {
       actif = false; removeEventListener("resize", tailler); hote.removeEventListener("pointermove", bouger);
       sc.traverse((x) => { if (x.geometry) x.geometry.dispose(); const m = x.material; (Array.isArray(m) ? m : m ? [m] : []).forEach((k) => { ["map", "alphaMap", "normalMap"].forEach((t) => k[t] && k[t].dispose()); k.dispose(); }); });
-      lumieres.dispose(); rendu.dispose(); rendu.domElement.remove();
+      lumieres.dispose(); rendu.dispose(); rendu.forceContextLoss(); rendu.domElement.remove();
     }
 
     if (o.controle) {
@@ -657,7 +662,7 @@
       if (!actif) return; actif = false;
       ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", reprise); toile.remove(); o.surFin && o.surFin();
       sc.traverse((x) => { if (x.geometry) x.geometry.dispose(); if (x.material) { ["map", "alphaMap", "normalMap"].forEach((t) => x.material[t] && x.material[t].dispose()); x.material.dispose(); } });
-      lum.dispose(); rendu.dispose();
+      lum.dispose(); rendu.dispose(); rendu.forceContextLoss();
     }
     toile.addEventListener("webglcontextlost", (e) => { e.preventDefault(); fermer(); });
 
@@ -695,7 +700,7 @@
       const cout = performance.now() - t0;
       if (calme && now > agite) { cancelAnimationFrame(demande); demande = 0; }
       // Appareil trop lent : on revient à l'affichage simple plutôt que de saccader.
-      if (mesure && ++images > 5) { lents += cout > 70 ? 1 : 0; if (lents > 8) fermer(); }
+      if (mesure && ++images > 5) { lents += cout > 250 ? 4 : cout > 70 ? 1 : 0; if (lents > 8) fermer(); }
     }
     function lancer() { if (!demande && actif) { dernier = performance.now(); demande = requestAnimationFrame(boucle); } }
 
@@ -712,6 +717,117 @@
     return api;
   }
 
+  // ---------- Plusieurs boosters à la fois (10, ou une boîte de 24) ----------
+  // Même principe que le carrousel : la page garde les zones à toucher, une seule toile dessine tous les sachets
+  // par-dessus, chacun à la place exacte de sa zone. Forme, image et masques sont partagés entre les sachets.
+  async function rangee(o) {
+    await chargerThree();
+    const THREE = T(), hote = o.conteneur, DIST = 1300, n = o.places.length;
+    const rendu = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    rendu.setPixelRatio(Math.min(devicePixelRatio, 2)); rendu.outputColorSpace = THREE.SRGBColorSpace; tonsNeutres(rendu);
+    const toile = rendu.domElement; toile.className = "toile-rangee"; toile.setAttribute("aria-hidden", "true");
+    const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 100, 4000); cam.position.z = DIST;
+    const lum = studio(rendu, sc), max = rendu.capabilities.getMaxAnisotropy();
+    const geos = [geoSachet(1, 40, 66), geoSachet(-1, 40, 66)], masques = { bas: texMasque("bas"), haut: texMasque("haut") };
+    const visuel = chargerVisuel({ image: o.image, cadre: o.cadre, max }), tPoint = texPoint();
+    const geoCarte = new THREE.BoxGeometry(0.98, 1.37, 0.006), tranche = new THREE.MeshStandardMaterial({ color: 0xe9e0c8, roughness: 0.8 });
+    const dos = new THREE.MeshStandardMaterial({ map: texDosCarte(), metalness: 0.1, roughness: 0.5 });
+    if (window.RIFTDEX_DOS) new THREE.TextureLoader().setCrossOrigin("anonymous").load(window.RIFTDEX_DOS, (t) => {
+      if (!actif) { t.dispose(); return; }
+      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = max; const avant = dos.map; dos.map = t; avant.dispose();
+    }, undefined, () => { /* on garde le dos dessiné */ });
 
-  window.Booster3D = { supporte, ouvrir, carrousel, prechauffer: () => chargerThree().catch(() => {}) };
+    const packs = o.places.map((_, i) => {
+      const s = creerSachet({ visuel, geos, masques }), g = new THREE.Group(); g.add(s.corps, s.bande); g.visible = false; sc.add(g);
+      // En petit, un relief trop marqué scintille : reflets un peu plus doux que sur le grand sachet.
+      [...s.avants, ...s.arrieres].forEach((m) => { m.roughness = 0.42; m.clearcoatRoughness = 0.24; m.normalScale.set(0.32, 0.32); m.clearcoatNormalScale.set(0.3, 0.3); });
+      const cartes = [0, 1, 2].map((k) => { const m = new THREE.Mesh(geoCarte, [tranche, tranche, tranche, tranche, dos, dos]); m.position.set(0, -0.06, -0.012 + k * 0.012); m.visible = false; g.add(m); return m; });
+      const eclat = new THREE.Sprite(new THREE.SpriteMaterial({ map: tPoint, color: 0xcfdcff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+      eclat.position.set(0, DECHIRURE, 0.12); g.add(eclat);
+      return Object.assign(s, { g, cartes, eclat, x: 0, y: 0, e: 100, phase: i * 1.37, vise: 0, prog: 0, cible: 0, sens: 1, ouvert: 0, force: 0, hasard: Math.random() });
+    });
+    let actif = true, debut = 0, dernier = 0, images = 0, lents = 0, sx = 0, sy = 0, survol = -1, prise = -1;
+    const tailler = () => {
+      const r = hote.getBoundingClientRect(); if (!r.width || !r.height) return;
+      rendu.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.fov = 2 * Math.atan(r.height / 2 / DIST) * 180 / Math.PI; cam.updateProjectionMatrix();
+      o.places.forEach((p, i) => { const b = p.getBoundingClientRect(); packs[i].x = b.left + b.width / 2 - r.left - r.width / 2; packs[i].y = r.top + r.height / 2 - b.top - b.height / 2; packs[i].e = b.width / L; });
+    };
+    const borne = (v) => Math.min(1, Math.max(0, v)), retard = n > 10 ? 35 : 70;
+
+    function placer(now, dt) {
+      const t = now / 1000, vite = 1 - Math.exp(-dt * 12);
+      for (let i = 0; i < n; i++) {
+        const p = packs[i], a = ease.out5(borne((now - debut - i * retard) / 950));
+        p.g.visible = now - debut > i * retard;
+        if (!p.g.visible) continue;
+        p.vise += ((i === survol || i === prise ? 1 : 0) - p.vise) * vite;
+        const o1 = p.ouvert ? (now - p.ouvert) / 1000 : 0;               // secondes depuis l'ouverture
+        const chute = Math.max(0, o1 - 0.62), k = 1 - a, calme = p.ouvert ? Math.max(0, 1 - o1 * 5) : 1;
+        // Arrivée : les sachets partent d'une pile au bas de l'écran et se posent un à un en tournant.
+        p.g.position.set(p.x * a, p.y * a - 420 * k * k + (Math.sin(t * 1.5 + p.phase) * p.e * 0.03) * calme, -500 * k + p.vise * 70 * (p.ouvert ? 0 : 1));
+        p.g.scale.setScalar(p.e * (0.6 + 0.4 * a));
+        const frisson = p.ouvert && o1 < 0.3 ? Math.sin(o1 * 90) * 0.05 * (1 - o1 / 0.3) : 0;
+        p.g.rotation.set(Math.sin(t * 0.8 + p.phase) * 0.05 * calme + p.vise * sy * 0.3, -3.4 * k + Math.sin(t * 0.65 + p.phase * 1.3) * 0.2 * calme * (1 - p.vise) + p.vise * sx * 0.45, Math.sin(t * 0.9 + p.phase) * 0.02 * calme + 0.5 * k * (i % 2 ? 1 : -1) + frisson);
+
+        // Déchirure : suit le doigt, puis file toute seule jusqu'au bout.
+        if (!p.ouvert) { p.prog += (p.cible - p.prog) * (1 - Math.exp(-dt * 26)); p.pli.force.value = Math.min(1, p.prog / 0.12); p.pli.sens.value = p.sens; p.pli.front.value = p.sens * (-L / 2 + L * p.prog); }
+        else {
+          const f = borne(o1 / 0.26), v = Math.max(0, o1 - 0.2);
+          p.pli.force.value = 1; p.pli.sens.value = p.sens; p.pli.front.value = p.sens * (-L / 2 + L * p.depart + (L * (1 - p.depart) + 0.5) * f);
+          p.pli.bouche.value = 0.07 * ease.out3(borne((o1 - 0.15) / 0.3));
+          p.bande.position.set(p.sens * (0.9 + p.hasard) * v, PIVOT + 2.6 * v - 3.4 * v * v, 1.5 * v); p.bande.rotation.set(4 * v, 2 * p.sens * v, 6 * p.sens * v);
+          const l = o1 < 0.32 ? borne(o1 / 0.32) : Math.max(0, 1 - (o1 - 0.32) / 0.55); p.eclat.material.opacity = 0.75 * l; p.eclat.scale.setScalar(0.3 + 1.5 * l);
+          // Trois cartes sortent en éventail pendant que le sachet vide tombe.
+          const c = ease.out3(borne((o1 - 0.28) / 0.55));
+          p.cartes.forEach((m, q) => { m.visible = o1 > 0.2; m.position.set((q - 1) * 0.24 * c, -0.06 + 0.95 * c, -0.012 + q * 0.012 + 0.05 * c); m.rotation.z = -(q - 1) * 0.16 * c; });
+          p.corps.position.y = -5.5 * chute * chute; p.corps.rotation.x = 1.3 * chute; p.corps.rotation.z = p.sens * 0.5 * chute;
+        }
+      }
+      lum.cle.position.x = -2 + Math.sin(t * 0.5) * 2.2;
+    }
+    function boucle(now) {
+      if (!actif) return;
+      if (!hote.isConnected) { fermer(); return; }
+      requestAnimationFrame(boucle);
+      const dt = Math.min(0.05, (now - dernier) / 1000); dernier = now;
+      placer(now, dt);
+      const mesure = Booster3D.repli !== false && images < 30, t0 = performance.now(); rendu.render(sc, cam);
+      if (mesure) { const gl = rendu.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); }
+      // Appareil trop lent : retour aux sachets simples, sauf si l'ouverture est déjà lancée.
+      if (mesure && ++images > 5) { const c = performance.now() - t0; lents += c > 250 ? 4 : c > 70 ? 1 : 0; if (lents > 8 && !packs.some((p) => p.ouvert)) { fermer(); o.repli && o.repli(); } }
+    }
+    const bouger = (e) => {
+      if (e.pointerType !== "mouse") return;
+      survol = o.places.findIndex((p) => p.contains(e.target)); if (survol < 0) return;
+      const b = o.places[survol].getBoundingClientRect(); sx = (e.clientX - b.left) / b.width * 2 - 1; sy = (e.clientY - b.top) / b.height * 2 - 1;
+    };
+    hote.addEventListener("pointermove", bouger); addEventListener("resize", tailler);
+    function fermer(fondu) {
+      if (!actif) return;
+      const fin = () => {
+        if (!actif) return; actif = false; hote.removeEventListener("pointermove", bouger); removeEventListener("resize", tailler); toile.remove();
+        sc.traverse((x) => { if (x.geometry) x.geometry.dispose(); (Array.isArray(x.material) ? x.material : x.material ? [x.material] : []).forEach((m) => { ["map", "alphaMap", "normalMap"].forEach((t) => m[t] && m[t].dispose()); m.dispose(); }); });
+        lum.dispose(); rendu.dispose(); rendu.forceContextLoss();
+      };
+      if (fondu) { toile.style.opacity = "0"; setTimeout(fin, 320); } else fin();
+    }
+    toile.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (!actif) return; const ouvert = packs.some((p) => p.ouvert); fermer(); if (!ouvert && o.repli) o.repli(); });
+
+    const v = await visuel;
+    if (!v.ok || !hote.isConnected || (o.annule && o.annule())) { fermer(); return null; }
+    if (v.couleur) packs.forEach((p) => p.eclat.material.color.copy(v.couleur).lerp(new THREE.Color(0xffffff), 0.6));
+    // Les matériaux sont préparés avant la première image, pour une arrivée sans à-coup.
+    tailler(); packs.forEach((p) => { p.g.visible = true; p.cartes.forEach((m) => { m.visible = true; }); }); rendu.compile(sc, cam); packs.forEach((p) => { p.g.visible = false; p.cartes.forEach((m) => { m.visible = false; }); });
+    hote.prepend(toile);
+    return {
+      // À appeler quand la page a figé ses zones : place les sachets et lance l'arrivée.
+      lancer() { tailler(); debut = dernier = performance.now(); requestAnimationFrame(boucle); },
+      tirer(i, prog, sens) { const p = packs[i]; prise = i; p.sens = sens; p.cible = borne(prog); },
+      lacher(i) { packs[i].cible = 0; prise = -1; },
+      ouvrir(i, sens) { const p = packs[i]; if (p.ouvert) return; p.depart = p.sens === sens ? p.prog : 0; p.sens = sens; p.ouvert = performance.now(); prise = survol = -1; },
+      fermer,
+    };
+  }
+
+  window.Booster3D = { supporte, ouvrir, carrousel, rangee, prechauffer: () => chargerThree().catch(() => {}) };
 })();
