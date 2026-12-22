@@ -687,12 +687,15 @@
       demande = requestAnimationFrame(boucle);
       if (document.body.classList.contains("scene-ouverte")) return;     // l'ouverture occupe l'écran
       if (now > agite && now - dessine < 30) return;                     // au repos : 30 images par seconde suffisent
-      const ecart = now - dernier, dt = Math.min(0.05, ecart / 1000); dernier = now; dessine = now;
+      const dt = Math.min(0.05, (now - dernier) / 1000); dernier = now; dessine = now;
       if (placer(dt, now / 1000)) agite = now + 200;
-      rendu.render(sc, cam);
+      const mesure = Booster3D.repli !== false && images < 30, t0 = performance.now(); rendu.render(sc, cam);
+      // Lire un pixel oblige la carte graphique à finir l'image : on mesure ainsi son vrai temps de dessin.
+      if (mesure) { const gl = rendu.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); }
+      const cout = performance.now() - t0;
       if (calme && now > agite) { cancelAnimationFrame(demande); demande = 0; }
       // Appareil trop lent : on revient à l'affichage simple plutôt que de saccader.
-      if (Booster3D.repli !== false && ++images > 5 && images < 30) { lents += ecart > 95 ? 1 : 0; if (lents > 10) fermer(); }
+      if (mesure && ++images > 5) { lents += cout > 70 ? 1 : 0; if (lents > 8) fermer(); }
     }
     function lancer() { if (!demande && actif) { dernier = performance.now(); demande = requestAnimationFrame(boucle); } }
 
