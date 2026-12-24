@@ -46,11 +46,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 32.26,
-   "moyenne_30j_foil": 37.03,
-   "moyenne_7j_foil": 35.57,
-   "moyenne_1j_foil": 35.19,
-   "prix_bas_foil": 29.9
+   "tendance_foil": 33.2,
+   "moyenne_30j_foil": 36.68,
+   "moyenne_7j_foil": 35.7,
+   "moyenne_1j_foil": 38,
+   "prix_bas_foil": 30
   },
   "image_source": "dotgg"
  },
@@ -204,10 +204,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 29.38,
-   "moyenne_30j_foil": 31.02,
-   "moyenne_7j_foil": 29.95,
-   "moyenne_1j_foil": 28.5,
+   "tendance_foil": 29.19,
+   "moyenne_30j_foil": 30.8,
+   "moyenne_7j_foil": 29.49,
+   "moyenne_1j_foil": 27.3,
    "prix_bas_foil": 26
   },
   "image_exacte": true,
@@ -4035,7 +4035,7 @@
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
    "moyenne_1j_foil": null,
-   "prix_bas_foil": 1200
+   "prix_bas_foil": 1360
   },
   "image_source": "tcgplayer"
  },
@@ -4739,7 +4739,7 @@
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
    "moyenne_1j_foil": null,
-   "prix_bas_foil": 1780
+   "prix_bas_foil": 1590
   },
   "image_source": "tcgplayer"
  },
@@ -6580,11 +6580,11 @@
   "prix": {
    "id_produit": 850075,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=850075",
-   "tendance": 3.64,
-   "moyenne_30j": 4.09,
+   "tendance": 3.44,
+   "moyenne_30j": 4,
    "prix_bas": 0.5,
-   "moyenne_7j": 3.03,
-   "moyenne_1j": 2.49,
+   "moyenne_7j": 3.1,
+   "moyenne_1j": 3.15,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
@@ -6640,10 +6640,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 36.28,
-   "moyenne_30j_foil": 55.8,
-   "moyenne_7j_foil": 43.28,
-   "moyenne_1j_foil": 61,
+   "tendance_foil": 33.15,
+   "moyenne_30j_foil": 53.92,
+   "moyenne_7j_foil": 37.43,
+   "moyenne_1j_foil": 8.23,
    "prix_bas_foil": 6.2
   }
  },
@@ -6968,10 +6968,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 14.94,
-   "moyenne_30j_foil": 15.31,
-   "moyenne_7j_foil": 16.04,
-   "moyenne_1j_foil": 15.99,
+   "tendance_foil": 14.92,
+   "moyenne_30j_foil": 15.28,
+   "moyenne_7j_foil": 16.18,
+   "moyenne_1j_foil": 14.93,
    "prix_bas_foil": 7.49
   }
  },
@@ -7024,10 +7024,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 27.71,
+   "tendance_foil": 26.61,
    "moyenne_30j_foil": 26.87,
-   "moyenne_7j_foil": 24.33,
-   "moyenne_1j_foil": 70,
+   "moyenne_7j_foil": 24.26,
+   "moyenne_1j_foil": 19.99,
    "prix_bas_foil": 8.9
   }
  },
@@ -7078,10 +7078,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 10.93,
-   "moyenne_30j_foil": 11.08,
-   "moyenne_7j_foil": 10.03,
-   "moyenne_1j_foil": 13.2,
+   "tendance_foil": 10.56,
+   "moyenne_30j_foil": 11.12,
+   "moyenne_7j_foil": 9.98,
+   "moyenne_1j_foil": 9.5,
    "prix_bas_foil": 5.39
   }
  },
@@ -7132,10 +7132,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 22.67,
-   "moyenne_30j_foil": 36.72,
-   "moyenne_7j_foil": 28.27,
-   "moyenne_1j_foil": 42.01,
+   "tendance_foil": 22.94,
+   "moyenne_30j_foil": 36.45,
+   "moyenne_7j_foil": 27.77,
+   "moyenne_1j_foil": 28,
    "prix_bas_foil": 10.42
   }
  },
@@ -7242,10 +7242,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 13.94,
-   "moyenne_30j_foil": 15.59,
-   "moyenne_7j_foil": 14.58,
-   "moyenne_1j_foil": 15,
+   "tendance_foil": 14.04,
+   "moyenne_30j_foil": 15.47,
+   "moyenne_7j_foil": 13.68,
+   "moyenne_1j_foil": 14.92,
    "prix_bas_foil": 7.39
   }
  },
@@ -7298,10 +7298,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 15.41,
-   "moyenne_30j_foil": 18.43,
-   "moyenne_7j_foil": 14.6,
-   "moyenne_1j_foil": 15,
+   "tendance_foil": 15.35,
+   "moyenne_30j_foil": 18.23,
+   "moyenne_7j_foil": 14.7,
+   "moyenne_1j_foil": 15.36,
    "prix_bas_foil": 7.31
   }
  },
@@ -7345,11 +7345,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 174.22,
-   "moyenne_30j_foil": 198.41,
+   "tendance_foil": 173.73,
+   "moyenne_30j_foil": 198.52,
    "moyenne_7j_foil": 173.74,
-   "moyenne_1j_foil": 159.99,
-   "prix_bas_foil": 180
+   "moyenne_1j_foil": 180,
+   "prix_bas_foil": 185
   },
   "image_source": "dotgg"
  },
@@ -7563,9 +7563,9 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.12,
+   "tendance_foil": 0.13,
    "moyenne_30j_foil": 0.1,
-   "moyenne_7j_foil": 0.15,
+   "moyenne_7j_foil": 0.19,
    "moyenne_1j_foil": 0.15,
    "prix_bas_foil": 0.02
   }
@@ -7613,10 +7613,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.34,
+   "tendance_foil": 0.39,
    "moyenne_30j_foil": 0.34,
-   "moyenne_7j_foil": 0.32,
-   "moyenne_1j_foil": 0.49,
+   "moyenne_7j_foil": 0.33,
+   "moyenne_1j_foil": 0.7,
    "prix_bas_foil": 0.1
   }
  },
@@ -7716,10 +7716,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.14,
+   "tendance_foil": 0.15,
    "moyenne_30j_foil": 0.26,
-   "moyenne_7j_foil": 0.23,
-   "moyenne_1j_foil": 0.2,
+   "moyenne_7j_foil": 0.21,
+   "moyenne_1j_foil": 0.3,
    "prix_bas_foil": 0.02
   }
  },
@@ -7824,10 +7824,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.09,
+   "tendance_foil": 0.1,
    "moyenne_30j_foil": 0.11,
    "moyenne_7j_foil": 0.11,
-   "moyenne_1j_foil": 0.1,
+   "moyenne_1j_foil": 0.15,
    "prix_bas_foil": 0.02
   }
  },
@@ -7876,10 +7876,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.13,
-   "moyenne_30j_foil": 0.09,
-   "moyenne_7j_foil": 0.11,
-   "moyenne_1j_foil": 0.1,
+   "tendance_foil": 0.16,
+   "moyenne_30j_foil": 0.1,
+   "moyenne_7j_foil": 0.15,
+   "moyenne_1j_foil": 0.35,
    "prix_bas_foil": 0.02
   }
  },
@@ -7931,7 +7931,7 @@
    "tendance_foil": 0.46,
    "moyenne_30j_foil": 0.32,
    "moyenne_7j_foil": 0.49,
-   "moyenne_1j_foil": 0.44,
+   "moyenne_1j_foil": 0.4,
    "prix_bas_foil": 0.09
   }
  },
@@ -8031,10 +8031,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.18,
-   "moyenne_30j_foil": 0.2,
-   "moyenne_7j_foil": 0.1,
-   "moyenne_1j_foil": 0.1,
+   "tendance_foil": 0.19,
+   "moyenne_30j_foil": 0.21,
+   "moyenne_7j_foil": 0.13,
+   "moyenne_1j_foil": 0.31,
    "prix_bas_foil": 0.04
   }
  },
@@ -8083,11 +8083,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.88,
-   "moyenne_30j_foil": 0.91,
+   "tendance_foil": 0.93,
+   "moyenne_30j_foil": 0.92,
    "moyenne_7j_foil": 0.83,
-   "moyenne_1j_foil": 0.79,
-   "prix_bas_foil": 0.18
+   "moyenne_1j_foil": 1.2,
+   "prix_bas_foil": 0.25
   }
  },
  {
@@ -8135,11 +8135,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.37,
-   "moyenne_30j_foil": 0.25,
-   "moyenne_7j_foil": 0.33,
+   "tendance_foil": 0.38,
+   "moyenne_30j_foil": 0.26,
+   "moyenne_7j_foil": 0.35,
    "moyenne_1j_foil": 0.5,
-   "prix_bas_foil": 0.02
+   "prix_bas_foil": 0.04
   }
  },
  {
@@ -8188,10 +8188,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.16,
-   "moyenne_30j_foil": 0.12,
-   "moyenne_7j_foil": 0.13,
-   "moyenne_1j_foil": 0.19,
+   "tendance_foil": 0.17,
+   "moyenne_30j_foil": 0.13,
+   "moyenne_7j_foil": 0.16,
+   "moyenne_1j_foil": 0.25,
    "prix_bas_foil": 0.02
   }
  },
@@ -8236,10 +8236,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.32,
-   "moyenne_30j_foil": 0.2,
-   "moyenne_7j_foil": 0.33,
-   "moyenne_1j_foil": 0.28,
+   "tendance_foil": 0.33,
+   "moyenne_30j_foil": 0.21,
+   "moyenne_7j_foil": 0.38,
+   "moyenne_1j_foil": 0.4,
    "prix_bas_foil": 0.04
   },
   "image_exacte": true,
@@ -8288,10 +8288,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 3.36,
-   "moyenne_30j_foil": 3.04,
-   "moyenne_7j_foil": 3.3,
-   "moyenne_1j_foil": 3.36,
+   "tendance_foil": 3.32,
+   "moyenne_30j_foil": 3.12,
+   "moyenne_7j_foil": 3.28,
+   "moyenne_1j_foil": 3.3,
    "prix_bas_foil": 1
   }
  },
@@ -8340,10 +8340,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.23,
+   "tendance_foil": 0.24,
    "moyenne_30j_foil": 0.22,
-   "moyenne_7j_foil": 0.18,
-   "moyenne_1j_foil": 0.1,
+   "moyenne_7j_foil": 0.25,
+   "moyenne_1j_foil": 0.4,
    "prix_bas_foil": 0.07
   }
  },
@@ -8390,10 +8390,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.19,
-   "moyenne_30j_foil": 0.26,
-   "moyenne_7j_foil": 0.21,
-   "moyenne_1j_foil": 0.43,
+   "tendance_foil": 0.23,
+   "moyenne_30j_foil": 0.27,
+   "moyenne_7j_foil": 0.24,
+   "moyenne_1j_foil": 0.63,
    "prix_bas_foil": 0.02
   }
  },
@@ -8493,10 +8493,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.06,
+   "tendance_foil": 0.05,
    "moyenne_30j_foil": 0.17,
-   "moyenne_7j_foil": 0.11,
-   "moyenne_1j_foil": 0.1,
+   "moyenne_7j_foil": 0.1,
+   "moyenne_1j_foil": 0.15,
    "prix_bas_foil": 0.02
   }
  },
@@ -8649,11 +8649,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 3.28,
-   "moyenne_30j_foil": 4.15,
-   "moyenne_7j_foil": 3.33,
-   "moyenne_1j_foil": 3,
-   "prix_bas_foil": 2.7
+   "tendance_foil": 3.36,
+   "moyenne_30j_foil": 4.12,
+   "moyenne_7j_foil": 3.43,
+   "moyenne_1j_foil": 3.99,
+   "prix_bas_foil": 2.69
   }
  },
  {
@@ -9085,7 +9085,7 @@
    "moyenne_30j_foil": 135.89,
    "moyenne_7j_foil": 142.07,
    "moyenne_1j_foil": 140,
-   "prix_bas_foil": 120
+   "prix_bas_foil": 118
   }
  },
  {
@@ -9191,10 +9191,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.57,
+   "tendance_foil": 0.55,
    "moyenne_30j_foil": 0.37,
-   "moyenne_7j_foil": 0.42,
-   "moyenne_1j_foil": 0.2,
+   "moyenne_7j_foil": 0.45,
+   "moyenne_1j_foil": 0.4,
    "prix_bas_foil": 0.05
   }
  },
@@ -9249,8 +9249,8 @@
    "moyenne_1j": null,
    "tendance_foil": 5.14,
    "moyenne_30j_foil": 5.42,
-   "moyenne_7j_foil": 4.91,
-   "moyenne_1j_foil": 4.2,
+   "moyenne_7j_foil": 5.08,
+   "moyenne_1j_foil": 5.36,
    "prix_bas_foil": 4
   }
  },
@@ -9711,7 +9711,7 @@
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=867775",
    "tendance": 31.52,
    "moyenne_30j": 34.72,
-   "prix_bas": 24,
+   "prix_bas": 23,
    "moyenne_7j": 30.69,
    "moyenne_1j": 29,
    "tendance_foil": null,
@@ -9771,10 +9771,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 7.33,
-   "moyenne_30j_foil": 8.41,
-   "moyenne_7j_foil": 7.81,
-   "moyenne_1j_foil": 6,
+   "tendance_foil": 7.28,
+   "moyenne_30j_foil": 8.35,
+   "moyenne_7j_foil": 7.52,
+   "moyenne_1j_foil": 7.39,
    "prix_bas_foil": 3.99
   }
  },
@@ -9826,10 +9826,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 3.51,
-   "moyenne_30j_foil": 4.12,
-   "moyenne_7j_foil": 3.78,
-   "moyenne_1j_foil": 3.59,
+   "tendance_foil": 3.53,
+   "moyenne_30j_foil": 4.09,
+   "moyenne_7j_foil": 3.83,
+   "moyenne_1j_foil": 3.45,
    "prix_bas_foil": 2.99
   }
  },
@@ -10047,10 +10047,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 6.84,
-   "moyenne_30j_foil": 7.6,
-   "moyenne_7j_foil": 6.54,
-   "moyenne_1j_foil": 8.2,
+   "tendance_foil": 7.31,
+   "moyenne_30j_foil": 7.62,
+   "moyenne_7j_foil": 6.87,
+   "moyenne_1j_foil": 10.97,
    "prix_bas_foil": 5
   }
  },
@@ -10157,10 +10157,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 16.68,
-   "moyenne_30j_foil": 20.93,
-   "moyenne_7j_foil": 16.91,
-   "moyenne_1j_foil": 21.99,
+   "tendance_foil": 16.51,
+   "moyenne_30j_foil": 20.75,
+   "moyenne_7j_foil": 17.03,
+   "moyenne_1j_foil": 15.94,
    "prix_bas_foil": 12.49
   }
  },
@@ -10213,11 +10213,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 15.66,
-   "moyenne_30j_foil": 17.24,
-   "moyenne_7j_foil": 16.89,
-   "moyenne_1j_foil": 19.89,
-   "prix_bas_foil": 3.5
+   "tendance_foil": 16.11,
+   "moyenne_30j_foil": 17.23,
+   "moyenne_7j_foil": 17.51,
+   "moyenne_1j_foil": 19.78,
+   "prix_bas_foil": 11.08
   }
  },
  {
@@ -10325,10 +10325,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 20.34,
-   "moyenne_30j_foil": 19.78,
-   "moyenne_7j_foil": 19.51,
-   "moyenne_1j_foil": 29.9,
+   "tendance_foil": 19.92,
+   "moyenne_30j_foil": 19.8,
+   "moyenne_7j_foil": 19.23,
+   "moyenne_1j_foil": 18.02,
    "prix_bas_foil": 13
   }
  },
@@ -10381,10 +10381,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.02,
-   "moyenne_30j_foil": 2.76,
-   "moyenne_7j_foil": 2.47,
-   "moyenne_1j_foil": 1.5,
+   "tendance_foil": 2.21,
+   "moyenne_30j_foil": 2.73,
+   "moyenne_7j_foil": 2.58,
+   "moyenne_1j_foil": 3.15,
    "prix_bas_foil": 1.49
   }
  },
@@ -10437,10 +10437,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 13.17,
-   "moyenne_30j_foil": 17.45,
-   "moyenne_7j_foil": 14.43,
-   "moyenne_1j_foil": 23.82,
+   "tendance_foil": 12.6,
+   "moyenne_30j_foil": 16.82,
+   "moyenne_7j_foil": 13.68,
+   "moyenne_1j_foil": 7.49,
    "prix_bas_foil": 7.49
   }
  },
@@ -10493,10 +10493,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.89,
-   "moyenne_30j_foil": 3.06,
-   "moyenne_7j_foil": 2.95,
-   "moyenne_1j_foil": 2.98,
+   "tendance_foil": 2.98,
+   "moyenne_30j_foil": 3.08,
+   "moyenne_7j_foil": 3.09,
+   "moyenne_1j_foil": 3.95,
    "prix_bas_foil": 1.99
   }
  },
@@ -10650,11 +10650,11 @@
   "prix": {
    "id_produit": 881164,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=881164",
-   "tendance": 0.5,
-   "moyenne_30j": 0.42,
+   "tendance": 0.6,
+   "moyenne_30j": 0.44,
    "prix_bas": 0.09,
-   "moyenne_7j": 0.49,
-   "moyenne_1j": 0.49,
+   "moyenne_7j": 0.59,
+   "moyenne_1j": 1.2,
    "tendance_foil": 0.02,
    "moyenne_30j_foil": 4.97,
    "moyenne_7j_foil": 4.97,
@@ -10706,10 +10706,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 26.5,
-   "moyenne_30j_foil": 28.54,
-   "moyenne_7j_foil": 26.68,
-   "moyenne_1j_foil": 28.45,
+   "tendance_foil": 26.34,
+   "moyenne_30j_foil": 28.21,
+   "moyenne_7j_foil": 26.89,
+   "moyenne_1j_foil": 24.9,
    "prix_bas_foil": 25
   },
   "image_exacte": true,
@@ -10754,11 +10754,11 @@
   "prix": {
    "id_produit": 900480,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=900480",
-   "tendance": 13.02,
-   "moyenne_30j": 37.81,
+   "tendance": 13.8,
+   "moyenne_30j": 37.46,
    "prix_bas": 23,
-   "moyenne_7j": 24.34,
-   "moyenne_1j": 24.49,
+   "moyenne_7j": 22.81,
+   "moyenne_1j": 20,
    "tendance_foil": null,
    "moyenne_30j_foil": null,
    "moyenne_7j_foil": null,
@@ -10871,7 +10871,7 @@
    "moyenne_30j_foil": 140,
    "moyenne_7j_foil": 140,
    "moyenne_1j_foil": 130,
-   "prix_bas_foil": 139.95
+   "prix_bas_foil": 140
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8582f6430821fb912fcb3619c5ce9405f254cb2f-744x1039.png?accountingTag=RB"
@@ -10927,7 +10927,7 @@
    "moyenne_30j_foil": 1140.49,
    "moyenne_7j_foil": 2450,
    "moyenne_1j_foil": 2000,
-   "prix_bas_foil": 2450
+   "prix_bas_foil": 1900
   },
   "image_source": "dotgg"
  },
@@ -15324,10 +15324,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.28,
+   "tendance_foil": 0.3,
    "moyenne_30j_foil": 0.45,
    "moyenne_7j_foil": 0.31,
-   "moyenne_1j_foil": 0.1,
+   "moyenne_1j_foil": 0.4,
    "prix_bas_foil": 0.05
   },
   "image_exacte": true,
@@ -15379,10 +15379,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 1.9,
-   "moyenne_30j_foil": 2.25,
-   "moyenne_7j_foil": 2.25,
-   "moyenne_1j_foil": 1.53,
+   "tendance_foil": 1.76,
+   "moyenne_30j_foil": 2.21,
+   "moyenne_7j_foil": 2.22,
+   "moyenne_1j_foil": 1.68,
    "prix_bas_foil": 0.99
   },
   "image_exacte": false,
@@ -15434,10 +15434,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 40.14,
-   "moyenne_30j_foil": 39.71,
-   "moyenne_7j_foil": 39.71,
-   "moyenne_1j_foil": 39.2,
+   "tendance_foil": 39.6,
+   "moyenne_30j_foil": 39.5,
+   "moyenne_7j_foil": 39.5,
+   "moyenne_1j_foil": 38.88,
    "prix_bas_foil": 35
   },
   "image_exacte": false,
@@ -15487,10 +15487,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.61,
+   "tendance_foil": 0.64,
    "moyenne_30j_foil": 0.79,
-   "moyenne_7j_foil": 0.66,
-   "moyenne_1j_foil": 1.16,
+   "moyenne_7j_foil": 0.71,
+   "moyenne_1j_foil": 1,
    "prix_bas_foil": 0.44
   },
   "image_exacte": true,
@@ -15593,10 +15593,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.3,
-   "moyenne_30j_foil": 0.53,
+   "tendance_foil": 0.29,
+   "moyenne_30j_foil": 0.52,
    "moyenne_7j_foil": 0.38,
-   "moyenne_1j_foil": 0.2,
+   "moyenne_1j_foil": 0.25,
    "prix_bas_foil": 0.24
   },
   "image_exacte": true,
@@ -15649,9 +15649,9 @@
    "moyenne_1j": null,
    "tendance_foil": 0.89,
    "moyenne_30j_foil": 1.06,
-   "moyenne_7j_foil": 1.06,
+   "moyenne_7j_foil": 1.04,
    "moyenne_1j_foil": 1,
-   "prix_bas_foil": 0.75
+   "prix_bas_foil": 0.6
   },
   "image_exacte": true,
   "image_source": "tcgplayer"
@@ -15757,10 +15757,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.29,
-   "moyenne_30j_foil": 3.07,
-   "moyenne_7j_foil": 2.48,
-   "moyenne_1j_foil": 2.52,
+   "tendance_foil": 2.24,
+   "moyenne_30j_foil": 2.99,
+   "moyenne_7j_foil": 2.39,
+   "moyenne_1j_foil": 2,
    "prix_bas_foil": 1.5
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f95ed6ba0c4d4d357c45bf5bdb1a8e540af1f85f-744x1039.png?accountingTag=RB"
@@ -15811,10 +15811,10 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 2.1,
-   "moyenne_30j_foil": 3.32,
-   "moyenne_7j_foil": 2.37,
-   "moyenne_1j_foil": 2.61,
-   "prix_bas_foil": 1.5
+   "moyenne_30j_foil": 3.24,
+   "moyenne_7j_foil": 2.3,
+   "moyenne_1j_foil": 2.09,
+   "prix_bas_foil": 1.49
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9b70aa1b334728a3e8beeea0c9154a2d0f79b1eb-744x1039.png?accountingTag=RB"
  },
@@ -15863,11 +15863,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.65,
-   "moyenne_30j_foil": 3.18,
-   "moyenne_7j_foil": 2.96,
-   "moyenne_1j_foil": 2.43,
-   "prix_bas_foil": 1.95
+   "tendance_foil": 2.49,
+   "moyenne_30j_foil": 3.15,
+   "moyenne_7j_foil": 2.84,
+   "moyenne_1j_foil": 2,
+   "prix_bas_foil": 1.94
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/33df1c56c6e76f9cb783c19161f16fcdbdc20f98-744x1039.png?accountingTag=RB"
  },
@@ -15916,10 +15916,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 1.92,
-   "moyenne_30j_foil": 2.91,
+   "tendance_foil": 1.89,
+   "moyenne_30j_foil": 2.86,
    "moyenne_7j_foil": 2.23,
-   "moyenne_1j_foil": 2.53,
+   "moyenne_1j_foil": 2,
    "prix_bas_foil": 0.55
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3313c73c5b31daa482073bfefbf4d2255a89d7d0-744x1039.png?accountingTag=RB"
@@ -15969,11 +15969,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.48,
-   "moyenne_30j_foil": 3.68,
-   "moyenne_7j_foil": 2.58,
-   "moyenne_1j_foil": 2.89,
-   "prix_bas_foil": 1.9
+   "tendance_foil": 2.44,
+   "moyenne_30j_foil": 3.6,
+   "moyenne_7j_foil": 2.4,
+   "moyenne_1j_foil": 2.23,
+   "prix_bas_foil": 1.89
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3861fc566891a70c21cf3d3075adec716deb7080-744x1039.png?accountingTag=RB"
  },
@@ -16022,11 +16022,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.2,
-   "moyenne_30j_foil": 2.8,
-   "moyenne_7j_foil": 2.09,
-   "moyenne_1j_foil": 2.31,
-   "prix_bas_foil": 1.5
+   "tendance_foil": 2.13,
+   "moyenne_30j_foil": 2.76,
+   "moyenne_7j_foil": 2.06,
+   "moyenne_1j_foil": 1.97,
+   "prix_bas_foil": 1.4
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/71e7d71ebadb81ccad7ca4cb8b3fb85d2f5fd4bf-744x1039.png?accountingTag=RB"
  },
@@ -16071,11 +16071,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.1,
-   "moyenne_30j_foil": 0.28,
-   "moyenne_7j_foil": 0.09,
-   "moyenne_1j_foil": 0.03,
-   "prix_bas_foil": 0.03
+   "tendance_foil": 0.09,
+   "moyenne_30j_foil": 0.27,
+   "moyenne_7j_foil": 0.1,
+   "moyenne_1j_foil": 0.1,
+   "prix_bas_foil": 0.05
   },
   "image_exacte": true,
   "image_source": "tcgplayer"
@@ -16167,10 +16167,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.3,
-   "moyenne_30j_foil": 0.52,
-   "moyenne_7j_foil": 0.47,
-   "moyenne_1j_foil": 0.37,
+   "tendance_foil": 0.31,
+   "moyenne_30j_foil": 0.51,
+   "moyenne_7j_foil": 0.37,
+   "moyenne_1j_foil": 0.5,
    "prix_bas_foil": 0.04
   },
   "image_exacte": true,
@@ -16311,11 +16311,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.33,
-   "moyenne_30j_foil": 0.4,
-   "moyenne_7j_foil": 0.31,
-   "moyenne_1j_foil": 0.37,
-   "prix_bas_foil": 0.03
+   "tendance_foil": 0.3,
+   "moyenne_30j_foil": 0.39,
+   "moyenne_7j_foil": 0.3,
+   "moyenne_1j_foil": 0.2,
+   "prix_bas_foil": 0.02
   },
   "image_exacte": true,
   "image_source": "tcgplayer"
@@ -16401,11 +16401,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 1.07,
-   "moyenne_30j_foil": 1.36,
-   "moyenne_7j_foil": 1.1,
-   "moyenne_1j_foil": 1.28,
-   "prix_bas_foil": 0.49
+   "tendance_foil": 1.04,
+   "moyenne_30j_foil": 1.35,
+   "moyenne_7j_foil": 1.04,
+   "moyenne_1j_foil": 1.17,
+   "prix_bas_foil": 0.48
   },
   "image_exacte": true,
   "image_source": "tcgplayer"
@@ -16453,7 +16453,7 @@
    "moyenne_30j_foil": 0.32,
    "moyenne_7j_foil": 0.18,
    "moyenne_1j_foil": 0.1,
-   "prix_bas_foil": 0.05
+   "prix_bas_foil": 0.09
   },
   "image_exacte": true,
   "image_source": "dotgg"
@@ -16499,8 +16499,8 @@
    "moyenne_1j": null,
    "tendance_foil": 0.11,
    "moyenne_30j_foil": 0.17,
-   "moyenne_7j_foil": 0.06,
-   "moyenne_1j_foil": 0.03,
+   "moyenne_7j_foil": 0.07,
+   "moyenne_1j_foil": 0.15,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -16545,10 +16545,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.12,
+   "tendance_foil": 0.13,
    "moyenne_30j_foil": 0.38,
-   "moyenne_7j_foil": 0.14,
-   "moyenne_1j_foil": 0.14,
+   "moyenne_7j_foil": 0.15,
+   "moyenne_1j_foil": 0.4,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -16689,11 +16689,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.1,
-   "moyenne_30j_foil": 0.29,
-   "moyenne_7j_foil": 0.09,
-   "moyenne_1j_foil": 0.12,
-   "prix_bas_foil": 0.02
+   "tendance_foil": 0.15,
+   "moyenne_30j_foil": 0.3,
+   "moyenne_7j_foil": 0.14,
+   "moyenne_1j_foil": 0.6,
+   "prix_bas_foil": 0.03
   },
   "image_exacte": true,
   "image_source": "dotgg"
@@ -16737,10 +16737,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.28,
-   "moyenne_30j_foil": 0.38,
+   "tendance_foil": 0.26,
+   "moyenne_30j_foil": 0.37,
    "moyenne_7j_foil": 0.37,
-   "moyenne_1j_foil": 0.33,
+   "moyenne_1j_foil": 0.2,
    "prix_bas_foil": 0.08
   },
   "image_exacte": true,
@@ -16883,11 +16883,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.02,
-   "moyenne_30j_foil": 0.34,
-   "moyenne_7j_foil": 0.21,
-   "moyenne_1j_foil": 0.08,
-   "prix_bas_foil": 0.03
+   "tendance_foil": 0.03,
+   "moyenne_30j_foil": 0.33,
+   "moyenne_7j_foil": 0.19,
+   "moyenne_1j_foil": 0.25,
+   "prix_bas_foil": 0.04
   },
   "image_exacte": true,
   "image_source": "dotgg"
@@ -16931,10 +16931,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 1.15,
-   "moyenne_30j_foil": 1.64,
-   "moyenne_7j_foil": 1.14,
-   "moyenne_1j_foil": 1.94,
+   "tendance_foil": 1.21,
+   "moyenne_30j_foil": 1.61,
+   "moyenne_7j_foil": 1.13,
+   "moyenne_1j_foil": 1.5,
    "prix_bas_foil": 0.65
   },
   "image_exacte": true,
@@ -16979,11 +16979,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 1.58,
-   "moyenne_30j_foil": 2.06,
-   "moyenne_7j_foil": 1.82,
-   "moyenne_1j_foil": 2.47,
-   "prix_bas_foil": 0.64
+   "tendance_foil": 1.71,
+   "moyenne_30j_foil": 2.02,
+   "moyenne_7j_foil": 1.89,
+   "moyenne_1j_foil": 2.43,
+   "prix_bas_foil": 0.6
   },
   "image_exacte": true,
   "image_source": "dotgg"
@@ -17169,10 +17169,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.24,
-   "moyenne_30j_foil": 0.59,
+   "tendance_foil": 0.23,
+   "moyenne_30j_foil": 0.58,
    "moyenne_7j_foil": 0.34,
-   "moyenne_1j_foil": 0.78,
+   "moyenne_1j_foil": 0.25,
    "prix_bas_foil": 0.1
   },
   "image_exacte": true,
@@ -17530,10 +17530,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.93,
-   "moyenne_30j_foil": 1.16,
-   "moyenne_7j_foil": 0.91,
-   "moyenne_1j_foil": 0.78,
+   "tendance_foil": 0.9,
+   "moyenne_30j_foil": 1.14,
+   "moyenne_7j_foil": 0.89,
+   "moyenne_1j_foil": 0.88,
    "prix_bas_foil": 0.4
   },
   "image_source": "tcgplayer"
@@ -17582,10 +17582,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 19.69,
-   "moyenne_30j_foil": 25.6,
-   "moyenne_7j_foil": 21.34,
-   "moyenne_1j_foil": 21.02,
+   "tendance_foil": 19.13,
+   "moyenne_30j_foil": 25.44,
+   "moyenne_7j_foil": 20.83,
+   "moyenne_1j_foil": 17,
    "prix_bas_foil": 18
   },
   "image_exacte": true,
@@ -17737,10 +17737,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.6,
+   "tendance_foil": 0.64,
    "moyenne_30j_foil": 0.82,
    "moyenne_7j_foil": 0.71,
-   "moyenne_1j_foil": 0.52,
+   "moyenne_1j_foil": 0.88,
    "prix_bas_foil": 0.49
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f95ed6ba0c4d4d357c45bf5bdb1a8e540af1f85f-744x1039.png?accountingTag=RB"
@@ -17790,10 +17790,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.68,
-   "moyenne_30j_foil": 0.85,
-   "moyenne_7j_foil": 0.75,
-   "moyenne_1j_foil": 0.67,
+   "tendance_foil": 0.65,
+   "moyenne_30j_foil": 0.84,
+   "moyenne_7j_foil": 0.72,
+   "moyenne_1j_foil": 0.65,
    "prix_bas_foil": 0.5
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9b70aa1b334728a3e8beeea0c9154a2d0f79b1eb-744x1039.png?accountingTag=RB"
@@ -17843,10 +17843,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.56,
-   "moyenne_30j_foil": 0.8,
-   "moyenne_7j_foil": 0.69,
-   "moyenne_1j_foil": 0.47,
+   "tendance_foil": 0.54,
+   "moyenne_30j_foil": 0.79,
+   "moyenne_7j_foil": 0.65,
+   "moyenne_1j_foil": 0.59,
    "prix_bas_foil": 0.46
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/33df1c56c6e76f9cb783c19161f16fcdbdc20f98-744x1039.png?accountingTag=RB"
@@ -17949,10 +17949,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.66,
-   "moyenne_30j_foil": 0.85,
-   "moyenne_7j_foil": 0.74,
-   "moyenne_1j_foil": 0.73,
+   "tendance_foil": 0.68,
+   "moyenne_30j_foil": 0.84,
+   "moyenne_7j_foil": 0.73,
+   "moyenne_1j_foil": 0.8,
    "prix_bas_foil": 0.44
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3861fc566891a70c21cf3d3075adec716deb7080-744x1039.png?accountingTag=RB"
@@ -18002,10 +18002,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.6,
+   "tendance_foil": 0.59,
    "moyenne_30j_foil": 0.81,
-   "moyenne_7j_foil": 0.7,
-   "moyenne_1j_foil": 0.62,
+   "moyenne_7j_foil": 0.68,
+   "moyenne_1j_foil": 0.65,
    "prix_bas_foil": 0.44
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/71e7d71ebadb81ccad7ca4cb8b3fb85d2f5fd4bf-744x1039.png?accountingTag=RB"
@@ -18059,10 +18059,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.47,
-   "moyenne_30j_foil": 0.53,
-   "moyenne_7j_foil": 0.44,
-   "moyenne_1j_foil": 0.37,
+   "tendance_foil": 0.45,
+   "moyenne_30j_foil": 0.54,
+   "moyenne_7j_foil": 0.47,
+   "moyenne_1j_foil": 0.48,
    "prix_bas_foil": 0.13
   }
  },
@@ -18113,10 +18113,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 72.05,
+   "tendance_foil": 70.88,
    "moyenne_30j_foil": 86.59,
-   "moyenne_7j_foil": 79.61,
-   "moyenne_1j_foil": 75,
+   "moyenne_7j_foil": 80.86,
+   "moyenne_1j_foil": 80,
    "prix_bas_foil": 70
   }
  },
@@ -18269,10 +18269,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 24.37,
-   "moyenne_30j_foil": 30.02,
-   "moyenne_7j_foil": 25.58,
-   "moyenne_1j_foil": 24.95,
+   "tendance_foil": 24.3,
+   "moyenne_30j_foil": 29.22,
+   "moyenne_7j_foil": 25.52,
+   "moyenne_1j_foil": 25.92,
    "prix_bas_foil": 22
   }
  },
@@ -18319,11 +18319,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 3.39,
-   "moyenne_30j_foil": 4.07,
-   "moyenne_7j_foil": 3.44,
-   "moyenne_1j_foil": 3.53,
-   "prix_bas_foil": 2.7
+   "tendance_foil": 3.45,
+   "moyenne_30j_foil": 4.08,
+   "moyenne_7j_foil": 3.53,
+   "moyenne_1j_foil": 4.48,
+   "prix_bas_foil": 2.78
   },
   "image_source": "dotgg"
  },
@@ -18370,10 +18370,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 3.81,
-   "moyenne_30j_foil": 4.55,
-   "moyenne_7j_foil": 3.86,
-   "moyenne_1j_foil": 5,
+   "tendance_foil": 3.8,
+   "moyenne_30j_foil": 4.54,
+   "moyenne_7j_foil": 4.02,
+   "moyenne_1j_foil": 4.36,
    "prix_bas_foil": 3
   },
   "image_source": "dotgg"
@@ -18421,10 +18421,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 4.1,
+   "tendance_foil": 4.09,
    "moyenne_30j_foil": 4.69,
-   "moyenne_7j_foil": 3.94,
-   "moyenne_1j_foil": 3.74,
+   "moyenne_7j_foil": 4,
+   "moyenne_1j_foil": 4.86,
    "prix_bas_foil": 3.88
   },
   "image_source": "dotgg"
@@ -18574,9 +18574,9 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 3.44,
-   "moyenne_30j_foil": 4.66,
-   "moyenne_7j_foil": 4.09,
+   "tendance_foil": 3.14,
+   "moyenne_30j_foil": 4.64,
+   "moyenne_7j_foil": 2.91,
    "moyenne_1j_foil": 3,
    "prix_bas_foil": 2
   },
@@ -18631,7 +18631,7 @@
    "tendance_foil": 0.13,
    "moyenne_30j_foil": 0.14,
    "moyenne_7j_foil": 0.16,
-   "moyenne_1j_foil": 0.1,
+   "moyenne_1j_foil": 0.05,
    "prix_bas_foil": 0.02
   }
  },
@@ -18681,9 +18681,9 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.11,
-   "moyenne_30j_foil": 0.1,
-   "moyenne_7j_foil": 0.08,
-   "moyenne_1j_foil": 0.17,
+   "moyenne_30j_foil": 0.09,
+   "moyenne_7j_foil": 0.1,
+   "moyenne_1j_foil": 0.05,
    "prix_bas_foil": 0.02
   }
  },
@@ -18734,8 +18734,8 @@
    "moyenne_1j": null,
    "tendance_foil": 0.07,
    "moyenne_30j_foil": 0.12,
-   "moyenne_7j_foil": 0.11,
-   "moyenne_1j_foil": 0.1,
+   "moyenne_7j_foil": 0.08,
+   "moyenne_1j_foil": 0.08,
    "prix_bas_foil": 0.02
   }
  },
@@ -18840,7 +18840,7 @@
    "tendance_foil": 0.08,
    "moyenne_30j_foil": 0.07,
    "moyenne_7j_foil": 0.08,
-   "moyenne_1j_foil": 0.15,
+   "moyenne_1j_foil": 0.1,
    "prix_bas_foil": 0.02
   }
  },
@@ -18994,10 +18994,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.13,
+   "tendance_foil": 0.12,
    "moyenne_30j_foil": 0.09,
-   "moyenne_7j_foil": 0.06,
-   "moyenne_1j_foil": 0.1,
+   "moyenne_7j_foil": 0.07,
+   "moyenne_1j_foil": 0.08,
    "prix_bas_foil": 0.02
   }
  },
@@ -19044,10 +19044,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.15,
+   "tendance_foil": 0.14,
    "moyenne_30j_foil": 0.13,
-   "moyenne_7j_foil": 0.1,
-   "moyenne_1j_foil": 0.1,
+   "moyenne_7j_foil": 0.11,
+   "moyenne_1j_foil": 0.15,
    "prix_bas_foil": 0.02
   }
  },
@@ -19096,10 +19096,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.16,
-   "moyenne_30j_foil": 0.13,
-   "moyenne_7j_foil": 0.14,
-   "moyenne_1j_foil": 0.2,
+   "tendance_foil": 0.2,
+   "moyenne_30j_foil": 0.14,
+   "moyenne_7j_foil": 0.16,
+   "moyenne_1j_foil": 0.5,
    "prix_bas_foil": 0.02
   }
  },
@@ -19149,10 +19149,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.12,
-   "moyenne_30j_foil": 0.12,
-   "moyenne_7j_foil": 0.13,
-   "moyenne_1j_foil": 0.02,
+   "tendance_foil": 0.16,
+   "moyenne_30j_foil": 0.13,
+   "moyenne_7j_foil": 0.15,
+   "moyenne_1j_foil": 0.33,
    "prix_bas_foil": 0.02
   }
  },
@@ -19255,10 +19255,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.07,
+   "tendance_foil": 0.09,
    "moyenne_30j_foil": 0.08,
-   "moyenne_7j_foil": 0.07,
-   "moyenne_1j_foil": 0.1,
+   "moyenne_7j_foil": 0.08,
+   "moyenne_1j_foil": 0.22,
    "prix_bas_foil": 0.02
   }
  },
@@ -19307,10 +19307,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.23,
+   "tendance_foil": 0.2,
    "moyenne_30j_foil": 0.29,
-   "moyenne_7j_foil": 0.2,
-   "moyenne_1j_foil": 0.36,
+   "moyenne_7j_foil": 0.19,
+   "moyenne_1j_foil": 0.15,
    "prix_bas_foil": 0.02
   }
  },
@@ -19360,10 +19360,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.15,
+   "tendance_foil": 0.14,
    "moyenne_30j_foil": 0.1,
-   "moyenne_7j_foil": 0.09,
-   "moyenne_1j_foil": 0.1,
+   "moyenne_7j_foil": 0.1,
+   "moyenne_1j_foil": 0.11,
    "prix_bas_foil": 0.02
   }
  },
@@ -19464,10 +19464,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.14,
-   "moyenne_30j_foil": 0.08,
-   "moyenne_7j_foil": 0.08,
-   "moyenne_1j_foil": 0.1,
+   "tendance_foil": 0.19,
+   "moyenne_30j_foil": 0.09,
+   "moyenne_7j_foil": 0.1,
+   "moyenne_1j_foil": 0.5,
    "prix_bas_foil": 0.02
   }
  },
@@ -19517,10 +19517,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.24,
+   "tendance_foil": 0.21,
    "moyenne_30j_foil": 0.21,
-   "moyenne_7j_foil": 0.19,
-   "moyenne_1j_foil": 0.16,
+   "moyenne_7j_foil": 0.18,
+   "moyenne_1j_foil": 0.1,
    "prix_bas_foil": 0.02
   }
  },
@@ -19621,10 +19621,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.27,
+   "tendance_foil": 0.24,
    "moyenne_30j_foil": 0.19,
-   "moyenne_7j_foil": 0.26,
-   "moyenne_1j_foil": 0.05,
+   "moyenne_7j_foil": 0.16,
+   "moyenne_1j_foil": 0.17,
    "prix_bas_foil": 0.02
   }
  },
@@ -19669,10 +19669,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.43,
-   "moyenne_30j_foil": 2.33,
-   "moyenne_7j_foil": 2.65,
-   "moyenne_1j_foil": 1.5,
+   "tendance_foil": 2.35,
+   "moyenne_30j_foil": 2.41,
+   "moyenne_7j_foil": 2.43,
+   "moyenne_1j_foil": 2.1,
    "prix_bas_foil": 0.99
   },
   "image_exacte": true,
@@ -19769,10 +19769,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.89,
+   "tendance_foil": 0.84,
    "moyenne_30j_foil": 0.71,
-   "moyenne_7j_foil": 1.01,
-   "moyenne_1j_foil": 0.5,
+   "moyenne_7j_foil": 0.87,
+   "moyenne_1j_foil": 0.55,
    "prix_bas_foil": 0.15
   },
   "image_exacte": true,
@@ -19819,10 +19819,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.89,
-   "moyenne_30j_foil": 2.97,
-   "moyenne_7j_foil": 3.03,
-   "moyenne_1j_foil": 3,
+   "tendance_foil": 3.05,
+   "moyenne_30j_foil": 2.99,
+   "moyenne_7j_foil": 3.12,
+   "moyenne_1j_foil": 4.22,
    "prix_bas_foil": 2
   },
   "image_exacte": true,
@@ -19875,7 +19875,7 @@
    "moyenne_30j_foil": 49.34,
    "moyenne_7j_foil": 38.65,
    "moyenne_1j_foil": 32,
-   "prix_bas_foil": 30
+   "prix_bas_foil": 29
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d09a797345659a1853d6d12910cf3c634990ea0c-744x1039.png?accountingTag=RB"
@@ -20302,10 +20302,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.05,
+   "tendance_foil": 0.06,
    "moyenne_30j_foil": 0.09,
-   "moyenne_7j_foil": 0.1,
-   "moyenne_1j_foil": 0.05,
+   "moyenne_7j_foil": 0.06,
+   "moyenne_1j_foil": 0.15,
    "prix_bas_foil": 0.02
   }
  },
@@ -20513,10 +20513,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.36,
+   "tendance_foil": 0.33,
    "moyenne_30j_foil": 0.33,
-   "moyenne_7j_foil": 0.27,
-   "moyenne_1j_foil": 0.1,
+   "moyenne_7j_foil": 0.29,
+   "moyenne_1j_foil": 0.23,
    "prix_bas_foil": 0.02
   }
  },
@@ -20616,10 +20616,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.13,
+   "tendance_foil": 0.15,
    "moyenne_30j_foil": 0.12,
-   "moyenne_7j_foil": 0.1,
-   "moyenne_1j_foil": 0.1,
+   "moyenne_7j_foil": 0.13,
+   "moyenne_1j_foil": 0.27,
    "prix_bas_foil": 0.02
   }
  },
@@ -21084,10 +21084,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.14,
-   "moyenne_30j_foil": 0.16,
-   "moyenne_7j_foil": 0.12,
-   "moyenne_1j_foil": 0.1,
+   "tendance_foil": 0.19,
+   "moyenne_30j_foil": 0.15,
+   "moyenne_7j_foil": 0.17,
+   "moyenne_1j_foil": 0.49,
    "prix_bas_foil": 0.02
   }
  },
@@ -21137,10 +21137,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.12,
-   "moyenne_30j_foil": 0.13,
-   "moyenne_7j_foil": 0.13,
-   "moyenne_1j_foil": 0.11,
+   "tendance_foil": 0.16,
+   "moyenne_30j_foil": 0.14,
+   "moyenne_7j_foil": 0.16,
+   "moyenne_1j_foil": 0.39,
    "prix_bas_foil": 0.02
   }
  },
@@ -21242,10 +21242,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.66,
-   "moyenne_30j_foil": 0.76,
-   "moyenne_7j_foil": 0.65,
-   "moyenne_1j_foil": 0.5,
+   "tendance_foil": 0.68,
+   "moyenne_30j_foil": 0.72,
+   "moyenne_7j_foil": 0.64,
+   "moyenne_1j_foil": 0.45,
    "prix_bas_foil": 0.2
   }
  },
@@ -21287,7 +21287,7 @@
    "moyenne_30j_foil": 3.38,
    "moyenne_7j_foil": 3.54,
    "moyenne_1j_foil": 2.94,
-   "prix_bas_foil": 1.3
+   "prix_bas_foil": 1
   },
   "image_standard": null
  },
@@ -21340,11 +21340,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 36.26,
-   "moyenne_30j_foil": 39.15,
-   "moyenne_7j_foil": 35.28,
-   "moyenne_1j_foil": 35.68,
-   "prix_bas_foil": 29
+   "tendance_foil": 34.94,
+   "moyenne_30j_foil": 39.07,
+   "moyenne_7j_foil": 34.43,
+   "moyenne_1j_foil": 30,
+   "prix_bas_foil": 30.5
   }
  },
  {
@@ -21452,10 +21452,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.19,
-   "moyenne_30j_foil": 0.14,
-   "moyenne_7j_foil": 0.09,
-   "moyenne_1j_foil": 0.35,
+   "tendance_foil": 0.2,
+   "moyenne_30j_foil": 0.15,
+   "moyenne_7j_foil": 0.11,
+   "moyenne_1j_foil": 0.42,
    "prix_bas_foil": 0.04
   }
  },
@@ -21507,10 +21507,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.09,
+   "tendance_foil": 0.1,
    "moyenne_30j_foil": 0.16,
-   "moyenne_7j_foil": 0.07,
-   "moyenne_1j_foil": 0.5,
+   "moyenne_7j_foil": 0.08,
+   "moyenne_1j_foil": 0.35,
    "prix_bas_foil": 0.02
   }
  },
@@ -21563,10 +21563,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 1.53,
-   "moyenne_30j_foil": 1.3,
-   "moyenne_7j_foil": 1.22,
-   "moyenne_1j_foil": 0.98,
+   "tendance_foil": 1.51,
+   "moyenne_30j_foil": 1.27,
+   "moyenne_7j_foil": 1.11,
+   "moyenne_1j_foil": 1.2,
    "prix_bas_foil": 0.95
   }
  },
@@ -21621,7 +21621,7 @@
    "moyenne_30j_foil": 50.61,
    "moyenne_7j_foil": 41.7,
    "moyenne_1j_foil": 51,
-   "prix_bas_foil": 30.81
+   "prix_bas_foil": 30.71
   },
   "image_source": "tcgplayer"
  },
@@ -21678,7 +21678,7 @@
    "moyenne_30j_foil": 21.92,
    "moyenne_7j_foil": 17.71,
    "moyenne_1j_foil": 17,
-   "prix_bas_foil": 14
+   "prix_bas_foil": 15.99
   }
  },
  {
@@ -21838,10 +21838,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 3,
-   "moyenne_30j_foil": 3.24,
-   "moyenne_7j_foil": 3.2,
-   "moyenne_1j_foil": 2.5,
+   "tendance_foil": 3.05,
+   "moyenne_30j_foil": 3.21,
+   "moyenne_7j_foil": 2.87,
+   "moyenne_1j_foil": 3.3,
    "prix_bas_foil": 2.28
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f95ed6ba0c4d4d357c45bf5bdb1a8e540af1f85f-744x1039.png?accountingTag=RB"
@@ -21891,10 +21891,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 3.32,
-   "moyenne_30j_foil": 3.96,
-   "moyenne_7j_foil": 3.33,
-   "moyenne_1j_foil": 4.41,
+   "tendance_foil": 3.43,
+   "moyenne_30j_foil": 3.98,
+   "moyenne_7j_foil": 3.63,
+   "moyenne_1j_foil": 4.83,
    "prix_bas_foil": 2.49
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9b70aa1b334728a3e8beeea0c9154a2d0f79b1eb-744x1039.png?accountingTag=RB"
@@ -21944,10 +21944,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 3.43,
-   "moyenne_30j_foil": 3.7,
-   "moyenne_7j_foil": 3.4,
-   "moyenne_1j_foil": 3.03,
+   "tendance_foil": 3.36,
+   "moyenne_30j_foil": 3.68,
+   "moyenne_7j_foil": 3.27,
+   "moyenne_1j_foil": 3,
    "prix_bas_foil": 2.9
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/33df1c56c6e76f9cb783c19161f16fcdbdc20f98-744x1039.png?accountingTag=RB"
@@ -21997,10 +21997,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 3.04,
-   "moyenne_30j_foil": 2.97,
-   "moyenne_7j_foil": 2.52,
-   "moyenne_1j_foil": 1.7,
+   "tendance_foil": 3.17,
+   "moyenne_30j_foil": 2.93,
+   "moyenne_7j_foil": 2.59,
+   "moyenne_1j_foil": 3.51,
    "prix_bas_foil": 1.4
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3313c73c5b31daa482073bfefbf4d2255a89d7d0-744x1039.png?accountingTag=RB"
@@ -22050,11 +22050,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 4.42,
-   "moyenne_30j_foil": 4.94,
-   "moyenne_7j_foil": 4.63,
-   "moyenne_1j_foil": 4.72,
-   "prix_bas_foil": 3
+   "tendance_foil": 4.53,
+   "moyenne_30j_foil": 4.91,
+   "moyenne_7j_foil": 4.7,
+   "moyenne_1j_foil": 4.89,
+   "prix_bas_foil": 2.99
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3861fc566891a70c21cf3d3075adec716deb7080-744x1039.png?accountingTag=RB"
  },
@@ -22103,10 +22103,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.54,
+   "tendance_foil": 2.67,
    "moyenne_30j_foil": 3.05,
-   "moyenne_7j_foil": 2.44,
-   "moyenne_1j_foil": 2,
+   "moyenne_7j_foil": 2.28,
+   "moyenne_1j_foil": 3.5,
    "prix_bas_foil": 1.4
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/71e7d71ebadb81ccad7ca4cb8b3fb85d2f5fd4bf-744x1039.png?accountingTag=RB"
@@ -22321,7 +22321,7 @@
    "moyenne_30j_foil": 2.67,
    "moyenne_7j_foil": 1.24,
    "moyenne_1j_foil": 1.2,
-   "prix_bas_foil": 1.55
+   "prix_bas_foil": 1.99
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9b70aa1b334728a3e8beeea0c9154a2d0f79b1eb-744x1039.png?accountingTag=RB"
  },
@@ -22374,7 +22374,7 @@
    "moyenne_30j_foil": 2.94,
    "moyenne_7j_foil": 1.83,
    "moyenne_1j_foil": 1.2,
-   "prix_bas_foil": 1.98
+   "prix_bas_foil": 2
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/33df1c56c6e76f9cb783c19161f16fcdbdc20f98-744x1039.png?accountingTag=RB"
  },
@@ -22480,7 +22480,7 @@
    "moyenne_30j_foil": 3.47,
    "moyenne_7j_foil": 1.48,
    "moyenne_1j_foil": 1,
-   "prix_bas_foil": 1.18
+   "prix_bas_foil": 1
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3861fc566891a70c21cf3d3075adec716deb7080-744x1039.png?accountingTag=RB"
  },
@@ -22755,7 +22755,7 @@
    "moyenne_30j_foil": 1149.5,
    "moyenne_7j_foil": 1149.5,
    "moyenne_1j_foil": 1200,
-   "prix_bas_foil": 1249
+   "prix_bas_foil": 1229.99
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a21feb3555825392fdb98f868840db3827ad0389-744x1039.png?accountingTag=RB"
@@ -22804,10 +22804,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.51,
-   "moyenne_30j_foil": 0.45,
-   "moyenne_7j_foil": 0.45,
-   "moyenne_1j_foil": 1,
+   "tendance_foil": 0.49,
+   "moyenne_30j_foil": 0.43,
+   "moyenne_7j_foil": 0.51,
+   "moyenne_1j_foil": 0.2,
    "prix_bas_foil": 0.15
   },
   "image_exacte": true,
@@ -22847,10 +22847,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.8,
+   "tendance_foil": 0.78,
    "moyenne_30j_foil": 0.9,
-   "moyenne_7j_foil": 0.89,
-   "moyenne_1j_foil": 1.01,
+   "moyenne_7j_foil": 0.87,
+   "moyenne_1j_foil": 0.75,
    "prix_bas_foil": 0.3
   },
   "image_source": "dotgg"
@@ -22899,10 +22899,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 28.83,
-   "moyenne_30j_foil": 32.41,
-   "moyenne_7j_foil": 28.82,
-   "moyenne_1j_foil": 40,
+   "tendance_foil": 27.92,
+   "moyenne_30j_foil": 32.29,
+   "moyenne_7j_foil": 27.78,
+   "moyenne_1j_foil": 26.49,
    "prix_bas_foil": 24.99
   },
   "image_exacte": true,
@@ -22951,10 +22951,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 3.88,
-   "moyenne_30j_foil": 4.15,
-   "moyenne_7j_foil": 3.76,
-   "moyenne_1j_foil": 3,
+   "tendance_foil": 3.95,
+   "moyenne_30j_foil": 4.14,
+   "moyenne_7j_foil": 3.79,
+   "moyenne_1j_foil": 4.16,
    "prix_bas_foil": 2.8
   },
   "image_source": "tcgplayer"
@@ -23002,10 +23002,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.79,
-   "moyenne_30j_foil": 3.58,
+   "tendance_foil": 2.76,
+   "moyenne_30j_foil": 3.55,
    "moyenne_7j_foil": 2.88,
-   "moyenne_1j_foil": 3,
+   "moyenne_1j_foil": 2.9,
    "prix_bas_foil": 2.3
   },
   "image_source": "tcgplayer"
@@ -23104,10 +23104,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.27,
-   "moyenne_30j_foil": 2.43,
-   "moyenne_7j_foil": 2.38,
-   "moyenne_1j_foil": 1.9,
+   "tendance_foil": 2.23,
+   "moyenne_30j_foil": 2.45,
+   "moyenne_7j_foil": 2.45,
+   "moyenne_1j_foil": 1.99,
    "prix_bas_foil": 1.5
   },
   "image_source": "tcgplayer"
@@ -23155,10 +23155,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 6.74,
-   "moyenne_30j_foil": 6.72,
-   "moyenne_7j_foil": 6.35,
-   "moyenne_1j_foil": 6.68,
+   "tendance_foil": 6.84,
+   "moyenne_30j_foil": 6.74,
+   "moyenne_7j_foil": 6.33,
+   "moyenne_1j_foil": 8.4,
    "prix_bas_foil": 5.5
   },
   "image_source": "tcgplayer"
@@ -23206,10 +23206,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 2.97,
-   "moyenne_30j_foil": 3.06,
+   "tendance_foil": 3,
+   "moyenne_30j_foil": 3.04,
    "moyenne_7j_foil": 2.92,
-   "moyenne_1j_foil": 2.93,
+   "moyenne_1j_foil": 2.92,
    "prix_bas_foil": 1.9
   },
   "image_source": "tcgplayer"
@@ -23255,10 +23255,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.12,
-   "moyenne_30j_foil": 0.09,
-   "moyenne_7j_foil": 0.08,
-   "moyenne_1j_foil": 0.02,
+   "tendance_foil": 0.13,
+   "moyenne_30j_foil": 0.1,
+   "moyenne_7j_foil": 0.11,
+   "moyenne_1j_foil": 0.18,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -23305,10 +23305,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.22,
+   "tendance_foil": 0.23,
    "moyenne_30j_foil": 0.33,
-   "moyenne_7j_foil": 0.31,
-   "moyenne_1j_foil": 0.15,
+   "moyenne_7j_foil": 0.32,
+   "moyenne_1j_foil": 0.35,
    "prix_bas_foil": 0.03
   },
   "image_exacte": true,
@@ -23356,10 +23356,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.18,
-   "moyenne_30j_foil": 0.26,
+   "tendance_foil": 0.2,
+   "moyenne_30j_foil": 0.25,
    "moyenne_7j_foil": 0.15,
-   "moyenne_1j_foil": 0.15,
+   "moyenne_1j_foil": 0.12,
    "prix_bas_foil": 0.04
   },
   "image_exacte": true,
@@ -23407,10 +23407,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.21,
+   "tendance_foil": 0.24,
    "moyenne_30j_foil": 0.27,
-   "moyenne_7j_foil": 0.13,
-   "moyenne_1j_foil": 0.21,
+   "moyenne_7j_foil": 0.18,
+   "moyenne_1j_foil": 0.49,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -23458,10 +23458,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.18,
+   "tendance_foil": 0.17,
    "moyenne_30j_foil": 0.14,
-   "moyenne_7j_foil": 0.09,
-   "moyenne_1j_foil": 0.1,
+   "moyenne_7j_foil": 0.11,
+   "moyenne_1j_foil": 0.12,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -23510,10 +23510,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.36,
-   "moyenne_30j_foil": 0.52,
-   "moyenne_7j_foil": 0.37,
-   "moyenne_1j_foil": 0.45,
+   "tendance_foil": 0.65,
+   "moyenne_30j_foil": 0.55,
+   "moyenne_7j_foil": 0.49,
+   "moyenne_1j_foil": 3,
    "prix_bas_foil": 0.05
   },
   "image_exacte": true,
@@ -23561,10 +23561,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.11,
+   "tendance_foil": 0.13,
    "moyenne_30j_foil": 0.11,
-   "moyenne_7j_foil": 0.08,
-   "moyenne_1j_foil": 0.1,
+   "moyenne_7j_foil": 0.09,
+   "moyenne_1j_foil": 0.25,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -23613,8 +23613,8 @@
    "moyenne_1j": null,
    "tendance_foil": 0.13,
    "moyenne_30j_foil": 0.17,
-   "moyenne_7j_foil": 0.12,
-   "moyenne_1j_foil": 0.16,
+   "moyenne_7j_foil": 0.13,
+   "moyenne_1j_foil": 0.22,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -23661,10 +23661,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.14,
+   "tendance_foil": 0.18,
    "moyenne_30j_foil": 0.1,
-   "moyenne_7j_foil": 0.07,
-   "moyenne_1j_foil": 0.1,
+   "moyenne_7j_foil": 0.11,
+   "moyenne_1j_foil": 0.4,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -23714,7 +23714,7 @@
    "tendance_foil": 0.08,
    "moyenne_30j_foil": 0.11,
    "moyenne_7j_foil": 0.09,
-   "moyenne_1j_foil": 0.02,
+   "moyenne_1j_foil": 0.15,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -23761,10 +23761,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.11,
+   "tendance_foil": 0.12,
    "moyenne_30j_foil": 0.12,
    "moyenne_7j_foil": 0.15,
-   "moyenne_1j_foil": 0.06,
+   "moyenne_1j_foil": 0.2,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -23812,10 +23812,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.09,
-   "moyenne_30j_foil": 0.08,
-   "moyenne_7j_foil": 0.08,
-   "moyenne_1j_foil": 0.09,
+   "tendance_foil": 0.11,
+   "moyenne_30j_foil": 0.09,
+   "moyenne_7j_foil": 0.11,
+   "moyenne_1j_foil": 0.23,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -23863,10 +23863,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.15,
+   "tendance_foil": 0.17,
    "moyenne_30j_foil": 0.2,
-   "moyenne_7j_foil": 0.17,
-   "moyenne_1j_foil": 0.09,
+   "moyenne_7j_foil": 0.2,
+   "moyenne_1j_foil": 0.38,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -23915,8 +23915,8 @@
    "moyenne_1j": null,
    "tendance_foil": 0.14,
    "moyenne_30j_foil": 0.1,
-   "moyenne_7j_foil": 0.06,
-   "moyenne_1j_foil": 0.05,
+   "moyenne_7j_foil": 0.08,
+   "moyenne_1j_foil": 0.1,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -23965,8 +23965,8 @@
    "moyenne_1j": null,
    "tendance_foil": 0.16,
    "moyenne_30j_foil": 0.09,
-   "moyenne_7j_foil": 0.07,
-   "moyenne_1j_foil": 0.02,
+   "moyenne_7j_foil": 0.1,
+   "moyenne_1j_foil": 0.15,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -24014,10 +24014,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.23,
-   "moyenne_30j_foil": 0.34,
-   "moyenne_7j_foil": 0.38,
-   "moyenne_1j_foil": 0.1,
+   "tendance_foil": 0.21,
+   "moyenne_30j_foil": 0.33,
+   "moyenne_7j_foil": 0.36,
+   "moyenne_1j_foil": 0.08,
    "prix_bas_foil": 0.03
   },
   "image_exacte": true,
@@ -24065,10 +24065,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.42,
+   "tendance_foil": 0.67,
    "moyenne_30j_foil": 0.74,
-   "moyenne_7j_foil": 0.64,
-   "moyenne_1j_foil": 0.72,
+   "moyenne_7j_foil": 0.67,
+   "moyenne_1j_foil": 2.25,
    "prix_bas_foil": 0.3
   },
   "image_exacte": true,
@@ -24118,11 +24118,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 54.79,
-   "moyenne_30j_foil": 65.53,
-   "moyenne_7j_foil": 59.88,
-   "moyenne_1j_foil": 59.94,
-   "prix_bas_foil": 53
+   "tendance_foil": 53.25,
+   "moyenne_30j_foil": 64.27,
+   "moyenne_7j_foil": 58.52,
+   "moyenne_1j_foil": 40,
+   "prix_bas_foil": 50
   },
   "image_exacte": true,
   "image_source": "tcgplayer"
@@ -24169,10 +24169,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.11,
+   "tendance_foil": 0.12,
    "moyenne_30j_foil": 0.13,
-   "moyenne_7j_foil": 0.08,
-   "moyenne_1j_foil": 0.02,
+   "moyenne_7j_foil": 0.11,
+   "moyenne_1j_foil": 0.23,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -24332,10 +24332,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 1.03,
-   "moyenne_30j_foil": 1.11,
-   "moyenne_7j_foil": 1.02,
-   "moyenne_1j_foil": 1.46,
+   "tendance_foil": 1.02,
+   "moyenne_30j_foil": 1.08,
+   "moyenne_7j_foil": 1.07,
+   "moyenne_1j_foil": 0.79,
    "prix_bas_foil": 0.5
   },
   "image_exacte": false,
@@ -24387,10 +24387,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 24.82,
-   "moyenne_30j_foil": 27.09,
-   "moyenne_7j_foil": 25.11,
-   "moyenne_1j_foil": 24.8,
+   "tendance_foil": 24.76,
+   "moyenne_30j_foil": 26.74,
+   "moyenne_7j_foil": 25.23,
+   "moyenne_1j_foil": 23.9,
    "prix_bas_foil": 23
   },
   "image_exacte": false,
@@ -24440,10 +24440,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.46,
-   "moyenne_30j_foil": 0.24,
-   "moyenne_7j_foil": 0.2,
-   "moyenne_1j_foil": 0.82,
+   "tendance_foil": 0.45,
+   "moyenne_30j_foil": 0.22,
+   "moyenne_7j_foil": 0.18,
+   "moyenne_1j_foil": 0.15,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -24493,10 +24493,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 1.2,
-   "moyenne_30j_foil": 1.09,
-   "moyenne_7j_foil": 1.12,
-   "moyenne_1j_foil": 1.49,
+   "tendance_foil": 1.16,
+   "moyenne_30j_foil": 1.07,
+   "moyenne_7j_foil": 1.06,
+   "moyenne_1j_foil": 0.8,
    "prix_bas_foil": 0.8
   },
   "image_exacte": true,
@@ -24706,10 +24706,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.32,
-   "moyenne_30j_foil": 0.22,
-   "moyenne_7j_foil": 0.19,
-   "moyenne_1j_foil": 0.1,
+   "tendance_foil": 0.28,
+   "moyenne_30j_foil": 0.21,
+   "moyenne_7j_foil": 0.16,
+   "moyenne_1j_foil": 0.11,
    "prix_bas_foil": 0.02
   },
   "image_exacte": true,
@@ -24759,11 +24759,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 38.97,
-   "moyenne_30j_foil": 45.29,
-   "moyenne_7j_foil": 42.58,
-   "moyenne_1j_foil": 44.99,
-   "prix_bas_foil": 43.5
+   "tendance_foil": 39.43,
+   "moyenne_30j_foil": 45.16,
+   "moyenne_7j_foil": 43.48,
+   "moyenne_1j_foil": 44.17,
+   "prix_bas_foil": 40
   },
   "image_exacte": true,
   "image_source": "tcgplayer"
@@ -24817,7 +24817,7 @@
    "moyenne_30j_foil": 0.89,
    "moyenne_7j_foil": 0.82,
    "moyenne_1j_foil": 0.85,
-   "prix_bas_foil": 0.65
+   "prix_bas_foil": 0.5
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f95ed6ba0c4d4d357c45bf5bdb1a8e540af1f85f-744x1039.png?accountingTag=RB"
  },
@@ -24867,10 +24867,10 @@
    "moyenne_7j": null,
    "moyenne_1j": null,
    "tendance_foil": 0.77,
-   "moyenne_30j_foil": 0.89,
+   "moyenne_30j_foil": 0.87,
    "moyenne_7j_foil": 0.72,
    "moyenne_1j_foil": 0.69,
-   "prix_bas_foil": 0.65
+   "prix_bas_foil": 0.5
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9b70aa1b334728a3e8beeea0c9154a2d0f79b1eb-744x1039.png?accountingTag=RB"
  },
@@ -25025,9 +25025,9 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 0.82,
+   "tendance_foil": 0.8,
    "moyenne_30j_foil": 0.89,
-   "moyenne_7j_foil": 0.79,
+   "moyenne_7j_foil": 0.8,
    "moyenne_1j_foil": 0.75,
    "prix_bas_foil": 0.5
   },
@@ -25129,10 +25129,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 17.75,
-   "moyenne_30j_foil": 28.37,
-   "moyenne_7j_foil": 23.66,
-   "moyenne_1j_foil": 21.71,
+   "tendance_foil": 17.47,
+   "moyenne_30j_foil": 28,
+   "moyenne_7j_foil": 23.23,
+   "moyenne_1j_foil": 22.34,
    "prix_bas_foil": 19.9
   },
   "image_exacte": true,
@@ -25181,10 +25181,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 35.56,
-   "moyenne_30j_foil": 34.35,
-   "moyenne_7j_foil": 37.93,
-   "moyenne_1j_foil": 44.99,
+   "tendance_foil": 36.67,
+   "moyenne_30j_foil": 34.64,
+   "moyenne_7j_foil": 36.92,
+   "moyenne_1j_foil": 45,
    "prix_bas_foil": 17
   },
   "image_exacte": true,
@@ -25233,10 +25233,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 14.28,
-   "moyenne_30j_foil": 14.09,
-   "moyenne_7j_foil": 13.99,
-   "moyenne_1j_foil": 17.95,
+   "tendance_foil": 15.17,
+   "moyenne_30j_foil": 14.11,
+   "moyenne_7j_foil": 14.28,
+   "moyenne_1j_foil": 21,
    "prix_bas_foil": 7
   },
   "image_exacte": true,
@@ -25286,10 +25286,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 20.05,
-   "moyenne_30j_foil": 26.77,
-   "moyenne_7j_foil": 26.42,
-   "moyenne_1j_foil": 37.65,
+   "tendance_foil": 19.35,
+   "moyenne_30j_foil": 26.22,
+   "moyenne_7j_foil": 26.19,
+   "moyenne_1j_foil": 10,
    "prix_bas_foil": 7.98
   },
   "image_source": "dotgg"
@@ -25323,11 +25323,11 @@
   "prix": {
    "id_produit": 900392,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=900392",
-   "tendance": 3.52,
-   "moyenne_30j": 3.59,
+   "tendance": 3.54,
+   "moyenne_30j": 3.61,
    "prix_bas": 2.79,
-   "moyenne_7j": 3.59,
-   "moyenne_1j": 3.36,
+   "moyenne_7j": 3.58,
+   "moyenne_1j": 4,
    "tendance_foil": 23.59,
    "moyenne_30j_foil": 20.04,
    "moyenne_7j_foil": 18.54,
@@ -25365,11 +25365,11 @@
   "prix": {
    "id_produit": 900393,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=900393",
-   "tendance": 7.48,
-   "moyenne_30j": 8.1,
+   "tendance": 7.43,
+   "moyenne_30j": 8.09,
    "prix_bas": 5,
-   "moyenne_7j": 7.66,
-   "moyenne_1j": 6.81,
+   "moyenne_7j": 7.64,
+   "moyenne_1j": 7.73,
    "tendance_foil": 19.25,
    "moyenne_30j_foil": 17.13,
    "moyenne_7j_foil": 16.01,
@@ -25407,11 +25407,11 @@
   "prix": {
    "id_produit": 900394,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=900394",
-   "tendance": 4,
-   "moyenne_30j": 3.65,
+   "tendance": 3.85,
+   "moyenne_30j": 3.59,
    "prix_bas": 1.95,
-   "moyenne_7j": 3.49,
-   "moyenne_1j": 1.98,
+   "moyenne_7j": 3.48,
+   "moyenne_1j": 1.95,
    "tendance_foil": 16.66,
    "moyenne_30j_foil": 13.81,
    "moyenne_7j_foil": 15.06,
@@ -25449,11 +25449,11 @@
   "prix": {
    "id_produit": 900395,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=900395",
-   "tendance": 3.74,
-   "moyenne_30j": 3.77,
+   "tendance": 3.28,
+   "moyenne_30j": 3.79,
    "prix_bas": 1.9,
-   "moyenne_7j": 4.07,
-   "moyenne_1j": 3.19,
+   "moyenne_7j": 3.9,
+   "moyenne_1j": 1.9,
    "tendance_foil": 28.91,
    "moyenne_30j_foil": 26.83,
    "moyenne_7j_foil": 30.75,
@@ -25491,11 +25491,11 @@
   "prix": {
    "id_produit": 900396,
    "url": "https://www.cardmarket.com/fr/Riftbound/Products?idProduct=900396",
-   "tendance": 9.37,
-   "moyenne_30j": 9.15,
+   "tendance": 9.81,
+   "moyenne_30j": 9.27,
    "prix_bas": 6.99,
-   "moyenne_7j": 9.86,
-   "moyenne_1j": 8.12,
+   "moyenne_7j": 9.96,
+   "moyenne_1j": 13,
    "tendance_foil": 22.83,
    "moyenne_30j_foil": 29.15,
    "moyenne_7j_foil": 26.27,
@@ -25660,11 +25660,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 83.77,
-   "moyenne_30j_foil": 187.34,
-   "moyenne_7j_foil": 161.99,
-   "moyenne_1j_foil": 58.95,
-   "prix_bas_foil": 56
+   "tendance_foil": 61.13,
+   "moyenne_30j_foil": 180.82,
+   "moyenne_7j_foil": 154.15,
+   "moyenne_1j_foil": 120.48,
+   "prix_bas_foil": 56.95
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ec694ac53a49fd4419434cb144daaaf0f38da574-744x1039.png?accountingTag=RB"
@@ -25770,10 +25770,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 354.75,
-   "moyenne_30j_foil": 448.75,
-   "moyenne_7j_foil": 317.78,
-   "moyenne_1j_foil": 630,
+   "tendance_foil": 286.86,
+   "moyenne_30j_foil": 432.38,
+   "moyenne_7j_foil": 330,
+   "moyenne_1j_foil": 105,
    "prix_bas_foil": 109.95
   },
   "image_exacte": false,
@@ -25883,10 +25883,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 169.24,
-   "moyenne_30j_foil": 412.19,
-   "moyenne_7j_foil": 315.99,
-   "moyenne_1j_foil": 119.95,
+   "tendance_foil": 162.09,
+   "moyenne_30j_foil": 399.59,
+   "moyenne_7j_foil": 301.37,
+   "moyenne_1j_foil": 210.5,
    "prix_bas_foil": 99
   },
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e6ff9ad3d6e2b96ff76cda4c7bc75415c1cdcced-744x1039.png?accountingTag=RB"
@@ -25992,11 +25992,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 125.54,
-   "moyenne_30j_foil": 343.89,
-   "moyenne_7j_foil": 222.98,
-   "moyenne_1j_foil": 140,
-   "prix_bas_foil": 119.99
+   "tendance_foil": 117.02,
+   "moyenne_30j_foil": 342.56,
+   "moyenne_7j_foil": 239.56,
+   "moyenne_1j_foil": 316,
+   "prix_bas_foil": 105
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/756f0d5d9e83ba0ebcfaf1b69055fdc29458b084-744x1039.png?accountingTag=RB"
@@ -26049,7 +26049,7 @@
    "moyenne_30j_foil": 3733.33,
    "moyenne_7j_foil": 3733.33,
    "moyenne_1j_foil": 3850,
-   "prix_bas_foil": 669.9
+   "prix_bas_foil": 675
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/756f0d5d9e83ba0ebcfaf1b69055fdc29458b084-744x1039.png?accountingTag=RB"
@@ -26210,11 +26210,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 15.92,
-   "moyenne_30j_foil": 21.05,
-   "moyenne_7j_foil": 21.05,
-   "moyenne_1j_foil": 16.5,
-   "prix_bas_foil": 14
+   "tendance_foil": 14.98,
+   "moyenne_30j_foil": 20.45,
+   "moyenne_7j_foil": 20.45,
+   "moyenne_1j_foil": 15,
+   "prix_bas_foil": 11
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fc3f1248dc4a02ce90ce172c3b3d5ec35e5f14c3-744x1039.png?accountingTag=RB"
@@ -26265,10 +26265,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 18.14,
-   "moyenne_30j_foil": 19.82,
-   "moyenne_7j_foil": 19.82,
-   "moyenne_1j_foil": 18.38,
+   "tendance_foil": 15.35,
+   "moyenne_30j_foil": 18.32,
+   "moyenne_7j_foil": 18.32,
+   "moyenne_1j_foil": 12.83,
    "prix_bas_foil": 14
   },
   "image_exacte": false,
@@ -26324,7 +26324,7 @@
    "moyenne_30j_foil": 12.7,
    "moyenne_7j_foil": 12.38,
    "moyenne_1j_foil": 11,
-   "prix_bas_foil": 10
+   "prix_bas_foil": 9.99
   },
   "image_exacte": false,
   "image_standard": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3907dc56d3a639e62f5222eaa0fd589c7a582da6-744x1039.png?accountingTag=RB"
@@ -26410,11 +26410,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 11.37,
-   "moyenne_30j_foil": 15.53,
-   "moyenne_7j_foil": 12.64,
-   "moyenne_1j_foil": 15.5,
-   "prix_bas_foil": 12
+   "tendance_foil": 12.04,
+   "moyenne_30j_foil": 15.51,
+   "moyenne_7j_foil": 12.49,
+   "moyenne_1j_foil": 14.96,
+   "prix_bas_foil": 11
   },
   "image_exacte": true,
   "image_source": "dotgg"
@@ -26458,10 +26458,10 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 11.19,
-   "moyenne_30j_foil": 14.98,
-   "moyenne_7j_foil": 12.06,
-   "moyenne_1j_foil": 14.5,
+   "tendance_foil": 11.67,
+   "moyenne_30j_foil": 14.94,
+   "moyenne_7j_foil": 12.35,
+   "moyenne_1j_foil": 13.99,
    "prix_bas_foil": 10
   },
   "image_exacte": true,
@@ -26506,11 +26506,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 33.54,
-   "moyenne_30j_foil": 20.68,
-   "moyenne_7j_foil": 28.77,
-   "moyenne_1j_foil": 30,
-   "prix_bas_foil": 28.5
+   "tendance_foil": 32.52,
+   "moyenne_30j_foil": 21.11,
+   "moyenne_7j_foil": 29.67,
+   "moyenne_1j_foil": 27.99,
+   "prix_bas_foil": 28
   },
   "image_exacte": true,
   "image_source": "dotgg"
@@ -26562,11 +26562,11 @@
    "prix_bas": null,
    "moyenne_7j": null,
    "moyenne_1j": null,
-   "tendance_foil": 50.38,
-   "moyenne_30j_foil": 61.94,
-   "moyenne_7j_foil": 55.79,
-   "moyenne_1j_foil": 56,
-   "prix_bas_foil": 55
+   "tendance_foil": 51.39,
+   "moyenne_30j_foil": 61.9,
+   "moyenne_7j_foil": 56.5,
+   "moyenne_1j_foil": 60,
+   "prix_bas_foil": 57.99
   },
   "image_source": "dotgg"
  }
