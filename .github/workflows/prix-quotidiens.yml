@@ -52,6 +52,9 @@ jobs:
           NODE_PATH=/tmp/acorn/node_modules node scripts/traduire.js
       - name: Forcer le rechargement du code (téléphones et navigateurs gardant une ancienne version)
         run: sed -i "s/?v=[0-9a-z]*/?v=$(git rev-parse HEAD | cut -c1-10)/g" index.html
+      # Les skills de Claude servent au développement, pas au site : ils ne sont pas mis en ligne.
+      - name: Retirer les skills du site publié
+        run: rm -rf .claude
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
